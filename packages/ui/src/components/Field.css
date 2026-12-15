@@ -1,0 +1,130 @@
+.ui-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ui-field__label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font);
+  font-stretch: var(--type-label-wdth);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  letter-spacing: 0.1em;
+  line-height: var(--type-label-lh);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ui-field__opt {
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.ui-field__hint,
+.ui-field__error {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.ui-field__error {
+  color: var(--stop-text);
+}
+
+.ui-control {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.ui-control::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.ui-control:focus {
+  outline: none;
+  border-color: var(--run);
+  box-shadow: 0 0 0 3px var(--run-ring);
+}
+
+.ui-control[aria-invalid="true"] {
+  border-color: var(--stop);
+}
+
+.ui-control[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px var(--stop-ring);
+}
+
+.ui-control:disabled {
+  opacity: 0.55;
+}
+
+.ui-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.ui-select {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238f928e' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+/*
+ * Date and time fields: iOS Safari draws them natively with a width of their own, so a date ran
+ * past the right edge of a phone column (phone test 0.13.0), and centres the value. Plain
+ * controls, as wide as the column, the value on the left like every other field.
+ */
+.ui-input[type="date"],
+.ui-input[type="time"],
+.ui-input[type="datetime-local"],
+.ui-input[type="month"],
+.ui-input[type="week"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  text-align: left;
+}
+
+.ui-input::-webkit-date-and-time-value {
+  min-height: 1.5em;
+  margin: 0;
+  text-align: left;
+}
+
+.ui-input[type="file"] {
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.ui-input[type="file"]::file-selector-button {
+  font: inherit;
+  margin-right: 12px;
+  padding: 4px 12px;
+  border: 1px solid var(--line-3);
+  border-radius: var(--r-button);
+  background: var(--bg-2);
+  color: var(--ink);
+  cursor: pointer;
+}

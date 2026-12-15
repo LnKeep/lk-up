@@ -1,0 +1,131 @@
+/* Contracts §99.7: the work order's Contractor link section and the contractor's page (`/c/:token`). */
+.contractor-links__list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.contractor-links__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contractor-links__name {
+  font-weight: 600;
+}
+
+.contractor-links__meta {
+  font-size: 13px;
+  flex: 1 1 200px;
+}
+
+/* The contractor's page: one narrow column, like /report. */
+.contractor {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contractor__head h1 {
+  font-size: clamp(24px, 3vw, 34px);
+  margin: 6px 0 8px;
+}
+
+.contractor__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.contractor__facts dt {
+  color: var(--muted);
+}
+
+.contractor__facts dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.contractor__card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 16px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+}
+
+.contractor__card h2 {
+  font-size: 17px;
+  margin: 0;
+}
+
+.contractor__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.contractor__item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.contractor__item-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.contractor__photos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.contractor__photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--line-2);
+}
+
+.contractor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contractor__actions > * {
+  flex: 1 1 160px;
+}
+
+/* Contracts §101.8: the vendor's insurance, a warning in the Make a link dialog (never a block). */
+.contractor-links__warning {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 4px solid var(--warn);
+  color: var(--warn-text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}

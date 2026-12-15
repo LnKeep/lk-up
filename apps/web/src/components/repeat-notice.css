@@ -1,0 +1,25 @@
+/*
+ * «Same as last time» (contracts §154): a note under the asset of a new work order or request,
+ * with an amber rule like the machine note. Tokens only.
+ */
+.repeat-notice {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-2);
+  border-left: 4px solid var(--warn);
+  background: var(--bg-3);
+}
+
+.repeat-notice p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.repeat-notice__done {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}

@@ -1,0 +1,79 @@
+/* Contracts §117.14: the History sheet of a record — who, when, what changed, newest first. */
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  max-height: 60vh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.history__state {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.history__lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.history__line {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.history__line:last-child {
+  border-bottom: 0;
+}
+
+.history__who {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.85em;
+}
+
+.history__late {
+  color: var(--warn-text);
+}
+
+.history__what {
+  margin: 0;
+  color: var(--ink);
+}
+
+.history__head {
+  font-weight: 600;
+}
+
+.history__fields {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0 0 0 12px;
+  border-left: 2px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.history__reason {
+  margin: 0;
+  color: var(--ink-2);
+  font-style: italic;
+}
+
+.history__begins {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.history__more {
+  align-self: flex-start;
+}

@@ -1,0 +1,1174 @@
+{
+  "promise": "Core is free forever; no feature moves to a paid plan.",
+  "areas": [
+    {
+      "area": "Work orders",
+      "features": [
+        {
+          "feature": "Unlimited work orders with photos, comments and history",
+          "status": "available",
+          "label": "Available (since 0.7.0)",
+          "note": null
+        },
+        {
+          "feature": "Checklists: pass/fail, numbers with limits, text, photo and meter items",
+          "status": "available",
+          "label": "Available (since 0.11.0)",
+          "note": null
+        },
+        {
+          "feature": "Labour, parts and other costs with a total",
+          "status": "available",
+          "label": "Available (since 0.11.0)",
+          "note": null
+        },
+        {
+          "feature": "Parts used on a work order: consumption, returns and stock",
+          "status": "available",
+          "label": "Available (since 0.11.0)",
+          "note": null
+        },
+        {
+          "feature": "Helpers on a work order",
+          "status": "available",
+          "label": "Available (since 0.11.0)",
+          "note": null
+        },
+        {
+          "feature": "Custom fields and fields required to close",
+          "status": "available",
+          "label": "Available (since 0.11.0)",
+          "note": null
+        },
+        {
+          "feature": "Follow-up work orders",
+          "status": "available",
+          "label": "Available (since 0.12.0)",
+          "note": null
+        },
+        {
+          "feature": "Procedure library with sections, conditional items and signatures",
+          "status": "available",
+          "label": "Available (since 0.13.0)",
+          "note": null
+        },
+        {
+          "feature": "Signature when closing a work order",
+          "status": "available",
+          "label": "Available (since 0.13.0)",
+          "note": null
+        },
+        {
+          "feature": "Several assets in one work order (rounds)",
+          "status": "available",
+          "label": "Available (since 0.14.0)",
+          "note": null
+        },
+        {
+          "feature": "Work order timer and labour by person and day",
+          "status": "available",
+          "label": "Available (since 0.14.0)",
+          "note": null
+        },
+        {
+          "feature": "Work order PDF with the logo and a QR code; a zip of PDFs",
+          "status": "available",
+          "label": "Available (since 0.14.0)",
+          "note": null
+        },
+        {
+          "feature": "Work order PDF options: leave out cost, history, custom fields or sign-off lines, add comments, choose the photo size",
+          "status": "available",
+          "label": "Available (since 0.19.0)",
+          "note": null
+        },
+        {
+          "feature": "Teams: assign a work order to a group of people",
+          "status": "available",
+          "label": "Available (since 0.15.0)",
+          "note": null
+        },
+        {
+          "feature": "Approval of work orders",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": null
+        },
+        {
+          "feature": "Configurable hold and downtime reasons",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": null
+        },
+        {
+          "feature": "Bulk edits and bulk creation of PM schedules",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": null
+        },
+        {
+          "feature": "Import of work order history from a file",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": null
+        },
+        {
+          "feature": "Work order links: duplicate, parent and child, related",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": null
+        },
+        {
+          "feature": "A link for a contractor to one work order, no account needed",
+          "status": "available",
+          "label": "Available (since 0.17.0)",
+          "note": null
+        },
+        {
+          "feature": "Repeat repairs: a note when a machine was fixed in the last 30 days, Same as last time copies that fix, Repeats on the machine card and in Reliability",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Voice notes: record what you see on a work order, a request or a machine; played in place, saved offline like a photo",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Quick fix: a technician records a repair already done on the spot (minutes, a few words, a voice note) as a finished work order marked Quick fix, from a remark or straight from the machine",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Free tasks: one page lists what nobody has taken yet (work orders, requests and remarks); Take it makes it yours, and the first to take it wins",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "The work order's page: section tabs under the header that follow where you are, Edit and ⋯ instead of More…, and two columns on a wide screen",
+          "status": "planned",
+          "label": "Planned (release 0.21)",
+          "note": null
+        },
+        {
+          "feature": "Custom work order statuses",
+          "status": "not_planned",
+          "label": "Not planned",
+          "note": "configurable hold reasons instead"
+        },
+        {
+          "feature": "Subtasks",
+          "status": "not_planned",
+          "label": "Not planned",
+          "note": "covered by procedure items"
+        }
+      ]
+    },
+    {
+      "area": "Requests",
+      "features": [
+        {
+          "feature": "Free requesters, no limit",
+          "status": "available",
+          "label": "Available (since 0.7.0)",
+          "note": null
+        },
+        {
+          "feature": "Public Report a problem page by QR code, no account needed",
+          "status": "available",
+          "label": "Available (since 0.7.0)",
+          "note": null
+        },
+        {
+          "feature": "Request history and status for the person who reported",
+          "status": "available",
+          "label": "Available (since 0.7.0)",
+          "note": null
+        },
+        {
+          "feature": "«I see it too» instead of a duplicate request",
+          "status": "available",
+          "label": "Available (since 0.11.0)",
+          "note": null
+        },
+        {
+          "feature": "Request custom fields, a category and its responsible person",
+          "status": "available",
+          "label": "Available (since 0.14.0)",
+          "note": null
+        },
+        {
+          "feature": "Report a problem poster per site or location",
+          "status": "available",
+          "label": "Available (since 0.14.0)",
+          "note": null
+        },
+        {
+          "feature": "The organization logo on the Report a problem page",
+          "status": "available",
+          "label": "Available (since 0.15.0)",
+          "note": null
+        },
+        {
+          "feature": "Photo markup",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": null
+        },
+        {
+          "feature": "«Did it help?» for the requester when the work is done, by email too; «No» opens a follow-up",
+          "status": "available",
+          "label": "Available (since 0.17.0)",
+          "note": null
+        },
+        {
+          "feature": "Requests from a LineKeeper On device: Call maintenance, and a fault the device keeps finding (one open request per finding)",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": "needs a LineKeeper On device"
+        },
+        {
+          "feature": "Tell the mechanic: an operator sends a few words, a photo or a voice note from the machine's scan to every technician of the site, outside the manager's triage; Floor only keeps it from managers",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Seen, Fixed and Make a work order on a remark: the operator is told who saw it and what was done",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "GPS location of requests and assets",
+          "status": "not_planned",
+          "label": "Not planned",
+          "note": null
+        }
+      ]
+    },
+    {
+      "area": "Preventive maintenance",
+      "features": [
+        {
+          "feature": "Calendar PM, fixed or floating, with lead days",
+          "status": "available",
+          "label": "Available (since 0.7.0)",
+          "note": null
+        },
+        {
+          "feature": "An out-of-limits reading opens a work order",
+          "status": "available",
+          "label": "Available (since 0.11.0)",
+          "note": null
+        },
+        {
+          "feature": "Import and export of PM schedules",
+          "status": "available",
+          "label": "Available (since 0.11.0)",
+          "note": null
+        },
+        {
+          "feature": "A failed checklist item opens a corrective work order",
+          "status": "available",
+          "label": "Available (since 0.12.0)",
+          "note": null
+        },
+        {
+          "feature": "PM by meter",
+          "status": "available",
+          "label": "Available (since 0.13.0)",
+          "note": null
+        },
+        {
+          "feature": "Inspection rounds over several assets",
+          "status": "available",
+          "label": "Available (since 0.14.0)",
+          "note": null
+        },
+        {
+          "feature": "Nested PM schedules (a monthly one replaces the weekly one)",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": null
+        },
+        {
+          "feature": "Confirm a round by scanning the machine's label",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": "Scan to start and Scan to close on any work order or round; «Done without scan» shows"
+        },
+        {
+          "feature": "Planned maintenance while the machine is stopped: what is due in the next 14 days, with Do it now to make the work order at once",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Operator check: a procedure marked Operator check is run from the machine's scan on one screen (big Yes / No, a number); every No becomes a remark to the mechanics, with the photo",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Checks by moment: the machine's check is asked at shift start, shift end, after a washdown and after a stop; the scan says Check due, and the manager counts the checks asked, done in time and missed",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Washdown checklist: Washdown done on the scan opens the machine's list; every No is a remark to the mechanics, and the scan says Washdown left until a mechanic answers",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        }
+      ]
+    },
+    {
+      "area": "Assets",
+      "features": [
+        {
+          "feature": "Asset hierarchy, locations, QR labels, photos and documents",
+          "status": "available",
+          "label": "Available (since 0.7.0)",
+          "note": null
+        },
+        {
+          "feature": "Downtime with reasons and the asset's history",
+          "status": "available",
+          "label": "Available (since 0.9.0)",
+          "note": null
+        },
+        {
+          "feature": "Custom fields",
+          "status": "available",
+          "label": "Available (since 0.11.0)",
+          "note": null
+        },
+        {
+          "feature": "Component instances with serial numbers",
+          "status": "available",
+          "label": "Available (since 0.11.0)",
+          "note": null
+        },
+        {
+          "feature": "How complete each asset card is",
+          "status": "available",
+          "label": "Available (since 0.12.0)",
+          "note": null
+        },
+        {
+          "feature": "Failure codes and the five whys",
+          "status": "available",
+          "label": "Available (since 0.13.0)",
+          "note": null
+        },
+        {
+          "feature": "MTBF, MTTR and availability by machine",
+          "status": "available",
+          "label": "Available (since 0.13.0)",
+          "note": null
+        },
+        {
+          "feature": "Restricted documents with an access log",
+          "status": "available",
+          "label": "Available (since 0.13.0)",
+          "note": null
+        },
+        {
+          "feature": "Warranties and service contracts",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": null
+        },
+        {
+          "feature": "Asset templates",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": "fields, PM schedules and a bill of materials; many machines from one template"
+        },
+        {
+          "feature": "Purchase cost, expected life and current value; floor plans with live pins",
+          "status": "available",
+          "label": "Available (since 0.17.0)",
+          "note": "straight-line value, no accounting; any image as the plan, no maps service"
+        },
+        {
+          "feature": "Tools check-in and check-out: a tool crib, who has which tool, overdue, scan to check out offline",
+          "status": "available",
+          "label": "Available (since 0.17.0)",
+          "note": null
+        },
+        {
+          "feature": "A machine note pinned at the top of the machine's page, the first thing after a scan",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Honest downtime reasons: a stop is Not specified until someone says why, Operator error and Bad material, stops without a reason named in the figures, a starter code No fault found",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Downtime history from a spreadsheet (CSV or Excel), with a preview",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "A LineKeeper On device connected to a machine: its stops become downtime marked From the device, with the alarm that caused them",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": "needs a LineKeeper On device"
+        },
+        {
+          "feature": "The PLC program and the HMI export from a LineKeeper On device as the machine's documents, a new revision only when the file changes",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": "needs a LineKeeper On device"
+        },
+        {
+          "feature": "Recovery readiness and the control cabinet on the machine's card: what a LineKeeper On device has saved of the PLC program, the HMI, the drives, the controller's identity and the configuration backup, and the program's modules with a check against your stock",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": "needs a LineKeeper On device"
+        },
+        {
+          "feature": "The machine map on the machine's card: each mechanism the LineKeeper On device knows as a chip (Finding, Slower than before, Nothing flagged); a tap lists the work orders, requests, documents and parts that mention it",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": "needs a LineKeeper On device"
+        },
+        {
+          "feature": "What the machine saw behind a stop: the finding the LineKeeper On device had open, on the stop, on the work order made from it, in the machine's story and in the Machine Case PDF",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": "needs a LineKeeper On device"
+        },
+        {
+          "feature": "A component sent out for repair: status At repair, where it went, the RMA number and the date it is due back; Back in stock; History on the component",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "The machine's story on the scan and in its History: remarks, stops, quick fixes and finished work orders in one list",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "An operator ends any stop of their site: Machine running again shows for whoever stands at the machine, not only for the person who recorded the stop",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "The machine's page by role: sections fold into rows with a count, in the order your role needs; one main button and ⋯ in the action bar; the operator's scan shows no second set of buttons; two columns on a wide screen",
+          "status": "planned",
+          "label": "Planned (release 0.21)",
+          "note": null
+        },
+        {
+          "feature": "Custom asset statuses",
+          "status": "not_planned",
+          "label": "Not planned",
+          "note": "configurable downtime reasons instead"
+        }
+      ]
+    },
+    {
+      "area": "Meters",
+      "features": [
+        {
+          "feature": "Manual readings, units, resets and a sparkline",
+          "status": "available",
+          "label": "Available (since 0.11.0)",
+          "note": null
+        },
+        {
+          "feature": "Meter rate and a forecast of the next service",
+          "status": "available",
+          "label": "Available (since 0.13.1)",
+          "note": null
+        },
+        {
+          "feature": "Run hours and cycles from a LineKeeper On device on the machine's meters; PM by meter fires on them",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": "needs a LineKeeper On device"
+        }
+      ]
+    },
+    {
+      "area": "Parts and stock",
+      "features": [
+        {
+          "feature": "Parts catalog, stock, minimums, alerts, QR labels and import",
+          "status": "available",
+          "label": "Available (since 0.11.0)",
+          "note": null
+        },
+        {
+          "feature": "Part compatibility with assets",
+          "status": "available",
+          "label": "Available (since 0.11.0)",
+          "note": null
+        },
+        {
+          "feature": "Maximum stock, parts not moved for N days, units",
+          "status": "available",
+          "label": "Available (since 0.15.0)",
+          "note": null
+        },
+        {
+          "feature": "Fuzzy parts search",
+          "status": "available",
+          "label": "Available (since 0.15.0)",
+          "note": null
+        },
+        {
+          "feature": "Bill of materials with quantities",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": "per machine, with Use the BOM on a work order"
+        },
+        {
+          "feature": "Merging duplicate parts, minimum and maximum per site, receiving in packs",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": null
+        },
+        {
+          "feature": "Prices from several vendors with a preferred one, lead time and minimum order; vendor documents with an expiry reminder",
+          "status": "available",
+          "label": "Available (since 0.17.0)",
+          "note": null
+        },
+        {
+          "feature": "Several storerooms per site, transfers and stock value by storeroom",
+          "status": "available",
+          "label": "Available (since 0.17.0)",
+          "note": null
+        },
+        {
+          "feature": "Reserving parts for a work order (from the work order or the part); available stock and reorder on available; when a short part arrives, from its purchase order",
+          "status": "available",
+          "label": "Available (since 0.17.0)",
+          "note": null
+        },
+        {
+          "feature": "Purchase orders with approval, receiving into stock, auto-drafts below minimum, reorder everything below minimum in one go, PDF/CSV and spend reports",
+          "status": "available",
+          "label": "Available (since 0.17.0)",
+          "note": null
+        },
+        {
+          "feature": "Inventory counts: blind or not, offline on the phone by scanning labels, one correction per difference",
+          "status": "available",
+          "label": "Available (since 0.17.0)",
+          "note": null
+        },
+        {
+          "feature": "Scan an empty box and Reorder: one line on the vendor's draft purchase order, also offline, counted once",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Vendor barcodes (Code 128, EAN, UPC and others): the manufacturer part number finds the part",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        }
+      ]
+    },
+    {
+      "area": "People and access",
+      "features": [
+        {
+          "feature": "No per-seat price: every person is free",
+          "status": "available",
+          "label": "Available (since 0.7.0)",
+          "note": null
+        },
+        {
+          "feature": "Password reset by email",
+          "status": "available",
+          "label": "Available (since 0.14.0)",
+          "note": null
+        },
+        {
+          "feature": "Viewer role: sees everything, changes nothing",
+          "status": "available",
+          "label": "Available (since 0.15.0)",
+          "note": null
+        },
+        {
+          "feature": "Roles per site",
+          "status": "available",
+          "label": "Available (since 0.15.0)",
+          "note": null
+        },
+        {
+          "feature": "Custom roles",
+          "status": "available",
+          "label": "Available (since 0.18.0)",
+          "note": "a base role with some things taken away; never more than the base role"
+        },
+        {
+          "feature": "Two-step sign-in: a code from an authenticator app after the password, with recovery codes",
+          "status": "available",
+          "label": "Available (since 0.18.0)",
+          "note": "optional, or required by role; works in the iPhone app and at any address; in web browsers a passkey (Touch ID, Windows Hello, a security key) can replace the code when the server is opened by a name the administrator declares"
+        },
+        {
+          "feature": "Single sign-on with your company account (Microsoft Entra ID, Google, Keycloak, Authentik)",
+          "status": "available",
+          "label": "Available (since 0.18.0)",
+          "note": "in web browsers; people are matched by the email an administrator wrote on their card or link their own account; can be required for everyone but administrators; the iPhone app keeps invites for now"
+        },
+        {
+          "feature": "Certifications and skills",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": "certificates with scans, a warning on assigning, a reminder 30 days before"
+        },
+        {
+          "feature": "Shifts and a roster: who works when, and who is on now",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": null
+        },
+        {
+          "feature": "Station mode: a shared tablet with PIN sign-in",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": "signing in needs the server; no offline sign-in yet"
+        },
+        {
+          "feature": "Scan the invite QR on the phone's sign-in screen; an invite opened on a signed-in device asks first",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Washdown crew: a team marked Washdown crew gets My machines today on its Home, the machines not yet washed first, and Washdown done first on the scan",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        }
+      ]
+    },
+    {
+      "area": "Planning",
+      "features": [
+        {
+          "feature": "Calendar of work orders and PM with drag and drop",
+          "status": "available",
+          "label": "Available (since 0.14.0)",
+          "note": null
+        },
+        {
+          "feature": "Time estimates on work orders and PM schedules",
+          "status": "available",
+          "label": "Available (since 0.14.0)",
+          "note": null
+        },
+        {
+          "feature": "An estimate from similar work orders",
+          "status": "available",
+          "label": "Available (since 0.15.0)",
+          "note": null
+        },
+        {
+          "feature": "Technician load: planned hours against each person's shift or hours per week",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": null
+        },
+        {
+          "feature": "A calendar link: your open work orders and planned PM in any calendar app that subscribes to an address",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        }
+      ]
+    },
+    {
+      "area": "Reports",
+      "features": [
+        {
+          "feature": "Manager's dashboard, export and unlimited history",
+          "status": "available",
+          "label": "Available (since 0.9.0)",
+          "note": null
+        },
+        {
+          "feature": "Reports by status and type, PM on time, downtime, cost and labour",
+          "status": "available",
+          "label": "Available (since 0.11.0)",
+          "note": null
+        },
+        {
+          "feature": "List filters, sorting, saved views, CSV and print",
+          "status": "available",
+          "label": "Available (since 0.13.0)",
+          "note": null
+        },
+        {
+          "feature": "Any list to PDF and Excel with its filters",
+          "status": "available",
+          "label": "Available (since 0.15.0)",
+          "note": null
+        },
+        {
+          "feature": "Every Reports block to PDF and Excel beside its CSV",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": null
+        },
+        {
+          "feature": "Reports checked for speed on 10,000 work orders",
+          "status": "available",
+          "label": "Available (since 0.15.0)",
+          "note": null
+        },
+        {
+          "feature": "Report builder without SQL, saved reports and dashboards",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": null
+        },
+        {
+          "feature": "Reports by email on a schedule",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": null
+        },
+        {
+          "feature": "Report PDFs with the chart and a KPI strip: this period, the period before, the change",
+          "status": "available",
+          "label": "Available (since 0.19.0)",
+          "note": null
+        },
+        {
+          "feature": "GL codes and a budget per site and year",
+          "status": "available",
+          "label": "Available (since 0.18.0)",
+          "note": null
+        },
+        {
+          "feature": "Machine Case PDF: stops by reason, maintenance cost, top causes and repeats for a period on one sheet, with the cost of a downtime hour",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "PM that caught nothing: schedules whose runs found nothing, and machines that broke down although their PM was on time",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "People reports (labour by person and day, technician load) as an optional module, off in a new plant",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Wall board: a shop-floor screen with no sign-in showing the machines down, the open work orders and the new requests",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Today on the floor on the manager's Home: remarks sent, seen and fixed, quick fixes with their minutes, free tasks, checks and washdowns; the same lines in the daily digest; three remarks on one machine in 14 days suggest a work order",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        }
+      ]
+    },
+    {
+      "area": "Notifications",
+      "features": [
+        {
+          "feature": "In the app and on Telegram",
+          "status": "available",
+          "label": "Available (since 0.7.0)",
+          "note": null
+        },
+        {
+          "feature": "Email over your own mail server",
+          "status": "available",
+          "label": "Available (since 0.11.0)",
+          "note": null
+        },
+        {
+          "feature": "A switch for every notification kind",
+          "status": "available",
+          "label": "Available (since 0.12.0)",
+          "note": null
+        },
+        {
+          "feature": "@mentions in comments",
+          "status": "available",
+          "label": "Available (since 0.12.0)",
+          "note": null
+        },
+        {
+          "feature": "Admins are told when a device asks for access",
+          "status": "available",
+          "label": "Available (since 0.12.0)",
+          "note": null
+        },
+        {
+          "feature": "The manager's daily digest",
+          "status": "available",
+          "label": "Available (since 0.15.0)",
+          "note": null
+        },
+        {
+          "feature": "Email templates in Settings",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": null
+        },
+        {
+          "feature": "Notices for purchase orders waiting for approval, server drafts and overdue tools",
+          "status": "available",
+          "label": "Available (since 0.17.0)",
+          "note": null
+        },
+        {
+          "feature": "Webhooks: events to your ERP, Slack or Teams, signed, with a delivery log",
+          "status": "available",
+          "label": "Available (since 0.18.0)",
+          "note": null
+        },
+        {
+          "feature": "Telegram writes back: report a problem with a photo, comment or finish a work order by replying to the bot, from a private chat only",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Phone notifications after a background sync (not push: the phone syncs about every 15 minutes when the system allows)",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Instant notifications in the open app: a banner at the top the moment a notification is written, with a chime and a vibration on a phone, and switches in My notifications",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Reminders on the phone for planned due times: 8:00 on the due day and an hour before a timed due, set by the phone itself, so they ring with no server and no network",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Plant Wi-Fi per site, and a line in My notifications saying how this phone or browser is reached",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Android: notifications with the app closed, from your plant's server: a small service keeps the connection and shows each new notification within seconds, with one quiet line in the shade",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": "while the phone can reach your server"
+        },
+        {
+          "feature": "iPhone: notifications with the app closed on the plant's Wi-Fi, with no internet (Local Push Connectivity)",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": "after Apple's approval of the app's entitlement; built and switched off until then"
+        },
+        {
+          "feature": "iPhone: push over the internet when the phone is away from the plant",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": "needs the push relay"
+        },
+        {
+          "feature": "The push relay: a small service you run yourself that holds the Apple and Google keys, so the plant's server never does",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": "Apple push first; Android push over the internet is not built"
+        },
+        {
+          "feature": "SMS",
+          "status": "not_planned",
+          "label": "Not planned",
+          "note": null
+        }
+      ]
+    },
+    {
+      "area": "Platform",
+      "features": [
+        {
+          "feature": "Works offline on the phone and syncs later",
+          "status": "available",
+          "label": "Available (since 0.2.0)",
+          "note": null
+        },
+        {
+          "feature": "Runs on your own server; the phone app connects to it",
+          "status": "available",
+          "label": "Available (since 0.2.0)",
+          "note": null
+        },
+        {
+          "feature": "Backups, restore and a recovery keys file",
+          "status": "available",
+          "label": "Available (since 0.9.0)",
+          "note": null
+        },
+        {
+          "feature": "Export of all your data as CSV and JSON",
+          "status": "available",
+          "label": "Available (since 0.9.0)",
+          "note": null
+        },
+        {
+          "feature": "Import from MaintainX, UpKeep, Limble and Fiix exports",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": "column maps from each vendor's published format, not yet checked on real exports"
+        },
+        {
+          "feature": "A REST API with tokens and an OpenAPI description",
+          "status": "available",
+          "label": "Available (since 0.18.0)",
+          "note": null
+        },
+        {
+          "feature": "AI assistants over MCP (Claude Desktop and others), and an example script that exports costs for an ERP",
+          "status": "available",
+          "label": "Available (since 0.18.0)",
+          "note": null
+        },
+        {
+          "feature": "Automations: route requests, assign work, escalate what waits",
+          "status": "available",
+          "label": "Available (since 0.18.0)",
+          "note": null
+        },
+        {
+          "feature": "Excel (.xlsx) on every import page, and a template workbook with drop-downs and a filled example",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Phone for the shop floor: bigger touch targets, Photo and Comment in the work order bar, a lighter header and filter row, a buzz on confirmed actions",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "Finding your way on a phone: ‹ Parent in the top bar, Back returns to the list where you left it, search and the bell with the unread count on every screen, and a More sheet grouped Work, Plant and Me with Sign out last; on a desktop, a line of crumbs above the title and a menu behind your initials",
+          "status": "planned",
+          "label": "Planned (release 0.21)",
+          "note": null
+        },
+        {
+          "feature": "Lists that fit a phone: one main button beside the title, search, Filter and ⋯ on one line, and the filters as chips that scroll sideways",
+          "status": "planned",
+          "label": "Planned (release 0.21)",
+          "note": null
+        },
+        {
+          "feature": "Pull the top of Home or a list down to sync, as in any feed",
+          "status": "planned",
+          "label": "Planned (release 0.21)",
+          "note": null
+        },
+        {
+          "feature": "One layout from phone to big screen: a tablet or a phone held sideways gets the phone's screens wider, and a record or a form is at most 1 100 px of text wide",
+          "status": "planned",
+          "label": "Planned (release 0.21)",
+          "note": null
+        },
+        {
+          "feature": "Ready-made ERP connectors",
+          "status": "not_planned",
+          "label": "Not planned",
+          "note": "exports instead"
+        }
+      ]
+    },
+    {
+      "area": "Sites and administration",
+      "features": [
+        {
+          "feature": "English and Spanish",
+          "status": "available",
+          "label": "Available (since 0.1.0)",
+          "note": null
+        },
+        {
+          "feature": "Several sites with their own time zone, locale and currency",
+          "status": "available",
+          "label": "Available (since 0.7.0)",
+          "note": null
+        },
+        {
+          "feature": "Number formats for work orders and assets",
+          "status": "available",
+          "label": "Available (since 0.12.0)",
+          "note": null
+        },
+        {
+          "feature": "Deleting records from the app, with a reason",
+          "status": "available",
+          "label": "Available (since 0.12.0)",
+          "note": null
+        },
+        {
+          "feature": "Appearance: dark, high contrast and color-blind friendly lamps",
+          "status": "available",
+          "label": "Available (since 0.13.2)",
+          "note": null
+        },
+        {
+          "feature": "The organization logo on printouts and the poster",
+          "status": "available",
+          "label": "Available (since 0.14.0)",
+          "note": null
+        },
+        {
+          "feature": "The organization logo in emails",
+          "status": "available",
+          "label": "Available (since 0.15.0)",
+          "note": null
+        },
+        {
+          "feature": "Document themes for every PDF: four presets, two colours, three fonts, a live sample",
+          "status": "available",
+          "label": "Available (since 0.19.0)",
+          "note": null
+        },
+        {
+          "feature": "Reference data per site",
+          "status": "available",
+          "label": "Available (since 0.15.0)",
+          "note": null
+        },
+        {
+          "feature": "Import that updates existing records",
+          "status": "available",
+          "label": "Available (since 0.15.0)",
+          "note": null
+        },
+        {
+          "feature": "File size limit as a setting",
+          "status": "available",
+          "label": "Available (since 0.15.0)",
+          "note": null
+        },
+        {
+          "feature": "Checked with 50 devices syncing at once",
+          "status": "available",
+          "label": "Available (since 0.15.0)",
+          "note": null
+        },
+        {
+          "feature": "21 CFR Part 11 ready: reasons for changes, password signatures with their meaning, the audit trail export",
+          "status": "available",
+          "label": "Available (since 0.17.0)",
+          "note": null
+        },
+        {
+          "feature": "The audit trail PDF says what changed in words: field, before and after",
+          "status": "available",
+          "label": "Available (since 0.19.0)",
+          "note": null
+        },
+        {
+          "feature": "History of changes on a record (who, when, what)",
+          "status": "available",
+          "label": "Available (since 0.18.0)",
+          "note": null
+        },
+        {
+          "feature": "Settings by role: a technician, an operator or a viewer sees only their own rows with their values; a manager or an administrator gets groups and a search",
+          "status": "planned",
+          "label": "Planned (release 0.21)",
+          "note": null
+        },
+        {
+          "feature": "White label",
+          "status": "not_planned",
+          "label": "Not planned",
+          "note": null
+        }
+      ]
+    },
+    {
+      "area": "Getting started and support",
+      "features": [
+        {
+          "feature": "A setup assistant in the Mac app",
+          "status": "available",
+          "label": "Available (since 0.5.0)",
+          "note": null
+        },
+        {
+          "feature": "A new plant starts simple: optional modules off until you turn them on",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": null
+        },
+        {
+          "feature": "A demo plant to try everything",
+          "status": "available",
+          "label": "Available (since 0.9.0)",
+          "note": null
+        },
+        {
+          "feature": "What's new after an update and a changelog",
+          "status": "available",
+          "label": "Available (since 0.15.0)",
+          "note": null
+        },
+        {
+          "feature": "This feature status page",
+          "status": "available",
+          "label": "Available (since 0.15.0)",
+          "note": null
+        },
+        {
+          "feature": "A help button on every page with its manual page",
+          "status": "available",
+          "label": "Available (since 0.16.0)",
+          "note": "English and Spanish, works offline"
+        },
+        {
+          "feature": "Short videos behind the help button",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        },
+        {
+          "feature": "A support channel",
+          "status": "planned",
+          "label": "Planned (release 0.20)",
+          "note": null
+        }
+      ]
+    }
+  ]
+}

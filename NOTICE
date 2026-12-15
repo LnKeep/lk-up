@@ -1,0 +1,20 @@
+LineKeeper Up
+Copyright 2026 LineKeeper LLC
+
+Originally written by Oleksandr Makarov.
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+If you redistribute it, with or without changes, keep this NOTICE file and the
+copyright notices, as section 4 of the License requires.
+
+"LineKeeper" and "LineKeeper Up", and their logos, are trademarks of
+LineKeeper LLC. The License does not grant permission to use them (section 6).
+A modified version distributed to others must use its own name and icons.
+
+This product includes third-party components under their own licenses:
+- Source Sans 3 and Source Serif 4 fonts (SIL Open Font License 1.1),
+  see apps/server/fonts/.
+- Archivo and JetBrains Mono fonts (SIL Open Font License 1.1),
+  see packages/ui/fonts/.
+- Dependencies installed by `bun install`, each under the license shown in
+  its own package.

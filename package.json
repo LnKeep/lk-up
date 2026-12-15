@@ -1,0 +1,41 @@
+{
+  "name": "lkup",
+  "private": true,
+  "version": "0.1.0",
+  "description": "LineKeeper Up — free, runs on your own PC, works offline",
+  "license": "Apache-2.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "tools/*",
+    "e2e"
+  ],
+  "scripts": {
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "typecheck": "bun run --filter '*' typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build:web": "bun run --filter @lkup/web build",
+    "build:server": "bun run --filter @lkup/server build",
+    "build": "bun run build:web && bun run build:server",
+    "e2e": "bun run --filter @lkup/e2e test",
+    "dev:server": "bun run --filter @lkup/server dev",
+    "dev:web": "bun run --filter @lkup/web dev",
+    "check": "bun run lint && bun run typecheck && bun run test",
+    "ci": "bash tools/ci-local.sh"
+  },
+  "engines": {
+    "bun": ">=1.3.0",
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.14",
+    "@types/bun": "^1.4.2",
+    "fast-check": "^4.10.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.1"
+  }
+}

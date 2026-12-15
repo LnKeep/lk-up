@@ -1,0 +1,1 @@
+ALTER TABLE `person` ADD `weekly_capacity_min` integer;

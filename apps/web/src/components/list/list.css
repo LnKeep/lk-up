@@ -1,0 +1,688 @@
+/*
+ * The filter bar of the lists (contracts §56): paper, not board — hairlines, the wall's colors,
+ * lamps stay in the badges. Desktop (>= 900 px): the Filter and Views menus open as a panel under
+ * the bar. Below 900 px (the compact bar, contracts §186): the same menus are a bottom sheet (like the
+ * shell's More sheet).
+ */
+
+.list-bar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.list-bar__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+}
+
+.list-bar__search {
+  flex: 1 1 220px;
+  min-width: 0;
+  margin: 0;
+}
+
+.list-bar__buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+}
+
+.list-bar__sort {
+  flex: 0 1 240px;
+  min-width: 0;
+  margin: 0;
+}
+
+.list-bar__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--bg-3);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.list-bar__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.list-bar__count {
+  margin: 0;
+  font-size: 13px;
+}
+
+.list-bar__actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.list-bar__note {
+  margin: 0;
+  color: var(--warn-text);
+  font-size: 13px;
+}
+
+.list-bar__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-radius: 15px;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.list-chip > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-chip__x {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.list-chip--clear {
+  background: transparent;
+  border-style: dashed;
+  color: var(--ink-2);
+}
+
+.list-views {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.list-views__active {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.list-views__heading {
+  margin: 14px 0 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.list-views__empty {
+  margin: 0;
+  font-size: 13px;
+}
+
+.list-views__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list-views__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.list-views__apply {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-button);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-views__apply:hover {
+  background: var(--bg-2);
+}
+
+.list-views__apply[aria-pressed="true"] {
+  background: var(--bg-2);
+  border-color: var(--line-2);
+}
+
+.list-views__tools {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 2px;
+}
+
+.list-views__tool {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0 8px;
+  background: transparent;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-button);
+  color: var(--ink-2);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.list-views__tool:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* The Filter and Views menus: a bottom sheet on a phone, above the on-screen keyboard. */
+.list-popover-root {
+  position: fixed;
+  inset: 0;
+  bottom: var(--keyboard-inset, 0px);
+  z-index: 150;
+}
+
+.list-popover__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--scrim);
+  cursor: default;
+}
+
+.list-popover {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 85dvh;
+  background: var(--bg);
+  color: var(--ink);
+  border-top: 1px solid var(--line-3);
+  border-radius: 12px 12px 0 0;
+  box-shadow: var(--lift-up);
+}
+
+.list-popover:focus {
+  outline: none;
+}
+
+.list-popover__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px var(--gutter, 16px);
+  border-bottom: 1px solid var(--line);
+}
+
+.list-popover__title {
+  margin: 0;
+  font-family: var(--display);
+  font-stretch: 112%;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.list-popover__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 12px var(--gutter, 16px);
+}
+
+.list-popover__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px var(--gutter, 16px) calc(10px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+}
+
+.list-panel__field {
+  margin: 0 0 14px;
+}
+
+.list-panel__boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.list-panel__boxes > legend {
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.list-panel__box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.list-panel__box input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.list-panel__range {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.list-panel__range .ui-field {
+  margin: 0;
+}
+
+.list-more {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0 0;
+}
+
+/* Sortable headers (`aria-sort`): the header text is the button. */
+.adm-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.adm-table__sort-mark {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+th[aria-sort="ascending"] .adm-table__sort-mark,
+th[aria-sort="descending"] .adm-table__sort-mark {
+  color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  /* A panel under the bar, the page stays in view. */
+  .list-popover-root {
+    position: absolute;
+    inset: auto;
+    top: 46px;
+    left: 0;
+    z-index: 40;
+    width: min(440px, 100%);
+  }
+
+  .list-popover__backdrop {
+    position: fixed;
+    background: transparent;
+  }
+
+  .list-popover {
+    position: relative;
+    max-height: min(70vh, 640px);
+    border: 1px solid var(--line-2);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+  }
+
+  .list-popover__foot {
+    padding-bottom: 10px;
+  }
+}
+
+@media (max-width: 899px) {
+  /* Print is for the desktop web (contracts §56, decision 9). */
+  .list-bar__print {
+    display: none;
+  }
+}
+
+/* The print view: absent on screen, alone on paper. */
+.list-print {
+  display: none;
+}
+
+@media print {
+  html.lkup-list-printing body > :not(.list-print) {
+    display: none;
+  }
+
+  html.lkup-list-printing .list-print {
+    display: block;
+    color: #000;
+    font-family: var(--font);
+    font-size: 9.5pt;
+  }
+
+  .list-print__head {
+    margin-bottom: 6mm;
+  }
+
+  .list-print__org {
+    margin: 0;
+    font-size: 9pt;
+    font-weight: 600;
+  }
+
+  .list-print__title {
+    margin: 1mm 0;
+    font-size: 16pt;
+    font-weight: 800;
+  }
+
+  .list-print__filters,
+  .list-print__meta {
+    margin: 0;
+    font-size: 9pt;
+  }
+
+  .list-print__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .list-print__table th,
+  .list-print__table td {
+    padding: 1.2mm 1.6mm;
+    border-bottom: 0.2mm solid #999;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .list-print__table thead {
+    display: table-header-group;
+  }
+
+  .list-print__table tfoot td {
+    font-weight: 700;
+  }
+
+  .list-print__table tr {
+    break-inside: avoid;
+  }
+}
+
+/*
+ * The compact bar, below 900 px (contracts §186.2, was §138.2's phone): the search, Filter and ⋯ on
+ * one line of 44 px (the search's label for readers only), the chips in one row that scrolls
+ * sideways, the count as a small caption; the Filter sheet starts with Views and Sort; the ⋯ sheet
+ * lists the exports as full-width rows, then the page's own rows under a hairline.
+ */
+.list-bar--compact {
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.list-bar--compact .list-bar__main {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.list-bar--compact .list-bar__search > .ui-field__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.list-bar--compact .list-bar__search {
+  position: relative;
+  flex: 1 1 auto;
+}
+
+.list-bar--compact .list-bar__search .ui-control {
+  min-height: 44px;
+  padding-block: 8px;
+}
+
+.list-bar--compact .list-bar__buttons {
+  flex: none;
+  min-height: 44px;
+}
+
+.list-bar--compact .list-bar__filter {
+  min-height: 44px;
+}
+
+.list-bar__more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--bg-2);
+  border: 1px solid var(--line-3);
+  border-radius: var(--r-button);
+  box-shadow: var(--bevel-ghost);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.list-bar__more:hover,
+.list-bar__more[aria-expanded="true"] {
+  border-color: var(--ink);
+}
+
+/* «41 work orders · Status, then priority»: a caption over the rows, not a line of its own. */
+.list-bar__caption {
+  font-size: 12.5px;
+}
+
+/*
+ * The chips row (contracts §186.3): one row, sideways, without a scrollbar; a chip is 36 px high
+ * and its hit area 44 px (a `::before` 4 px outside it); the lit chip is ink on paper (mockup B).
+ * The × chips of the active filters ride at its end.
+ */
+.list-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.list-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.list-chips__set {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.list-pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  background: var(--bg-3);
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  color: var(--ink-2);
+  font-family: var(--font);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.list-pick::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+.list-pick[aria-pressed="true"],
+.list-pick[aria-selected="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg-3);
+}
+
+.list-pick__n {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.list-bar__chips--tail {
+  flex: none;
+  flex-wrap: nowrap;
+}
+
+.list-bar__chips--tail > li {
+  flex: none;
+}
+
+.list-bar__chips--tail .list-chip > span:first-child {
+  max-width: 60vw;
+}
+
+.list-panel__top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.list-panel__top .list-bar__sort {
+  flex: none;
+  width: 100%;
+}
+
+.list-bar__sheet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.list-bar__sheet-actions .ui-btn,
+.list-bar__sheet-actions > * {
+  width: 100%;
+}
+
+/* The page's own rows in the ⋯ sheet (contracts §186.2): 48 px, under a hairline. */
+.list-more__extra {
+  display: flex;
+  flex-direction: column;
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.list-more__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.list-more__item:hover,
+.list-more__item:focus-visible {
+  background: var(--bg-2);
+}
+
+.list-more__item--destructive {
+  color: var(--stop-text);
+}
+
+.list-more__item:disabled {
+  color: var(--muted);
+  cursor: default;
+}

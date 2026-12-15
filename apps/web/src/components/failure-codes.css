@@ -1,0 +1,132 @@
+/* Failure codes, the five whys and the Reliability block (contracts §55). */
+
+.wo__done-codes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 600px) {
+  .wo__done-codes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.rca__form {
+  display: grid;
+  gap: 10px;
+  max-width: 720px;
+}
+
+.rca__form > .ui-btn {
+  justify-self: start;
+}
+
+.rca__whys {
+  margin: 0 0 10px;
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.rca__why-label {
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rca__root {
+  margin: 0 0 10px;
+}
+
+/* Four figures: two rows of two below 1280 px, four in a row from there (contracts §124.3, §188.2).
+   Four across needs a cell of about 170 px for the label «Disponibilidad» (about 680 px of figures):
+   a phone has 178 px a cell with two across and about 150 px with four, and beside the sidebar
+   (from 900 px) the content is 620 px wide at 900 px, 1 100 px at 1280. Like .home-counters, the
+   count of columns follows the width. */
+.reliability__board {
+  --reliability-columns: 2;
+  margin: 0 0 10px;
+}
+
+@media (min-width: 1280px) {
+  .reliability__board {
+    --reliability-columns: 4;
+  }
+}
+
+.reliability__codes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.reliability__check {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+}
+
+.reliability__reasons {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.reliability__compare {
+  margin-top: 8px;
+  max-width: 480px;
+}
+
+.reliability__times {
+  margin-top: 16px;
+}
+
+.reliability__time-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.reliability__time-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.reliability__time-what {
+  font-weight: 600;
+}
+
+.reliability__time-values {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.report__subtitle {
+  margin: 14px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.failure-codes__code {
+  max-width: 140px;
+}
+
+.failure-codes__inactive {
+  margin-left: 8px;
+}
+
+.failure-codes__desc {
+  font-size: 13.5px;
+}

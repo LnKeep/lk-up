@@ -1,0 +1,116 @@
+/*
+ * Contracts §181.1: the machine's Recovery readiness (a lamp, a word, the thing, when, the device's
+ * detail) and its Control cabinet (a closed details with a summary line and a table). Tokens only.
+ */
+.readiness__from {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.readiness__old {
+  margin: 0 0 8px;
+  color: var(--warn-text);
+  font-weight: 600;
+}
+
+.readiness__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  border: 1px solid var(--line-2);
+  background: var(--bg-3);
+}
+
+.readiness__row {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 9rem) minmax(0, 1fr) auto;
+  grid-template-areas:
+    "status label at"
+    "detail detail detail";
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.readiness__row:last-child {
+  border-bottom: 0;
+}
+
+.readiness__status {
+  grid-area: status;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.readiness__label {
+  grid-area: label;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.readiness__at {
+  grid-area: at;
+  white-space: nowrap;
+}
+
+.readiness__detail {
+  grid-area: detail;
+  padding-left: calc(10px + 8px);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 599px) {
+  .readiness__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "status at"
+      "label label"
+      "detail detail";
+  }
+
+  .readiness__detail {
+    padding-left: 0;
+  }
+}
+
+.cabinet {
+  margin: 14px 0 0;
+}
+
+.cabinet__title {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 6px 0;
+}
+
+.cabinet__summary {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.cabinet__scroll {
+  margin: 8px 0;
+}
+
+.cabinet__stock {
+  white-space: normal;
+}
+
+.cabinet__part {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.cabinet__more,
+.cabinet__note,
+.cabinet__none {
+  margin: 8px 0 0;
+  font-size: 14px;
+}

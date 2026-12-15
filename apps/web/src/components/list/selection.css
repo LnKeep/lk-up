@@ -1,0 +1,91 @@
+/*
+ * The selection of a list (contracts §79.1): a box per row and a sticky bar at the bottom — on a
+ * phone above the fixed tab bar and the home indicator, like the work order's action bar.
+ */
+
+.list-select {
+  position: sticky;
+  bottom: calc(var(--shell-tabs-h, 0px) + env(safe-area-inset-bottom, 0px));
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  min-width: 0;
+  margin: 18px calc(-1 * var(--gutter)) 0;
+  padding: 12px var(--gutter) calc(12px + var(--shell-tabs-rise, 0px));
+  border-top: 1px solid var(--line-2);
+  background: var(--bg-2);
+}
+
+:root[data-keyboard="open"] .list-select:not(:focus-within) {
+  display: none;
+}
+
+.list-select__count {
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.list-select__note {
+  flex-basis: 100%;
+  order: 3;
+  margin: 0;
+  font-size: 13px;
+}
+
+.list-select__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.list-select__box {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--ink);
+  vertical-align: middle;
+}
+
+/* The tree rows of the Assets page: the box before the toggle. */
+.atree__row .list-select__box {
+  flex: none;
+  margin-right: 6px;
+}
+
+/* The bulk dialogs (contracts §79.2–79.4). */
+.bulk-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: min(420px, 100%);
+}
+
+.bulk-summary {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.bulk-summary li + li {
+  margin-top: 4px;
+}
+
+.bulk-skips {
+  max-height: 160px;
+  margin: 0;
+  padding-left: 18px;
+  overflow-y: auto;
+  font-size: 13px;
+}
+
+.bulk-progress {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+}

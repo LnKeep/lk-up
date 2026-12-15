@@ -1,0 +1,145 @@
+/*
+ * Components (contracts §37): the position's component block and its sheet, the positions list
+ * of a machine, the Components view of /assets and the component page. Paper for the lists and
+ * forms, lamps only in the badges. Tokens only.
+ */
+
+.cmp-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 0 0 12px;
+}
+
+.cmp-now__serial {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.cmp-now__name {
+  font-weight: 600;
+}
+
+.cmp-now__race {
+  flex: 1 1 100%;
+  color: var(--warn-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cmp-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+/* The Replace / Install / Remove sheet */
+.cmp-sheet {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 14px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+}
+
+.cmp-sheet__current {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.cmp-sheet__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.cmp-sheet__wide {
+  grid-column: 1 / -1;
+}
+
+/* The note keeps its lines: «Sent for repair …» is the first one (contracts §164.3) */
+.cmp-note {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Installation history and the positions list: one line per record */
+.cmp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cmp-list__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 40px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cmp-list__when {
+  min-width: 130px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.cmp-list__action {
+  font-weight: 600;
+}
+
+.cmp-list__serial {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cmp-list__position {
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.cmp-list__wo {
+  font-size: 13.5px;
+}
+
+.cmp-list__by {
+  font-size: 13px;
+}
+
+.cmp-list__note {
+  flex: 1 1 100%;
+  font-size: 13px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+/* The Components view of /assets */
+.cmp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.cmp-toolbar__search {
+  flex: 1 1 240px;
+  max-width: 420px;
+}
+
+.cmp-toolbar__actions {
+  margin-left: auto;
+}
+
+/* The component page */
+.cmp-page {
+  max-width: 860px;
+}

@@ -1,0 +1,75 @@
+/* Contracts §115.4: Settings → API — the base address with Copy, the links, the token table, the
+   example call. */
+.api-tokens__base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 14px;
+  min-width: 0;
+}
+
+.api-tokens__base code,
+.api-tokens__curl {
+  font-family: var(--mono);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.api-tokens__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0 0 14px;
+}
+
+.api-tokens__curl {
+  display: block;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line, currentColor);
+  border-radius: 6px;
+  white-space: pre-wrap;
+  user-select: all;
+}
+
+.api-tokens__sub {
+  display: block;
+  font-size: 13px;
+}
+
+/* Contracts §123.10: AI assistants (MCP) — the snippets reuse the curl block; the warning is a callout. */
+.api-tokens__mcp {
+  margin-top: 8px;
+}
+
+.api-tokens__mcp-title {
+  margin: 18px 0 8px;
+  font-size: 15px;
+}
+
+.api-tokens__mcp-row {
+  margin: -6px 0 10px;
+}
+
+.api-tokens__warning {
+  margin: 18px 0 0;
+  border-left: 3px solid var(--warn-edge);
+  padding-left: 10px;
+}
+
+/* Contracts §123.12 (4): the switch of a «Read and write» token, and its tag in the list. */
+.api-tokens__assistant {
+  margin: 0 0 14px;
+}
+
+.api-tokens__assistant .settings__note {
+  margin: 4px 0 0 24px;
+}
+
+.api-tokens__tag {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--warn-edge);
+}

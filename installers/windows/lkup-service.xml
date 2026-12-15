@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  LineKeeper Up — WinSW 2.12 service configuration (plan 5.3).
+  lkup.iss installs this file next to lkup.exe and lkup-service.exe (a copy of WinSW.NET461.exe,
+  pinned by version and SHA-256 in .github/workflows/windows-installer.yml). WinSW reads the XML
+  whose basename matches its own, so the two names must stay in step. The installer registers the
+  service with "lkup-service.exe install" and removes it with "uninstall"; elements under
+  "Installation" below only take effect on (re)install, which the installer does on every upgrade.
+  WinSW expands environment variables (%ProgramData%, and %BASE% = this file's folder) in values.
+  Reference: https://github.com/winsw/winsw/blob/v2.12.0/doc/xmlConfigFile.md
+-->
+<service>
+  <id>lkup</id>
+  <name>LineKeeper Up</name>
+  <description>LineKeeper Up server: assets, work orders and preventive maintenance for this plant (https://127.0.0.1:8420/).</description>
+
+  <executable>%BASE%\lkup.exe</executable>
+  <arguments>serve</arguments>
+
+  <!-- Installation -->
+  <startmode>Automatic</startmode>
+  <onfailure action="restart" delay="5 sec"/>
+  <onfailure action="restart" delay="30 sec"/>
+  <resetfailure>1 hour</resetfailure>
+
+  <!-- Runtime: the data directory (keys, database, backups) and the logs live under ProgramData,
+       which the installer restricts to SYSTEM and Administrators and the uninstaller keeps. -->
+  <env name="LKUP_DATA_DIR" value="%ProgramData%\LineKeeper Up"/>
+  <!-- The server issues its TLS certificate from the network addresses it sees at start, and Wi-Fi
+       comes up about 20 s after Windows boots, so it waits up to this many seconds for an address
+       (no delayed start needed). -->
+  <env name="LKUP_WAIT_FOR_NETWORK" value="60"/>
+  <logpath>%ProgramData%\LineKeeper Up\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>8</keepFiles>
+  </log>
+
+  <!-- Stop: WinSW sends Ctrl+C (the server exports the journal and closes the database), then
+       kills the process after the timeout. -->
+  <stopparentprocessfirst>true</stopparentprocessfirst>
+  <stoptimeout>20 sec</stoptimeout>
+</service>

@@ -1,0 +1,101 @@
+/*
+ * Voice notes (contracts §161): the Record button and its states, the player, the section on a
+ * request and a machine. Tokens only; the player is the browser's own.
+ */
+.voice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.voice:not([data-phase="idle"]) {
+  flex-basis: 100%;
+}
+
+.voice__live,
+.voice__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.voice__review {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.voice__line {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 14px;
+}
+
+.voice__audio {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  min-height: 40px;
+}
+
+/* A red lamp while the microphone is open; it holds still for reduced motion. */
+.voice__lamp {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--stop);
+  box-shadow: 0 0 0 3px var(--stop-ring);
+  animation: voice-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes voice-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice__lamp {
+    animation: none;
+  }
+}
+
+.voice-player {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.voice-player__length {
+  font-size: 13px;
+}
+
+.voice-notes {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.voice-notes__list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.voice-notes__item {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+
+.voice-notes__meta {
+  font-size: 14px;
+}

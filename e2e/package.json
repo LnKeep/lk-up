@@ -1,0 +1,20 @@
+{
+  "name": "@lkup/e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright smoke tests and the sync stand against the real server (or vite preview with E2E_TARGET=preview)",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "playwright test",
+    "test:sync": "playwright test --project=sync",
+    "install-browsers": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@lkup/schema": "workspace:*",
+    "@lkup/sync": "workspace:*",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^24.0.0",
+    "pdf-lib": "^1.17.1"
+  }
+}

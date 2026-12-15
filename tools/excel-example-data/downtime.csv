@@ -1,0 +1,5 @@
+asset,started,ended,reason,note,work order
+A-0015,2026-09-27 16:47,2026-09-29 19:46,breakdown,,WO-6
+A-0004,2026-09-27 16:48,2026-09-27 16:52,no material,"Label roll ran out, waiting for a new roll from the warehouse.",
+A-0006,2026-10-02 21:24,2026-10-02 21:24,other,,
+A-0006,2026-10-02 21:24,2026-10-02 21:25,other,,

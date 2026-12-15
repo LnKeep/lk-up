@@ -1,0 +1,77 @@
+/*
+ * Print styles: skeleton only (plan 5.8). Label sheets for asset QR codes come with phase 2a.
+ * Import from a page that prints; the app shell hides its chrome under @media print.
+ */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  /* `body` raises specificity over the component styles without !important. */
+  body .ui-shell__top,
+  body .ui-shell__footer,
+  body .ui-no-print {
+    display: none;
+  }
+
+  .ui-shell__main {
+    padding: 0;
+  }
+}
+
+/* A sheet of labels: a fixed grid of cells that never split across pages. */
+.ui-print-labels {
+  display: grid;
+  gap: 0;
+  break-inside: avoid;
+}
+
+.ui-print-label {
+  break-inside: avoid;
+  overflow: hidden;
+  padding: 3mm;
+  font-family: var(--font);
+  color: #000;
+}
+
+/* Avery L7160 / 5160-style sheets: 3 columns, 63.5 x 38.1 mm (A4, 21 per sheet). */
+.ui-print-labels--avery-l7160 {
+  grid-template-columns: repeat(3, 63.5mm);
+  grid-auto-rows: 38.1mm;
+  column-gap: 2.5mm;
+}
+
+/* Avery 5160 (US Letter): 3 columns, 2.625 x 1 in (30 per sheet). */
+.ui-print-labels--avery-5160 {
+  grid-template-columns: repeat(3, 2.625in);
+  grid-auto-rows: 1in;
+  column-gap: 0.125in;
+}
+
+/* Thermal / roll labels 50 x 25 mm: one label per page. */
+@page label-50x25 {
+  size: 50mm 25mm;
+  margin: 0;
+}
+
+.ui-print-labels--50x25 {
+  grid-template-columns: 50mm;
+  grid-auto-rows: 25mm;
+}
+
+.ui-print-labels--50x25 > .ui-print-label {
+  page: label-50x25;
+  break-after: page;
+}
+
+.ui-print-label__code {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

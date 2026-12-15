@@ -1,0 +1,7 @@
+# filled by scripts/bundle-server.sh
+server/
+# xcodebuild / SwiftPM output
+build/
+dist/
+.build/
+*.xcuserdatad/

@@ -1,0 +1,16 @@
+/* Delete… at the end of a record page (components/DeleteAction.tsx): a quiet line above the
+   sticky action bar; the confirm dialog lists what stands in the way. */
+.delete-action {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.delete-dialog__blockers {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.delete-dialog__blockers li + li {
+  margin-top: 4px;
+}

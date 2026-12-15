@@ -1,0 +1,163 @@
+/* Contracts §93: the «?» beside a page's title and the help side sheet. Colours from the tokens. */
+
+.help-button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-top: 4px;
+  border: 1px solid var(--line-3);
+  border-radius: 50%;
+  background: var(--bg-2);
+  color: var(--ink-2);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.help-button:hover,
+.help-button[aria-expanded="true"] {
+  color: var(--ink);
+  border-color: var(--ink-2);
+}
+
+.help-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media print {
+  .help-button {
+    display: none;
+  }
+}
+
+.help-root {
+  position: fixed;
+  inset: 0;
+  /* The sheet runs the full height: above the shell's sticky top rail (100) and its phone sheet
+     (150), below the full-screen viewers (300). */
+  z-index: 250;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.help-root__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: var(--scrim);
+  cursor: default;
+}
+
+.help-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(100%, 440px);
+  height: 100%;
+  overflow-y: auto;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  background: var(--bg);
+  color: var(--ink);
+  border-left: 1px solid var(--line-2);
+  box-shadow: var(--lift);
+}
+
+.help-sheet:focus {
+  outline: none;
+}
+
+.help-sheet__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.help-sheet__title {
+  font-family: var(--display);
+  font-stretch: var(--type-title-wdth);
+  font-weight: var(--type-title-weight);
+  font-size: var(--type-title-size);
+  line-height: var(--type-title-lh);
+  letter-spacing: var(--type-title-ls);
+}
+
+.help-sheet__page {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--ink-2);
+}
+
+.help-sheet__page h3,
+.help-sheet__page h4 {
+  margin-top: 6px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.help-sheet__page ul,
+.help-sheet__page ol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 20px;
+}
+
+.help-sheet__page ul {
+  list-style: disc;
+}
+
+.help-sheet__page ol {
+  list-style: decimal;
+}
+
+.help-sheet__page strong {
+  color: var(--ink);
+}
+
+.help-sheet__page a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.help-sheet__list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.help-sheet__list button {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.help-sheet__list button:hover {
+  background: var(--bg-2);
+}
+
+.help-sheet__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}

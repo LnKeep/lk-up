@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Automatic backup copies (plan 5.3, profile full): registered by the app when the person chooses a
+  folder in Settings or in the last step of the assistant. Every hour, and at login, launchd runs the
+  app's executable with dash-dash-copy-backups (LKUpKit BackupCommand): a snapshot when the newest is a
+  day old, then the new snapshots, journal days and attachments are copied into that folder. It exits
+  when done; the log is ~/Library/Logs/lkup/backup.log.
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>net.linekeeper.up.mac.backup</string>
+	<key>BundleProgram</key>
+	<string>Contents/MacOS/LineKeeperUp</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>Contents/MacOS/LineKeeperUp</string>
+		<string>--copy-backups</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartInterval</key>
+	<integer>3600</integer>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>LowPriorityIO</key>
+	<true/>
+</dict>
+</plist>

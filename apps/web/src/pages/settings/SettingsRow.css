@@ -1,0 +1,67 @@
+/* Settings → a row (contracts §185.1): 56 px, the title, the description under it, the value and «›»
+   at the end. Tokens only. */
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 14px;
+  color: var(--ink);
+  transition: background-color 0.15s;
+}
+
+.settings-row + .settings-row {
+  border-top: 1px solid var(--line);
+}
+
+.settings-row--link:hover {
+  background: var(--bg-3);
+}
+
+.settings-row__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.settings-row__title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+.settings-row__desc {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.settings-row__value {
+  flex: none;
+  max-width: 45%;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.settings-row__control {
+  flex: none;
+}
+
+.settings-row__chev {
+  flex: none;
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* A phone: the title and the value on one line; the description is still searched. */
+@media (max-width: 599px) {
+  .settings-row__desc {
+    display: none;
+  }
+}

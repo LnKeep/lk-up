@@ -1,0 +1,1 @@
+ALTER TABLE `procedure` ADD `check_when` text;

@@ -1,0 +1,891 @@
+/*
+ * Assets and locations (plan 4.2, 5.8; contracts §21): paper for the trees, forms and the long
+ * page, lamps only in the badges and rows; the label sheets and their print layout.
+ * Tokens only; no new colors (the labels print black on white).
+ */
+
+/* Header actions of /assets (manager and up) */
+.asset-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Scan + the code field */
+.asset-scan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin: 0 0 20px;
+}
+
+.asset-scan__form {
+  display: flex;
+  flex: 1 1 260px;
+  gap: 10px;
+  max-width: 420px;
+}
+
+.asset-scan__form .ui-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.asset-scan__error {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--stop-text);
+  font-weight: 600;
+}
+
+.asset-scan__video {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  background: #000;
+  object-fit: cover;
+}
+
+.asset-count {
+  margin: 0 0 8px;
+}
+
+/* The trees */
+.atree-site {
+  margin-bottom: 24px;
+}
+
+.atree-site__title {
+  font-family: var(--display);
+  font-stretch: var(--type-title-wdth);
+  font-weight: var(--type-title-weight);
+  font-size: var(--type-title-size);
+  line-height: var(--type-title-lh);
+  letter-spacing: var(--type-title-ls);
+  margin: 0 0 6px;
+}
+
+.atree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.atree .atree {
+  padding-left: 22px;
+}
+
+.atree--flat {
+  border-top: 1px solid var(--line);
+}
+
+.atree__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-height: 44px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.atree__row--location {
+  font-weight: 600;
+}
+
+.atree__toggle,
+.atree__toggle-spacer {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.atree__toggle {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-button);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.atree__toggle:hover {
+  background: var(--bg-2);
+}
+
+.atree__loc-name {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.atree__code {
+  min-width: 64px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.atree__count {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.atree__name {
+  flex: 1 1 160px;
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.atree__path {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* Forms */
+.asset-form {
+  margin-top: 8px;
+}
+
+/* Contracts §102.3: Purchase and value, a group of three fields in the asset form. */
+.asset-form__group {
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  margin: 0;
+  padding: 8px 12px 4px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.asset-form__legend {
+  font-weight: 600;
+  padding: 0 4px;
+}
+
+/* Contracts §102.3: the Value section of the asset page. */
+.asset-value__note {
+  font-size: 13px;
+}
+
+.asset-value__breakdown {
+  display: block;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/*
+ * The asset page (contracts §183): rows that fold below 900 px, every section open from 900 px, two
+ * columns from 1280 px. Its width, at most 1 100 px of text, is the shell's (`shell/page-width.ts`,
+ * contracts §188.5), not a rule of its own.
+ */
+
+/* The two lines under the header: where the machine stands, and its Operator check. */
+.asset__where {
+  margin: 0 0 8px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.asset__check {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 10px;
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.asset__check a,
+.asset__where a {
+  text-decoration: underline;
+  text-decoration-color: var(--line-3);
+}
+
+.asset__rows {
+  margin: 12px 0 8px;
+}
+
+.asset__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+  margin: 12px 0 0;
+}
+
+.asset__col {
+  min-width: 0;
+}
+
+.asset__code {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.asset__badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.asset__crit {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.asset__crit[data-criticality="high"] {
+  color: var(--stop-text);
+}
+
+.asset__crit[data-criticality="medium"] {
+  color: var(--warn-text);
+}
+
+/* Contracts §169.4: «3 remarks in 14 days — make a work order», a quiet note above the card. */
+.asset__repeat {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-2);
+  border-left: 4px solid var(--warn);
+  background: var(--bg-3);
+  font-weight: 600;
+}
+
+.asset__top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.asset__photo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.asset__photo-button {
+  display: block;
+  padding: 0;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+  cursor: zoom-in;
+}
+
+.asset__photo-button img {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+.asset__photo-empty {
+  margin: 0;
+  padding: 28px 16px;
+  border: 1px dashed var(--line-2);
+  text-align: center;
+}
+
+.asset__photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.asset__error {
+  margin: 0;
+  color: var(--stop-text);
+  font-weight: 600;
+}
+
+.asset__facts {
+  margin: 0;
+}
+
+.asset__facts dd a {
+  text-decoration: underline;
+  text-decoration-color: var(--line-3);
+}
+
+.asset__facts dd a:hover {
+  text-decoration-color: var(--ink);
+}
+
+.asset__children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.asset__qr-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.asset__qr-image {
+  width: 148px;
+  height: 148px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--line-2);
+}
+
+.asset__qr-image svg,
+.lbl__qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.asset__qr-wait {
+  max-width: 220px;
+  margin: 0;
+}
+
+.asset__qr-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.asset__qr-code {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.asset__subtitle {
+  margin: 16px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.asset__wos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.asset__wo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  min-height: 48px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.asset__wo-link {
+  display: flex;
+  flex: 1 1 240px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  color: var(--ink);
+}
+
+.asset__wo-number {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.asset__wo-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.asset__actions .ui-btn {
+  text-align: center;
+}
+
+/*
+ * The machine's action bar (contracts §183.4): one row — the main button and ⋯ below 900 px, the
+ * first three and ⋯ from 900 px. The ⋯ menu is the page menu of the package; its sheet and its
+ * popover sit in the bar's stacking layer, so while it is open the bar rises above the tab bar.
+ */
+.asset__bar .wo__buttons {
+  flex-wrap: nowrap;
+  align-items: stretch;
+}
+
+.asset__bar .wo__buttons .ui-btn,
+.asset__bar .ui-page-menu__button {
+  min-height: 56px;
+}
+
+.asset__bar .wo__buttons .ui-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 12px;
+}
+
+.asset__bar .ui-page-menu {
+  flex: none;
+}
+
+.asset__bar .ui-page-menu__button {
+  width: 56px;
+  height: auto;
+}
+
+.asset__bar:has(.ui-page-menu__button[aria-expanded="true"]) {
+  z-index: 170;
+}
+
+/* The bar is at the foot of the screen: from 600 px the popover opens upwards. */
+@media (min-width: 600px) {
+  .asset__bar .ui-page-menu__panel {
+    top: auto;
+    bottom: calc(100% + 6px);
+  }
+}
+
+/* Edit is a link in the header from 900 px; below, the rail's ⋯ carries it. */
+@media (max-width: 899px) {
+  .asset .asset__edit {
+    display: none;
+  }
+}
+
+/* From 900 px the crumbs above the title carry the place. */
+@media (min-width: 900px) {
+  .asset__where {
+    display: none;
+  }
+
+  .asset__bar .wo__buttons .ui-btn {
+    flex: 0 0 auto;
+  }
+}
+
+.asset__lightbox {
+  max-width: min(960px, calc(100vw - 32px));
+}
+
+.asset__lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  margin: 0 auto;
+}
+
+@media (min-width: 900px) {
+  .asset__top {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+  }
+}
+
+/* In a column the photo sits above the facts, as on a phone. */
+.asset__cols .asset__top {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* CSV imports */
+.csv-help {
+  max-width: 70ch;
+}
+
+.csv-source {
+  display: grid;
+  gap: 14px;
+  max-width: 720px;
+  margin-bottom: 24px;
+}
+
+.csv-source__file {
+  max-width: 100%;
+}
+
+.csv-source__paste {
+  font-size: 13px;
+}
+
+.csv-source__template {
+  font-size: 14px;
+}
+
+.csv-site {
+  max-width: 320px;
+  margin-bottom: 14px;
+}
+
+.csv-map__head {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.csv-map__sample {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.csv-counts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0 0 12px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.csv-preview {
+  max-height: 480px;
+  overflow: auto;
+}
+
+.csv-preview td {
+  white-space: normal;
+  vertical-align: top;
+}
+
+.csv-ok {
+  color: var(--run-text);
+  font-weight: 600;
+}
+
+.csv-problems {
+  margin: 0;
+  padding-left: 16px;
+  color: var(--stop-text);
+}
+
+.csv-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.csv-progress progress {
+  flex: 1 1 auto;
+  max-width: 420px;
+  height: 14px;
+}
+
+.csv-summary {
+  padding: 16px 18px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+}
+
+/* The Locations view: ticked locations and their labels (contracts §39) */
+.atree__pick {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--run);
+}
+
+.asset-picked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-3);
+  font-weight: 600;
+}
+
+/* Labels: the controls on screen, the sheets as paper */
+.lbl-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.lbl-summary {
+  margin: 0;
+}
+
+.lbl-preview {
+  overflow-x: auto;
+  padding: 16px;
+  background: var(--bg-3);
+  border: 1px solid var(--line-2);
+}
+
+.lbl-sheet {
+  box-sizing: border-box;
+  margin: 0 auto 16px;
+  background: #fff;
+  color: #000;
+  box-shadow: var(--shadow);
+}
+
+/* Avery 5160 on Letter: 0.5 in top margin, 3/16 in sides, 3 × 10 labels of 2 5/8 × 1 in. */
+.lbl-sheet--letter {
+  width: 8.5in;
+  min-height: 11in;
+  padding: 0.5in 0.1875in;
+}
+
+.lbl-sheet--50x25 {
+  width: 50mm;
+  height: 25mm;
+}
+
+.lbl {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.lbl__qr {
+  flex: 0 0 auto;
+  height: 100%;
+  aspect-ratio: 1;
+}
+
+.lbl__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6mm;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* The code is never cut: it shrinks with its length and wraps (two lines) past 16 characters. */
+.lbl__code {
+  font-size: 14pt;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.lbl__code[data-len="m"] {
+  font-size: 11pt;
+}
+
+.lbl__code[data-len="l"] {
+  font-size: 9pt;
+}
+
+.lbl__code[data-len="xl"] {
+  font-size: 7.5pt;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* A location without a code prints its name large (contracts §39): a word, not a mono code. */
+.lbl__code--name {
+  font-family: var(--display);
+  font-weight: 700;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.lbl__name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-size: 8.5pt;
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.lbl__where {
+  font-size: 6.5pt;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lbl-sheet--50x25 .lbl {
+  padding: 2mm;
+}
+
+.lbl-sheet--50x25 .lbl__code {
+  font-size: 11pt;
+}
+
+.lbl-sheet--50x25 .lbl__code[data-len="m"] {
+  font-size: 8.5pt;
+}
+
+.lbl-sheet--50x25 .lbl__code[data-len="l"] {
+  font-size: 7pt;
+}
+
+.lbl-sheet--50x25 .lbl__code[data-len="xl"] {
+  font-size: 6pt;
+}
+
+.lbl-sheet--50x25 .lbl__name {
+  font-size: 7pt;
+}
+
+/*
+ * Print: only the sheets. The shell's chrome is hidden, each Letter sheet is one named page
+ * (the bottom and right margins are a hair smaller than Avery's so rounding never spills a row
+ * onto the next page); 50 × 25 mm labels use the `label-50x25` page of @lkup/ui/print.css.
+ */
+@page lbl-letter {
+  size: letter;
+  margin: 0.5in 0.15in 0.4in 0.1875in;
+}
+
+@media print {
+  body:has(.lbl-print) .ui-shell__top,
+  body:has(.lbl-print) .ui-shell__side,
+  body:has(.lbl-print) .ui-shell__tabs,
+  body:has(.lbl-print) .ui-shell__sheet-root,
+  body:has(.lbl-print) .ui-shell__footer,
+  body:has(.lbl-print) .lbl-screen-only {
+    display: none;
+  }
+
+  /* No trailing space of the shell (min-height, the tab bar's padding) may spill a blank page. */
+  body:has(.lbl-print),
+  body:has(.lbl-print) .ui-shell {
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  body:has(.lbl-print) .ui-shell__body,
+  body:has(.lbl-print) .ui-shell__main {
+    display: block;
+  }
+
+  body:has(.lbl-print) .ui-shell__content {
+    max-width: none;
+    padding: 0;
+  }
+
+  .lbl-preview {
+    overflow: visible;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .lbl-sheet {
+    margin: 0;
+    box-shadow: none;
+  }
+
+  .lbl-sheet--letter {
+    page: lbl-letter;
+    width: auto;
+    min-height: 0;
+    padding: 0;
+    break-after: page;
+  }
+
+  .lbl-sheet--letter:last-child {
+    break-after: auto;
+  }
+
+  .lbl-sheet--50x25 {
+    width: auto;
+    height: auto;
+  }
+}
+
+/* Contracts §45: the completeness meter under the facts. */
+.asset__completeness {
+  margin: 12px 0 4px;
+}
+
+.asset__completeness-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.asset__completeness-fill {
+  display: block;
+  height: 100%;
+  background: var(--run);
+  transition: width 200ms ease-out;
+}
+
+.asset__completeness-text {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+
+/* Upsert import (contracts §71): the mode, the counts line, the Action cell */
+.csv-mode {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-2);
+}
+
+.csv-mode__legend {
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.csv-actions {
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.csv-action--new {
+  color: var(--run-text);
+  font-weight: 600;
+}
+
+.csv-action--problem {
+  color: var(--stop-text);
+  font-weight: 600;
+}
+
+.csv-changes summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.csv-changes ul {
+  margin: 4px 0 0;
+  padding-left: 16px;
+}
+
+.csv-changes__field {
+  font-weight: 600;
+}
+
+.csv-changes__from {
+  text-decoration: line-through;
+}
+
+/* Contracts §170.4: «Last: 06:05 · Olga · 1 No» under the machine's Operator check. */
+.asset__check-last {
+  display: block;
+  font-size: 13px;
+}
+
+/* Contracts §171.4: «Check due: after washdown · since 05:30» — a reminder, not a muted note. */
+.asset__check-due {
+  font-weight: 600;
+}

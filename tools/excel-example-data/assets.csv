@@ -1,0 +1,23 @@
+name,code,location,parent,kind,manufacturer,model,serial,status,criticality
+Rotary cup filler-sealer RCF-100,A-0001,Hall 1 / Line 1,,machine,,RCF-100,RCF-100-01,operational,high
+Line 1 outfeed conveyor,A-0002,Hall 1 / Line 1,,machine,Dorner,2200 Series,DR-2200-4471,operational,medium
+Thermoformer TF-2,A-0003,Hall 1 / Line 2,,machine,Multivac,R 245,MV-245-10932,operational,high
+Line 2 labeler,A-0004,Hall 1 / Line 2,,machine,Weber,Legi-Air 4050,WB-4050-7719,operational,medium
+Air compressor 1,A-0005,Utilities room,,machine,Atlas Copco,GA 30 VSD,AC-GA30-55210,operational,high
+Process water chiller,A-0006,Utilities room,,machine,Carrier,30RB 060,CR-30RB-3381,operational,medium
+Sealing station 1,A-0007,,A-0001,sub_assembly,,,,operational,high
+Filling station,A-0008,,A-0001,sub_assembly,,,,operational,high
+Drive motor,A-0009,,A-0002,position,SEW-Eurodrive,R47 DRN80M4,SEW-80M4-2210,operational,medium
+Heating plate,A-0010,,A-0003,sub_assembly,,,,operational,high
+Sealing station,A-0011,,A-0003,sub_assembly,,,,operational,high
+Label applicator,A-0012,,A-0004,sub_assembly,,,,operational,medium
+Air end,A-0013,,A-0005,sub_assembly,,,,operational,high
+Motor,A-0014,,A-0005,position,WEG,W22 30 kW,WEG-W22-88104,operational,medium
+Sealer 1 head,A-0015,,A-0007,position,,,,operational,high
+Heater 1 (zones 1–4),A-0016,,A-0007,position,Watlow,FIREROD 1/2in 400W,,operational,high
+Filler 1,A-0017,,A-0008,position,,,,operational,high
+Dosing pump,A-0018,,A-0008,position,ProMinent,Sigma/1,PM-S1-40218,operational,medium
+PT Filler 7,A-0019,,,machine,Sidel,30RB 060,,operational,medium
+PT Filler from tmpl2,A-0020,,,machine,,,,operational,
+PT Filler 1,PT-F1,,,machine,Carrier,30RB 060,,operational,medium
+PT Filler 2,PT-F2,,,machine,Carrier,30RB 060,,operational,medium

@@ -1,0 +1,132 @@
+/* The floor plan of a location (contracts §102.6, §102.7): the image, lamp pins, the zoom buttons.
+   Colours only through the tokens and the Lamp component, so every theme and the colour-blind
+   lamps follow. */
+
+.floor-plan__file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.floor-plan__frame {
+  position: relative;
+  margin: 8px 0;
+}
+
+.floor-plan__viewport {
+  position: relative;
+  overflow: hidden;
+  height: clamp(240px, 60vh, 640px);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  background: var(--bg-2);
+  /* The plan takes every touch: one finger pans, two pinch (the page scrolls around it). */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.floor-plan__viewport.is-placing {
+  cursor: crosshair;
+}
+
+.floor-plan__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.floor-plan__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.floor-plan__loading {
+  padding: 16px;
+}
+
+.floor-plan__pin {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 2px 6px;
+  border: 1px solid var(--line-3);
+  border-radius: 14px;
+  background: var(--bg-3);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transform-origin: center;
+}
+
+.floor-plan__pin.is-selected {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.floor-plan__pin:focus-visible {
+  outline: 2px solid var(--run-edge);
+  outline-offset: 2px;
+}
+
+.floor-plan__pin-label {
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.floor-plan__zoom {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+}
+
+.floor-plan__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 4px 0 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.floor-plan__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.floor-plan__edit {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.floor-plan__selected,
+.floor-plan__stale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.floor-plan__actions {
+  margin-top: 8px;
+}

@@ -1,0 +1,46 @@
+.ui-lamp {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg-4);
+  vertical-align: middle;
+  flex: none;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+
+.ui-lamp--lit.ui-lamp--run {
+  background: var(--run);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--run) 14%, transparent),
+    0 0 14px color-mix(in srgb, var(--run) 70%, transparent);
+}
+
+.ui-lamp--lit.ui-lamp--stop {
+  background: var(--stop);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--stop) 14%, transparent),
+    0 0 14px color-mix(in srgb, var(--stop) 70%, transparent);
+}
+
+.ui-lamp--lit.ui-lamp--warn {
+  background: var(--warn);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--warn) 14%, transparent),
+    0 0 14px color-mix(in srgb, var(--warn) 60%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-lamp--blink {
+    animation: ui-lamp-blink 1.1s steps(2) infinite;
+  }
+}
+
+@keyframes ui-lamp-blink {
+  50% {
+    opacity: 0.3;
+    box-shadow: none;
+  }
+}

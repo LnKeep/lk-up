@@ -1,0 +1,2 @@
+ALTER TABLE `wo_status_transition` ADD `reason_def_id` text REFERENCES hold_reason_def(id);--> statement-breakpoint
+CREATE INDEX `wo_status_transition_reason_def_idx` ON `wo_status_transition` (`reason_def_id`);

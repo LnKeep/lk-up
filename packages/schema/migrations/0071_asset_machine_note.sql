@@ -1,0 +1,1 @@
+ALTER TABLE `asset` ADD `machine_note` text;

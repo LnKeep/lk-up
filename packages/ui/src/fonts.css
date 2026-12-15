@@ -1,0 +1,20 @@
+/*
+ * Self-hosted variable fonts, copied from ../../../site/site/assets/fonts (latin subsets).
+ * Archivo carries two axes (wght 100-900, wdth 62-125 %); JetBrains Mono carries wght 100-800.
+ */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("../fonts/archivo-var-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../fonts/jetbrains-mono-var-latin.woff2") format("woff2");
+}

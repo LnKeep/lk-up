@@ -1,0 +1,21 @@
+{
+  "name": "@lkup/sync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pure TypeScript sync core: operation log, HLC, per-field LWW, authority with receipts, epochs and recovery (plan 5.2, 5.11)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@lkup/schema": "workspace:*"
+  },
+  "devDependencies": {
+    "fast-check": "^4.10.2",
+    "vitest": "^5.0.1"
+  }
+}

@@ -1,0 +1,4 @@
+name,email,role,site
+Ann Admin,admin@plant.example,admin,Rancho line
+Max Manager,max@plant.example,manager,Rancho line
+Tom Tech,,technician,Rancho line

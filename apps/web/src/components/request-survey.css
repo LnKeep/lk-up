@@ -1,0 +1,60 @@
+/* Contracts §107.6: the requester's «Did it help?» card (the bell, the request page). */
+.request-survey {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.request-survey--compact {
+  padding: 4px 0 8px 22px;
+}
+
+.request-survey__question {
+  margin: 0;
+  font-weight: 600;
+}
+
+.request-survey__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.request-survey__thanks,
+.request-survey__answer,
+.request-survey__follow-up {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.request-survey__answer[data-helped="false"] {
+  color: var(--warn-text);
+  font-weight: 600;
+}
+
+.request-survey__note {
+  font-weight: 400;
+}
+
+/* Contracts §107.6: the requester's page (`/s/:token`): one narrow column, like /report. */
+.survey {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.survey__head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.survey__head p {
+  margin: 0;
+}

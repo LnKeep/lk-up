@@ -1,0 +1,521 @@
+/*
+ * Parts, the storeroom and the labels (plan 4.2, 4.4; contracts §35): paper for the list, the form
+ * and the long page; lamps only against the minimum; the label sheets share assets.css and add the
+ * bin on the right. Tokens only; the labels print black on white.
+ */
+
+.parts-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.parts-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  margin-bottom: 18px;
+}
+
+.parts-toolbar__search {
+  flex: 1 1 240px;
+  max-width: 420px;
+}
+
+.parts-count {
+  margin: 0 0 8px;
+}
+
+/* Stock in a row: the lamp, then the quantity in mono; negative in red */
+.stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.stock__qty {
+  font-variant-numeric: tabular-nums;
+}
+
+.stock--large .stock__qty {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.stock[data-negative="true"] .stock__qty {
+  color: var(--stop-text);
+  font-weight: 700;
+}
+
+.stock__min {
+  font-size: 13px;
+}
+
+/* Contracts §72.1: the quantity to order, under the stock on the part page */
+.part__reorder {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--warn-text);
+}
+
+/* Contracts §105.9: available (on-hand minus what open work orders hold), under the stock */
+.part__available {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+/* Contracts §105.8: a reserved line on the work order — what it holds, the actions */
+.reserved__qty {
+  font-variant-numeric: tabular-nums;
+}
+
+.reserved__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.part-row__bin {
+  font-size: 13px;
+}
+
+/* Contracts §76.5: the «All sites» chip of an org-wide part, beside its code or name */
+.part__org-wide {
+  margin-inline-start: 8px;
+  vertical-align: middle;
+}
+
+/* The site an org-wide part's Receive / Adjust / Use act on */
+.part__act-site {
+  max-width: 320px;
+  margin-bottom: 12px;
+}
+
+/* The part page */
+.part {
+  max-width: 860px;
+}
+
+.part__code {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.part__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin: 0 0 24px;
+  padding: 14px 18px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+}
+
+/* Contracts §145: Reorder from a scanned label, a full row under the bin and the stock */
+.part__scan-reorder {
+  flex: 1 1 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.part__scan-reorder p {
+  margin: 0;
+}
+
+.part__bin {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.part__bin-label,
+.part__stock-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.part__bin-value {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.part__stock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.part__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+
+.part__sheet {
+  margin: 12px 0 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+}
+
+.part__fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.part__wide {
+  grid-column: 1 / -1;
+}
+
+.part__note {
+  margin: 8px 0 0;
+}
+
+/* Movements: newest first, the running stock on the right */
+.moves {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.moves__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 4px 14px;
+  align-items: baseline;
+  min-height: 44px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.moves__what {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.moves__reason {
+  font-weight: 600;
+}
+
+.moves__meta {
+  font-size: 13px;
+}
+
+.moves__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 13px;
+}
+
+.moves__delta {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.moves__delta[data-sign="minus"] {
+  color: var(--stop-text);
+}
+
+.moves__delta[data-sign="plus"] {
+  color: var(--run-text);
+}
+
+.moves__running {
+  min-width: 5ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.moves__item[data-retracted="true"] .moves__what,
+.moves__item[data-retracted="true"] .moves__delta {
+  text-decoration: line-through;
+  color: var(--ink-2);
+}
+
+/* Compatible machines on the part page; compatible parts on the asset page */
+.fits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fits__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  min-height: 44px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+
+.fits__link {
+  display: inline-flex;
+  flex: 1 1 200px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  color: var(--ink);
+}
+
+.fits__code {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.fits__name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.fits__add {
+  display: grid;
+  gap: 10px;
+  max-width: 480px;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+}
+
+.fits__add-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Labels: the bin large on the right (contracts §35) */
+.lbl--part {
+  gap: 2mm;
+}
+
+.lbl--part .lbl__text {
+  flex: 1 1 auto;
+}
+
+.lbl__bin {
+  flex: 0 0 auto;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 11mm;
+  padding: 0 1mm;
+  border-left: 1px solid #000;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 13pt;
+  line-height: 1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.lbl__bin[data-len="l"] {
+  font-size: 9pt;
+}
+
+.lbl__bin-label {
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 5.5pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lbl-sheet--50x25 .lbl__bin {
+  font-size: 10pt;
+  min-width: 9mm;
+}
+
+.lbl-sheet--50x25 .lbl__bin[data-len="l"] {
+  font-size: 7pt;
+}
+
+@media (min-width: 600px) {
+  .part__fields {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Parts used on a work order (contracts §36): the lines share the movement grid, plus a cost
+   column and the Return… action; the totals under them, the parts cost last. */
+.used .moves__item {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.used__part {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  color: var(--ink);
+}
+
+.used__cost {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 6ch;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.used__unit-cost {
+  font-size: 12px;
+}
+
+.used__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.used__return {
+  grid-column: 1 / -1;
+  margin: 6px 0 4px;
+}
+
+.used__line[data-retracted="true"] .used__cost {
+  text-decoration: line-through;
+  color: var(--ink-2);
+}
+
+.used__totals {
+  margin: 8px 0 0;
+  padding: 8px 0 0;
+  border-top: 2px solid var(--line-2);
+}
+
+.used__total {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 4px 14px;
+  align-items: baseline;
+  padding: 4px 0;
+}
+
+.used__total dt {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.used__total dd {
+  margin: 0;
+  min-width: 5ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.used__total--sum {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.used__sheet {
+  margin-top: 12px;
+}
+
+/* The machine's bill of materials (contracts §80.2): a line is the «fits» row with the quantity,
+   the stock here and the costs; the total under the lines; «Also fits» below. */
+.bom__qty {
+  min-width: 6ch;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bom__total {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0;
+  padding: 8px 0 0;
+  border-top: 2px solid var(--line-2);
+  font-weight: 700;
+}
+
+.bom__export {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.bom__also {
+  margin-top: 16px;
+}
+
+.bom__edit {
+  flex: 1 1 100%;
+  display: grid;
+  gap: 8px;
+  max-width: 480px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+}
+
+/* Use the BOM… on a work order (contracts §80.3): one row per line with its tick and quantity. */
+.bom-use__line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 7rem;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.bom-use__line .stock,
+.bom-use__line .ui-field__error,
+.bom-use__line .bom-use__meta {
+  grid-column: 2 / -1;
+}
+
+.bom-use__check {
+  width: 22px;
+  height: 22px;
+}
+
+/* Contracts §84.3: whom to order from, under the Reorder quantity. */
+.part-row__vendor {
+  display: block;
+  font-size: 0.85em;
+}
+
+/* Contracts §109.3: Reorder everything below min — the groups per vendor and site. */
+.parts-toolbar__reorder {
+  margin-left: auto;
+}
+
+.reorder-all__group {
+  margin: 12px 0;
+}
+
+.reorder-all__vendor {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.reorder-all__done {
+  margin: 8px 0;
+  padding-left: 20px;
+}

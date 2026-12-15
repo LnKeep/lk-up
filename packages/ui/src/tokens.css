@@ -1,0 +1,253 @@
+/*
+ * Andon-board design tokens for the LineKeeper Up web app.
+ * Ported from ../../../site/site/styles.css (`:root` = the wall, the board-object scope = dark).
+ * The wall and the board share one set of variable names; a board object swaps their values.
+ * Make a surface dark only by adding `.on-board` (or using <Board>), never by painting colors by hand.
+ * The token names are the site's names; the mapping to DESIGN.md roles is in README.md.
+ *
+ * Widths (contracts §188): the app has three, and CSS custom properties cannot drive `@media`, so
+ * they are a convention held by `apps/web/src/lib/breakpoints.test.ts`, not a token. A phone is
+ * `(max-width: 599px)`, a tablet 600–899 (the phone's frame and content, wider), a desktop
+ * `(min-width: 900px)`; the one documented exception is the wide `(min-width: 1280px)` /
+ * `(max-width: 1279px)`. `(max-width: 359px)` stays for the 320 px phone's rail and nothing else.
+ * A rule that swaps the phone's way for the desktop's moves at 899 / 900; one that only says
+ * whether boxes fit moves at 599 / 600. Height, orientation, pointer, print and motion queries are
+ * no width rule. The constants are in `apps/web/src/lib/narrow.ts`.
+ */
+:root {
+  color-scheme: light;
+
+  /* Surfaces: the wall */
+  --bg: #ebeae6; /* wall */
+  --bg-2: #f6f5f2; /* wall-raised: a featured cell */
+  --bg-3: #ffffff; /* wall-white */
+  --bg-4: #d9d8d2; /* wall-relief: unlit lamp, scrollbar thumb */
+
+  /* Text: ink on the wall */
+  --ink: #121317;
+  --ink-2: #3f4146; /* ink-dim */
+  --muted: #5f625e; /* ink-muted, 5.2:1 on the wall */
+
+  /* Hairlines: three weights, ink at 10 / 18 / 34 % */
+  --line: rgba(18, 19, 23, 0.1);
+  --line-2: rgba(18, 19, 23, 0.18);
+  --line-3: rgba(18, 19, 23, 0.34);
+
+  /* Lamps: the only color. `*-text` keeps AA as text on the wall, `*-ink` is text on a lamp fill. */
+  --run: #3be37f;
+  --run-lit: #57ea92;
+  --run-edge: #1f8a4c;
+  --run-ink: #052a14;
+  --run-text: #0b6d35;
+  --stop: #ff5f52;
+  --stop-lit: #ff7a6f;
+  --stop-edge: #a8261c;
+  --stop-ink: #2b0a07;
+  --stop-text: #c4271c;
+  --warn: #ffb648;
+  --warn-lit: #ffc46b;
+  --warn-edge: #9a5f00;
+  --warn-ink: #2a1800;
+  --warn-text: #8a5200;
+  /* Derived from the lamp, so they follow the color-blind lamps below. */
+  --run-wash: color-mix(in srgb, var(--run) 5%, transparent);
+  /* Hover inside a surface and the current row: the surface's ink, thinned; the board redeclares
+     them so they resolve with its own ink (the color-literals test keeps hand-painted washes out). */
+  --wash: color-mix(in srgb, var(--ink) 4%, transparent);
+  --wash-2: color-mix(in srgb, var(--ink) 6%, transparent);
+  --run-ring: color-mix(in srgb, var(--run) 18%, transparent);
+  --stop-ring: color-mix(in srgb, var(--stop) 18%, transparent);
+  --warn-ring: color-mix(in srgb, var(--warn) 18%, transparent);
+  /* A search hit: the warn lamp washed over the text. */
+  --mark: color-mix(in srgb, var(--warn) 35%, transparent);
+
+  /* Radii: pushbuttons 2px, controls 4px, cells and tables 0 */
+  --r-button: 2px;
+  --r: 4px;
+  --r-lg: 6px;
+  --r-xl: 8px;
+
+  /* Shadows: only overlays cast the lift; pushbuttons carry an inset bevel */
+  --shadow: 0 24px 60px rgba(18, 19, 23, 0.18);
+  /* Overlays: the dimmed page behind a dialog or sheet, and the lift of what sits on top. */
+  --scrim: rgba(14, 15, 17, 0.55);
+  --lift: 0 24px 64px rgba(0, 0, 0, 0.45);
+  --lift-up: 0 -24px 60px rgba(0, 0, 0, 0.45);
+  --pop: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --bevel: inset 0 0 0 1px rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+  --bevel-ghost: inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+  --bevel-pressed: inset 0 0 0 1px rgba(255, 255, 255, 0.2), inset 0 2px 6px rgba(0, 0, 0, 0.4);
+
+  /* Font stacks: one grotesque by width, one mono for tags, values and time codes */
+  --font: "Archivo", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --display: "Archivo", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Typography scale (DESIGN.md): size / weight / line-height / tracking / width */
+  --type-display-size: clamp(34px, 4.6vw, 62px);
+  --type-display-weight: 800;
+  --type-display-lh: 0.98;
+  --type-display-ls: -0.005em;
+  --type-display-wdth: 125%;
+  --type-headline-size: clamp(28px, 3.3vw, 42px);
+  --type-headline-weight: 700;
+  --type-headline-lh: 1.06;
+  --type-headline-ls: -0.015em;
+  --type-headline-wdth: 112%;
+  --type-title-size: 21px;
+  --type-title-weight: 700;
+  --type-title-lh: 1.25;
+  --type-title-ls: -0.01em;
+  --type-title-wdth: 106%;
+  --type-value-size: 26px;
+  --type-value-weight: 700;
+  --type-value-lh: 1.1;
+  --type-value-ls: -0.01em;
+  --type-value-wdth: 106%;
+  --type-body-size: 17px;
+  --type-body-weight: 400;
+  --type-body-lh: 1.6;
+  --type-label-size: 12px;
+  --type-label-weight: 600;
+  --type-label-lh: 1.4;
+  --type-label-ls: 0.12em;
+  --type-label-wdth: 112%;
+  --type-pushbutton-size: 14.5px;
+  --type-pushbutton-weight: 700;
+  --type-pushbutton-lh: 1.25;
+  --type-pushbutton-ls: 0.04em;
+  --type-pushbutton-wdth: 106%;
+  --type-mono-size: 12.5px;
+  --type-mono-weight: 400;
+  --type-mono-lh: 1.45;
+
+  /* Layout */
+  --wrap: 1280px;
+  /* The text of a record or a form, at most (contracts §188.5): `AppShell` `width="narrow"`. */
+  --wrap-narrow: 1100px;
+  --nav-h: 56px;
+  --gutter: 16px;
+  --gutter-wide: 28px;
+}
+
+/*
+ * Appearance (chosen per device in Settings → Appearance; `apps/web/src/lib/theme.ts` sets the
+ * attributes on <html> before the first paint). No attribute is the light wall above, the default.
+ * A theme swaps surfaces, ink and hairlines only. The three lamps keep their meaning everywhere:
+ * only `data-lamps="cvd"` moves their hues, and then to hues that stay apart for red–green color
+ * blindness (run → azure, stop → vermilion, warn unchanged). Never a free color, never a fourth lamp.
+ * Themes are screen only: printouts always use the light wall.
+ */
+:root[data-lamps="cvd"] {
+  --run: #36b0ff;
+  --run-lit: #5cc0ff;
+  --run-edge: #0b6aa8;
+  --run-ink: #03263d;
+  --run-text: #0a5a91;
+  --stop: #f2601f;
+  --stop-lit: #ff7a40;
+  --stop-edge: #9a3208;
+  --stop-ink: #2b0a02;
+  --stop-text: #b0380a;
+}
+
+/* Dark: a graphite wall for night shifts and dark halls; the board stays darker than the wall. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #1c1d20;
+    --bg-2: #232428;
+    --bg-3: #2a2c30;
+    --bg-4: #3a3c41;
+    --ink: #f2f2ee;
+    --ink-2: #c9cbc6;
+    --muted: #a3a6a1;
+    --line: rgba(255, 255, 255, 0.1);
+    --line-2: rgba(255, 255, 255, 0.2);
+    --line-3: rgba(255, 255, 255, 0.36);
+    --run-text: var(--run);
+    --stop-text: var(--stop-lit);
+    --warn-text: var(--warn);
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    --scrim: rgba(0, 0, 0, 0.6);
+    --pop: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Auto: the same dark values while the device itself is in dark mode. */
+@media screen and (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    color-scheme: dark;
+    --bg: #1c1d20;
+    --bg-2: #232428;
+    --bg-3: #2a2c30;
+    --bg-4: #3a3c41;
+    --ink: #f2f2ee;
+    --ink-2: #c9cbc6;
+    --muted: #a3a6a1;
+    --line: rgba(255, 255, 255, 0.1);
+    --line-2: rgba(255, 255, 255, 0.2);
+    --line-3: rgba(255, 255, 255, 0.36);
+    --run-text: var(--run);
+    --stop-text: var(--stop-lit);
+    --warn-text: var(--warn);
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    --scrim: rgba(0, 0, 0, 0.6);
+    --pop: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* High contrast: white and black, heavy hairlines, lamp text at 7:1 — for sunlight and weak eyes. */
+@media screen {
+  :root[data-theme="contrast"] {
+    --bg: #ffffff;
+    --bg-2: #f2f2ef;
+    --bg-3: #ffffff;
+    --bg-4: #c4c4bd;
+    --ink: #000000;
+    --ink-2: #1c1d20;
+    --muted: #34363b;
+    --line: rgba(0, 0, 0, 0.3);
+    --line-2: rgba(0, 0, 0, 0.55);
+    --line-3: rgba(0, 0, 0, 0.85);
+    --run-text: #07522a;
+    --stop-text: #9e1b12;
+    --warn-text: #653b00;
+  }
+
+  :root[data-theme="contrast"][data-lamps="cvd"] {
+    --run-text: #084a78;
+    --stop-text: #8a2c05;
+  }
+
+  :root[data-theme="contrast"] .on-board {
+    --ink-2: #e4e5e1;
+    --muted: #c9cbc6;
+    --line: rgba(255, 255, 255, 0.24);
+    --line-2: rgba(255, 255, 255, 0.4);
+    --line-3: rgba(255, 255, 255, 0.6);
+  }
+}
+
+/* The board-object scope: the same names, dark values. Lamp hues used as text resolve to the lamp. */
+.on-board {
+  color-scheme: dark;
+  --bg: #0e0f11; /* board-black */
+  --bg-2: #141517; /* board-raised */
+  --bg-3: #1a1c1f; /* board-inset */
+  --bg-4: #232529; /* board-relief */
+  --wash: color-mix(in srgb, var(--ink) 4%, transparent);
+  --wash-2: color-mix(in srgb, var(--ink) 6%, transparent);
+  --ink: #f2f2ee; /* led-white */
+  --ink-2: #c9cbc6; /* led-dim */
+  --muted: #8f928e; /* led-muted */
+  --line: rgba(255, 255, 255, 0.1);
+  --line-2: rgba(255, 255, 255, 0.2);
+  --line-3: rgba(255, 255, 255, 0.36);
+  --run-text: var(--run);
+  --stop-text: var(--stop);
+  --warn-text: var(--warn);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  background: var(--bg);
+  color: var(--ink);
+}

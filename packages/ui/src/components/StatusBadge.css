@@ -1,0 +1,26 @@
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font);
+  font-stretch: var(--type-label-wdth);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  letter-spacing: var(--type-label-ls);
+  line-height: var(--type-label-lh);
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.ui-badge--run {
+  color: var(--run-text);
+}
+
+.ui-badge--stop {
+  color: var(--stop-text);
+}
+
+.ui-badge--warn {
+  color: var(--warn-text);
+}

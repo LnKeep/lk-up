@@ -1,0 +1,247 @@
+# Windows installer (plan 5.3; 4.3 items 9 and 10): compiles installers/windows/lkup.iss with Inno
+# Setup around the Windows server binary, a pinned WinSW and the LineKeeper Up Assistant (the Tauri
+# tray app of apps/windows, built here with `tauri build --no-bundle`; contracts section 129, W5),
+# then installs, upgrades, uninstalls and reinstalls it on a real Windows runner
+# (installers/windows/install-smoke.ps1). The Rust build adds several windows-latest minutes (billed
+# double): one more reason this stays tag-only and manual. release.yml calls it
+# on every tag with the binary its build job uploaded; a manual run (Actions tab or
+# `gh workflow run "Windows installer" --ref <branch>`) builds the binary here. Pushes no longer
+# trigger it (2026-09-26, Actions minutes). Artifacts only: publishing a GitHub Release happens on the
+# owner's explicit instruction, never here (CLAUDE.md).
+#
+# Code signing (STATUS Next O, win-sign-3): when the repository variable LKUP_AZURE_CLIENT_ID is set, the
+# job signs lkup.exe, the service wrapper and the Assistant before Inno Setup packs them, and the setup
+# after, with Azure Artifact Signing (account linekeeper-signing, profile linekeeper-public-trust,
+# publisher "LineKeeper LLC"). Sign-in is OIDC: the managed identity lk-github-signing trusts this
+# repository's `signing` environment, so there is no stored secret; the three LKUP_AZURE_* values are
+# identifiers, not secrets. Without the variable the job builds an unsigned installer as before.
+# Not signed: unins000.exe, which Inno Setup generates at compile time (needs Inno's SignTool hook).
+name: Windows installer
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: VERSION of the tagged commit; the caller uploaded lkup-server-bun-windows-x64 in the same run.
+        required: true
+        type: string
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # WinSW 2.12.0 WinSW.NET461.exe (.NET Framework 4.6.1+, part of every Windows 10/11 and Server 2016+).
+  # Pinned by version and hash: https://github.com/winsw/winsw/releases/tag/v2.12.0
+  WINSW_URL: https://github.com/winsw/winsw/releases/download/v2.12.0/WinSW.NET461.exe
+  WINSW_SHA256: b5066b7bbdfba1293e5d15cda3caaea88fbeab35bd5b38c41c913d492aadfc4f
+  # Microsoft's Evergreen WebView2 Runtime bootstrapper (about 2 MB; it downloads the runtime). Setup runs it
+  # only on a PC that has no WebView2 (some Windows 10), for the Assistant's window. The link always serves
+  # the current build, so it is checked by its Microsoft signature instead of a pinned hash.
+  WEBVIEW2_URL: https://go.microsoft.com/fwlink/p/?LinkId=2124703
+
+jobs:
+  server:
+    name: server binary (windows x64)
+    # Called from release.yml the binary already exists (inputs.version is set); otherwise build it.
+    if: ${{ !inputs.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.x
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Build web
+        run: bun run build:web
+
+      - name: Build server (windows x64)
+        run: bun run build:server -- --target bun-windows-x64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lkup-server-bun-windows-x64
+          path: apps/server/dist/lkup-server-bun-windows-x64.exe
+          if-no-files-found: error
+          retention-days: 1
+
+  installer:
+    name: installer (compile, install smoke)
+    needs: server
+    if: ${{ !cancelled() && (needs.server.result == 'success' || needs.server.result == 'skipped') }}
+    runs-on: windows-latest
+    timeout-minutes: 50
+    # The federated credential in Azure is bound to this environment, so tags and manual runs both sign.
+    environment: signing
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      SIGNING: ${{ vars.LKUP_AZURE_CLIENT_ID != '' }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          $version = if ($env:INPUT_VERSION) { $env:INPUT_VERSION } else { (Get-Content VERSION -Raw).Trim() }
+          if ($version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') { throw "invalid version: $version" }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          Write-Host "version $version"
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.x
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Rust (stable, msvc)
+        run: |
+          rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal
+          if ($LASTEXITCODE -ne 0) { throw "rustup toolchain install failed ($LASTEXITCODE)" }
+          rustup default stable-x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { throw "rustup default failed ($LASTEXITCODE)" }
+          rustc --version
+          cargo --version
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      # The exe is the third input of lkup.iss. --no-bundle: tauri.conf.json has bundle.active=false,
+      # the installer is Inno Setup's. beforeBuildCommand builds the window (vite) first.
+      - name: Build the LineKeeper Up Assistant (Tauri)
+        run: |
+          bun run --filter @lkup/windows tauri build --no-bundle
+          if ($LASTEXITCODE -ne 0) { throw "tauri build exited $LASTEXITCODE" }
+          $exe = "apps/windows/src-tauri/target/release/lkup-windows.exe"
+          if (-not (Test-Path $exe)) { throw "the Assistant was not built: $exe is missing" }
+          Get-Item $exe | Format-Table Name, Length
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: lkup-server-bun-windows-x64
+          path: installers/out/download
+
+      - name: Stage lkup.exe, WinSW and the Assistant
+        run: |
+          $stage = New-Item -ItemType Directory -Force -Path installers/out/windows
+          Copy-Item installers/out/download/lkup-server-bun-windows-x64.exe (Join-Path $stage lkup.exe)
+          Copy-Item apps/windows/src-tauri/target/release/lkup-windows.exe (Join-Path $stage assistant.exe)
+          $winsw = Join-Path $stage winsw.exe
+          Invoke-WebRequest -Uri $env:WINSW_URL -OutFile $winsw
+          $hash = (Get-FileHash $winsw -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($hash -ne $env:WINSW_SHA256) { throw "WinSW SHA-256 mismatch: got $hash, expected $env:WINSW_SHA256" }
+          Write-Host "WinSW SHA-256 OK"
+          Get-ChildItem $stage | Format-Table Name, Length
+
+      # Outside installers/out/windows: that folder is what the signing step signs, and this file is Microsoft's.
+      - name: WebView2 Runtime bootstrapper (Microsoft-signed)
+        run: |
+          $dir = New-Item -ItemType Directory -Force -Path installers/out/webview2
+          $file = Join-Path $dir MicrosoftEdgeWebview2Setup.exe
+          Invoke-WebRequest -Uri $env:WEBVIEW2_URL -OutFile $file
+          $sig = Get-AuthenticodeSignature -FilePath $file
+          $subject = $sig.SignerCertificate.Subject
+          if ($sig.Status -ne 'Valid' -or $subject -notmatch '(^|, )CN=Microsoft Corporation(,|$)') {
+            throw "the WebView2 bootstrapper is not validly signed by Microsoft Corporation: $($sig.Status), $subject"
+          }
+          Write-Host "WebView2 bootstrapper: $((Get-Item $file).Length) bytes, signed by $subject"
+
+      - name: Azure sign-in (OIDC, no stored secret)
+        if: ${{ env.SIGNING == 'true' }}
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.LKUP_AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.LKUP_AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.LKUP_AZURE_SUBSCRIPTION_ID }}
+
+      # Before Inno Setup, so the files inside the installer carry the signature too.
+      - name: Sign lkup.exe, the service wrapper and the Assistant
+        if: ${{ env.SIGNING == 'true' }}
+        uses: azure/artifact-signing-action@v2
+        with:
+          endpoint: https://eus.codesigning.azure.net/
+          signing-account-name: linekeeper-signing
+          certificate-profile-name: linekeeper-public-trust
+          files-folder: ${{ github.workspace }}\installers\out\windows
+          files-folder-filter: exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+
+      - name: Inno Setup
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE -ne 0) { throw "choco install innosetup failed ($LASTEXITCODE)" }
+          }
+          if (-not (Test-Path $iscc)) { throw "ISCC.exe not found at $iscc" }
+          Write-Host "Inno Setup $((Get-Item $iscc).VersionInfo.ProductVersion) at $iscc"
+          "ISCC=$iscc" >> $env:GITHUB_ENV
+
+      - name: Compile the installer
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $assistant = (Resolve-Path installers/out/windows/assistant.exe).Path
+          $webview2 = (Resolve-Path installers/out/webview2/MicrosoftEdgeWebview2Setup.exe).Path
+          & $env:ISCC "/DAppVersion=$env:VERSION" "/DAssistantExe=$assistant" "/DWebView2Setup=$webview2" installers/windows/lkup.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC exited $LASTEXITCODE" }
+          Get-ChildItem installers/out/*.exe | Format-Table Name, Length
+
+      - name: Sign the installer
+        if: ${{ env.SIGNING == 'true' }}
+        uses: azure/artifact-signing-action@v2
+        with:
+          endpoint: https://eus.codesigning.azure.net/
+          signing-account-name: linekeeper-signing
+          certificate-profile-name: linekeeper-public-trust
+          files: ${{ github.workspace }}\installers\out\lkup-setup-${{ steps.version.outputs.version }}.exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+
+      - name: Install smoke (install, upgrade, uninstall, reinstall, the wizard)
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $publisher = if ($env:SIGNING -eq 'true') { "LineKeeper LLC" } else { "" }
+          ./installers/windows/install-smoke.ps1 `
+            -Installer "installers/out/lkup-setup-$env:VERSION.exe" `
+            -ExpectedVersion $env:VERSION `
+            -LogDir installers/out/install-logs `
+            -ExpectedPublisher $publisher `
+            -Assistant `
+            -Interactive
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lkup-setup-${{ steps.version.outputs.version }}
+          path: installers/out/lkup-setup-${{ steps.version.outputs.version }}.exe
+          if-no-files-found: error
+          retention-days: 3
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: lkup-setup-install-logs
+          path: installers/out/install-logs/
+          if-no-files-found: ignore
+          retention-days: 14

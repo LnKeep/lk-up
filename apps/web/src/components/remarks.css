@@ -1,0 +1,104 @@
+/*
+ * Operator remarks (contracts §165): the «Floor only» tag, the form's kept voice note and the
+ * remark page's banner. Tokens only; the rest borrows the report form and the home rows.
+ */
+.remark-tag {
+  padding: 1px 8px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  background: var(--bg-2);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.remark-form__hint {
+  margin: 4px 0 0;
+}
+
+.remark-form__voice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.remark-form__voice audio {
+  max-width: 100%;
+}
+
+.remark-sent {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-2);
+  border-left: 4px solid var(--run);
+  background: var(--bg-3);
+  font-weight: 600;
+}
+
+.remark-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Contracts §166: the mechanic's «Seen» — the line the writer reads and the button that was pressed. */
+.remark-answer {
+  color: var(--run-text);
+  font-weight: 600;
+}
+
+.remark-answer-block {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-2);
+  border-left: 4px solid var(--run);
+  background: var(--bg-3);
+}
+
+.ui-btn.remark-seen[aria-pressed="true"] {
+  opacity: 1;
+  background: color-mix(in srgb, var(--run) 18%, transparent);
+  color: var(--run-text);
+  box-shadow: inset 0 -3px 0 var(--run);
+}
+
+/* Contracts §166.3: the Fixed… sheet — the minutes as one-tap choices, the pressed one lit like Seen. */
+.remark-fixed__minutes {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.remark-fixed__minutes .ui-btn[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--run) 18%, transparent);
+  color: var(--run-text);
+  box-shadow: inset 0 -3px 0 var(--run);
+}
+
+.remark-fixed__minutes + .ui-input {
+  margin-top: 8px;
+  max-width: 10rem;
+}
+
+/* Contracts §166.7: a machine's remark row holds up to three buttons (Seen, Fixed…, Make a work order);
+   on a narrow phone they drop under the title instead of squeezing it. */
+.remark-row__line {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+.remark-row__line .home-row__title {
+  flex: 1 1 8rem;
+}
+
+.remark-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}

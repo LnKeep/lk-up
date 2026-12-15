@@ -1,0 +1,106 @@
+/* Rounds (contracts §62): the assets of a work order with several, on its page, and the "Assets"
+   field of the work order and PM forms. */
+.wo-round__progress {
+  margin: -4px 0 8px;
+  font-size: 14px;
+}
+
+.wo-round {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  max-width: 720px;
+}
+
+.wo-round__asset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 8px;
+  border-top: 1px solid var(--line);
+}
+
+.wo-round__asset[aria-current="true"] {
+  background: var(--bg-2);
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+
+.wo-round__label {
+  flex: 1 1 220px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.wo-round__n {
+  display: inline-block;
+  min-width: 1.6em;
+  font-weight: 400;
+}
+
+.wo-round__main {
+  font-weight: 400;
+  font-size: 13.5px;
+}
+
+.wo-round__state {
+  font-size: 14px;
+}
+
+.wo-round__asset[data-state="answered"] .wo-round__state {
+  color: var(--run-text);
+}
+
+.wo-round__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wo-round__skip {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.wo-round__skip .ui-input {
+  flex: 1 1 200px;
+  max-width: 360px;
+}
+
+.wo-checklist__asset {
+  margin: -4px 0 4px;
+  font-weight: 600;
+}
+
+/* The "Assets" field of the forms: the main asset, then the round's others with their buttons. */
+.round-field__list {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.round-field__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+
+.round-field__label {
+  flex: 1 1 200px;
+  overflow-wrap: anywhere;
+}
+
+.round-field__buttons {
+  display: flex;
+  gap: 6px;
+}

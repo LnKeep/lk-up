@@ -1,0 +1,6 @@
+# Release signing material never enters git (README, "Release signing"). The upload keystore lives
+# outside the repository; these are the in-tree places a careless copy could land.
+android/keystore.properties
+android/app/keystore.properties
+*.jks
+*.keystore

@@ -1,0 +1,7 @@
+﻿Asset,Failures,Downtime (h),MTBF (h),MTTR (h),Availability (%)
+A-0001 · Rotary cup filler-sealer RCF-100,15,12.23,140.65,0.86,99.4
+A-0105 · Forklift 2,3,7.78,704.74,2.79,99.6
+A-0052 · Case packer CP-2,2,1.50,1060.25,0.75,99.9
+A-0038 · Line 1 checkweigher,1,0.42,2121.58,0.42,100.0
+A-0051 · Line 2 metal detector,1,0.42,2121.58,0.42,100.0
+Total,22,22.35,4918.17,0.99,100.0

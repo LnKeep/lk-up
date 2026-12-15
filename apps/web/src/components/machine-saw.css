@@ -1,0 +1,50 @@
+/*
+ * Contracts §181.3: «What the machine saw» — the finding the machine's device had behind a stop,
+ * under the stop (a full row of the Downtime list), under a work order's description, and nowhere
+ * as colour alone. Tokens only.
+ */
+.machine-saw {
+  flex: 1 1 100%;
+  margin: 6px 0 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line-2);
+  border-left-width: 4px;
+  border-left-color: var(--warn-edge);
+  border-radius: var(--r);
+  background: var(--bg-2);
+  overflow-wrap: anywhere;
+}
+
+.machine-saw p {
+  margin: 0;
+}
+
+.machine-saw__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  font-size: 14px;
+}
+
+.machine-saw__message {
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.machine-saw__line {
+  margin-top: 2px;
+  font-size: 14px;
+}
+
+.machine-saw__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  max-width: 720px;
+}
+
+.machine-saw__list .machine-saw {
+  margin: 0;
+}

@@ -1,0 +1,29 @@
+ext {
+    minSdkVersion = 24
+    compileSdkVersion = 36
+    targetSdkVersion = 36
+    androidxActivityVersion = '1.9.2'
+    androidxAppCompatVersion = '1.7.0'
+    androidxCoordinatorLayoutVersion = '1.2.0'
+    androidxCoreVersion = '1.15.0'
+    androidxFragmentVersion = '1.8.4'
+    coreSplashScreenVersion = '1.0.1'
+    androidxWebkitVersion = '1.12.1'
+    androidxWorkVersion = '2.10.5'
+    // CameraX for @capacitor-mlkit/barcode-scanning (its own default is 1.1.0, whose
+    // libimage_processing_util_jni.so is 4 KB-aligned and fails Play's 16 KB page-size rule for
+    // apps targeting Android 15+). 1.4.2 ships 16 KB-aligned libraries (1.5+ needs AGP 8.9.1); apps/mobile/README.md →
+    // "Play requirements"; check with tools/elf-page-align.py.
+    androidxCameraCoreVersion = '1.4.2'
+    androidxCameraCamera2Version = '1.4.2'
+    androidxCameraLifecycleVersion = '1.4.2'
+    androidxCameraViewVersion = '1.4.2'
+    // Notification service (contracts §178): OkHttp reads the stream; org.json gives the JVM unit tests the
+    // class Android ships.
+    okhttpVersion = '4.12.0'
+    orgJsonVersion = '20240303'
+    junitVersion = '4.13.2'
+    androidxJunitVersion = '1.2.1'
+    androidxEspressoCoreVersion = '3.6.1'
+    cordovaAndroidVersion = '10.1.1'
+}

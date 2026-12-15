@@ -1,0 +1,225 @@
+/* Photo markup (contracts §83): the full-screen editor and the gallery's marked-up chip. */
+
+/* Above the phone's tab bar (100) and the More sheet (150), like a full-screen document. */
+.markup {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--bg);
+  color: var(--ink);
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+.markup:focus {
+  outline: none;
+}
+
+.markup__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.markup__title {
+  font-family: var(--display);
+  font-stretch: var(--type-title-wdth);
+  font-weight: var(--type-title-weight);
+  font-size: 18px;
+}
+
+.markup__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.markup__stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+
+.markup__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.markup__status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.markup__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line-2);
+}
+
+.markup__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.markup__tool {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-3);
+  border-radius: var(--r-button);
+  background: var(--bg-3);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.markup__tool[aria-pressed="true"] {
+  border-color: var(--run);
+  background: var(--bg-4);
+  box-shadow: inset 0 0 0 1px var(--run);
+}
+
+.markup__tool:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.markup__swatch {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--line-3);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.markup__swatch[aria-pressed="true"] {
+  border-color: var(--run);
+  box-shadow: 0 0 0 2px var(--run);
+}
+
+/* Markup ink: content colours burnt into the saved photo, the same in every theme
+   (lib/markup.ts MARKUP_INK). */
+.markup__swatch[data-color="red"] {
+  background: #e5262a;
+}
+.markup__swatch[data-color="yellow"] {
+  background: #ffd60a;
+}
+.markup__swatch[data-color="white"] {
+  background: #ffffff;
+}
+.markup__swatch[data-color="black"] {
+  background: #111111;
+}
+
+.markup__label {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.markup__label-input {
+  width: 100%;
+}
+
+.markup__error {
+  flex-basis: 100%;
+}
+
+@media (max-width: 599px) {
+  .markup__tools {
+    gap: 6px 10px;
+    padding: 8px;
+  }
+  .markup__tool {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .markup__swatch {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* The gallery: a marked-up copy first with its chip, the original after it. */
+.photo-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.photo-thumb {
+  position: relative;
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.photo-thumb--original {
+  opacity: 0.85;
+}
+
+.photo-chip {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--warn);
+  color: var(--warn-ink);
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.photo-caption {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  text-align: left;
+}
+
+.photo-viewer {
+  max-width: min(960px, calc(100vw - 32px));
+}
+
+.photo-viewer__img {
+  display: block;
+  max-width: 100%;
+  max-height: 65vh;
+  margin: 0 auto;
+}
+
+/* Below 900 px the viewer's buttons stay clear of the tab bar (contracts §188.2). */
+@media (max-width: 899px) {
+  .photo-viewer__img {
+    max-height: 50vh;
+  }
+}

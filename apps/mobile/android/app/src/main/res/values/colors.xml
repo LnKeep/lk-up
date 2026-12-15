@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The shell's board colour (the dark board background of site/site/styles.css and packages/ui):
+         what shows behind the status and gesture bars, styles.xml android:windowBackground. -->
+    <color name="lkupBoard">#0e0f11</color>
+</resources>

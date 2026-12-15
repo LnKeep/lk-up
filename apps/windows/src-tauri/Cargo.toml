@@ -1,0 +1,55 @@
+[package]
+name = "lkup-windows"
+version = "0.1.0"
+description = "LineKeeper Up Assistant for Windows: the tray app with the setup assistant (contracts §129)"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+# Tauri's layout: the application is a library (`lkup_windows_lib`) with a thin `main.rs`.
+[lib]
+name = "lkup_windows_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# The app trusts the plant CA it pinned on the first run and nothing else (contracts §129, decision 3):
+# rustls with that one root, no system roots (`rustls-tls-manual-roots`). Step 2 asks the other
+# question, "do this PC's browsers trust the server?", through a second client on the OS trust store
+# (`native-tls` is schannel on Windows).
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-manual-roots", "native-tls"] }
+tokio = { version = "1", features = ["time", "sync"] }
+# The CA's SPKI fingerprint (`sha256:<base64>`, what `/api/health` reports and the phones pin).
+x509-parser = "0.17"
+sha2 = "0.10"
+base64 = "0.22"
+# The station node (contracts §129, "Pairing and session"): an Ed25519 key and a ULID node id, the
+# bearer token beside them, all encrypted with DPAPI for the current user (`store.rs`).
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+ulid = "1"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Cryptography", "Win32_System_Com", "Win32_System_Services", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+# "Open web app (signed in)" opens the browser (decision: the app hands out links, never embeds the web).
+tauri-plugin-opener = "2"
+# Start with Windows (HKCU Run); driven from Rust commands only, no JS package (`autostart.rs`).
+tauri-plugin-autostart = "2"
+# The plugin's own dependency, named here so the entry is written with a quoted path (`autostart.rs`).
+auto-launch = "0.6"
+# One assistant per person: a second launch (the Start menu, the installer's Finish page) shows the
+# window of the one that runs and hands it the invite instead of adding a second tray icon.
+tauri-plugin-single-instance = "2"
+# The folder chooser of Setup step 8 and the Overview ("Choose folder…"): the official dialog plugin,
+# opened from the window (`@tauri-apps/plugin-dialog`, permission `dialog:default`).
+tauri-plugin-dialog = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

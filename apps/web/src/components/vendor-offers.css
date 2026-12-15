@@ -1,0 +1,42 @@
+/* Contracts §101.4, §101.6: a part's offers from vendors, a vendor's price list and its documents
+   with an expiry. Tokens only; the same card as a certificate (§87). */
+
+.offers {
+  display: grid;
+  gap: 8px;
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offers__item {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg-2);
+}
+
+.offers__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.offers__facts {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.offers__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}

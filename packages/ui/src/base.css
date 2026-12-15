@@ -1,0 +1,206 @@
+/*
+ * Base styles: reset, body, the type scale and a few helpers.
+ * Import order in an app: fonts.css, tokens.css, base.css (or styles.css, which does all three).
+ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-color: var(--bg-4) var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-lh);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  caret-color: var(--run);
+  min-height: 100dvh;
+}
+
+::selection {
+  background: var(--run);
+  color: var(--run-ink);
+}
+
+img,
+svg,
+canvas {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+p a,
+li a,
+td a {
+  text-decoration: underline;
+  text-decoration-color: var(--line-3);
+}
+
+p a:hover,
+li a:hover,
+td a:hover {
+  text-decoration-color: var(--ink);
+}
+
+b,
+strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--warn);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--mono);
+  font-size: var(--type-mono-size);
+  line-height: var(--type-mono-lh);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Type scale: emphasis comes from width, weight and case in one family. */
+h1,
+h2,
+h3,
+h4,
+.ui-display,
+.ui-headline,
+.ui-title {
+  font-family: var(--display);
+  text-wrap: balance;
+}
+
+h1,
+.ui-display {
+  font-stretch: var(--type-display-wdth);
+  font-weight: var(--type-display-weight);
+  font-size: var(--type-display-size);
+  line-height: var(--type-display-lh);
+  letter-spacing: var(--type-display-ls);
+  text-transform: uppercase;
+}
+
+h2,
+.ui-headline {
+  font-stretch: var(--type-headline-wdth);
+  font-weight: var(--type-headline-weight);
+  font-size: var(--type-headline-size);
+  line-height: var(--type-headline-lh);
+  letter-spacing: var(--type-headline-ls);
+  text-transform: none;
+}
+
+h3,
+.ui-title {
+  font-stretch: var(--type-title-wdth);
+  font-weight: var(--type-title-weight);
+  font-size: var(--type-title-size);
+  line-height: var(--type-title-lh);
+  letter-spacing: var(--type-title-ls);
+  text-transform: none;
+}
+
+.ui-value {
+  font-family: var(--display);
+  font-stretch: var(--type-value-wdth);
+  font-weight: var(--type-value-weight);
+  font-size: var(--type-value-size);
+  line-height: var(--type-value-lh);
+  letter-spacing: var(--type-value-ls);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Board label: the row label of the andon. Small caps, tracked, muted. Sits below a heading, never above. */
+.ui-label {
+  display: block;
+  font-family: var(--font);
+  font-stretch: var(--type-label-wdth);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  letter-spacing: var(--type-label-ls);
+  line-height: var(--type-label-lh);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ui-label--square::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  vertical-align: 1px;
+  background: var(--muted);
+}
+
+.ui-mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-muted {
+  color: var(--muted);
+}
+
+.ui-wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+@media (min-width: 900px) {
+  .ui-wrap {
+    padding: 0 var(--gutter-wide);
+  }
+}
+
+.ui-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

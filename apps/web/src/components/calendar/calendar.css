@@ -1,0 +1,705 @@
+/*
+ * The calendar (contracts §63): paper, not board — the wall's hairlines and colours; lamps carry
+ * the priority; the red of the stop lamp marks Overdue; planned PM is outlined, done work faded.
+ * Tokens only (color-literals.test.ts), so Light, Dark and High contrast follow the theme.
+ */
+
+.cal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 0 0 12px;
+}
+
+.cal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cal-nav__title {
+  margin: 0 0 0 4px;
+  font-family: var(--display);
+  font-size: var(--type-title-size);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-lh);
+  color: var(--ink);
+}
+
+.cal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 14px;
+}
+
+.cal-views {
+  margin: 0;
+}
+
+.cal-site {
+  margin: 0;
+  min-width: 160px;
+}
+
+.cal-planned {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  color: var(--ink-2);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cal-note {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--run-edge);
+  background: var(--bg-2);
+  color: var(--ink);
+}
+
+.cal-note--stop {
+  border-left-color: var(--stop-edge);
+  color: var(--stop-text);
+}
+
+/* Contracts §87.2: a drop onto someone without a valid certificate (a warning, never a refusal). */
+.cal-note__warn {
+  display: block;
+  margin-top: 4px;
+  color: var(--warn-text);
+  font-weight: 600;
+}
+
+.cal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 1280px) {
+  .cal-layout {
+    grid-template-columns: minmax(0, 1fr) 220px;
+    align-items: start;
+  }
+}
+
+.cal-main {
+  min-width: 0;
+}
+
+/* While something is dragged: no text selection anywhere on the page. */
+.cal[data-dragging="true"] {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grabbing;
+}
+
+/* ----- items ----- */
+
+.cal-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cal-empty {
+  margin: 4px 0;
+  font-size: 13px;
+}
+
+.cal-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--ink-2);
+  border-radius: var(--r);
+  background: var(--bg-3);
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cal-item[data-movable="true"] {
+  cursor: grab;
+}
+
+.cal-item[data-overdue="true"] {
+  border-left-color: var(--stop-edge);
+}
+
+.cal-item[data-kind="pm"] {
+  border-style: dashed;
+  border-left-style: dashed;
+  border-left-color: var(--line-3);
+  background: transparent;
+}
+
+.cal-item[data-done="true"] {
+  opacity: 0.55;
+}
+
+.cal-item[data-dragging="true"] {
+  opacity: 0.4;
+}
+
+.cal-item__link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.cal-item__link:focus-visible,
+.cal-item__move:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.cal-item__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cal-item__num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.cal-item__who {
+  margin-left: auto;
+  padding: 0 4px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-button);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.cal-item__title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.cal-item__asset {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.cal-item__tag {
+  align-self: flex-start;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.cal-item__move {
+  align-self: flex-end;
+  margin: 0 4px 4px;
+  padding: 2px 6px;
+  min-height: 24px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-button);
+  background: var(--bg-2);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ----- drop targets ----- */
+
+[data-cal-drop][data-accepts="true"] {
+  outline: 1px dashed var(--line-3);
+  outline-offset: -1px;
+}
+
+[data-cal-drop][data-over="true"] {
+  outline: 2px solid var(--run-edge);
+  outline-offset: -2px;
+  background: var(--run-wash);
+}
+
+.cal-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  max-width: 240px;
+  padding: 6px 10px;
+  border-radius: var(--r);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: var(--pop);
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ----- week ----- */
+
+.cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-2);
+  border-left: 1px solid var(--line);
+}
+
+.cal-day {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  min-height: 320px;
+  padding: 6px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.cal-day[data-today="true"] {
+  background: var(--bg-2);
+  box-shadow: inset 0 3px 0 var(--run-edge);
+}
+
+.cal-day__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.cal-day__today {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--run-text);
+}
+
+.cal-overdue {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--stop-edge);
+  border-radius: var(--r);
+  background: var(--stop-ring);
+}
+
+.cal-overdue__label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--stop-text);
+}
+
+/* ----- month ----- */
+
+.cal-month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--line-2);
+  border-left: 1px solid var(--line);
+}
+
+.cal-month__weekday {
+  padding: 4px 6px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-2);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.cal-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  min-height: 112px;
+  padding: 4px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.cal-cell[data-outside="true"] {
+  background: color-mix(in srgb, var(--bg-4) 35%, transparent);
+}
+
+.cal-cell[data-today="true"] {
+  box-shadow: inset 0 3px 0 var(--run-edge);
+}
+
+.cal-cell .cal-item__link {
+  padding: 3px 5px;
+}
+
+.cal-cell .cal-item__asset,
+.cal-cell .cal-item__tag {
+  display: none;
+}
+
+.cal-cell__date,
+.cal-cell__more {
+  align-self: flex-start;
+  padding: 0 4px;
+  min-height: 22px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cal-cell__more {
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ----- team week ----- */
+
+.cal-team {
+  overflow-x: auto;
+  border-top: 1px solid var(--line-2);
+  border-left: 1px solid var(--line);
+}
+
+.cal-team__table {
+  width: 100%;
+  min-width: 812px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.cal-team__name,
+.cal-team__day,
+.cal-team__cell {
+  min-width: 0;
+  padding: 6px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Contracts §69.4: a team's heading row (not a drop target). */
+.cal-team__group th {
+  padding: 8px 6px 4px;
+  border-bottom: 1px solid var(--line-2);
+  background: var(--bg-2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.cal-team__name {
+  width: 140px;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+thead .cal-team__name,
+.cal-team__day {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.cal-team__day[data-today="true"],
+.cal-team__cell[data-today="true"] {
+  background: var(--bg-2);
+}
+
+.cal-team__cell {
+  height: 72px;
+}
+
+/* ----- technician load (contracts §81.3) ----- */
+
+.cal-load {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+.cal-load__text {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.cal-load[data-level="high"] .cal-load__text {
+  color: var(--warn-text);
+}
+
+.cal-load[data-level="over"] .cal-load__text {
+  color: var(--stop-text);
+  font-weight: 700;
+}
+
+.cal-load__bar {
+  display: block;
+  height: 6px;
+  border: 1px solid var(--line-2);
+  border-radius: 3px;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+
+.cal-load__fill {
+  display: block;
+  height: 100%;
+  background: var(--run-edge);
+}
+
+.cal-load[data-level="high"] .cal-load__fill {
+  background: var(--warn);
+}
+
+.cal-load[data-level="over"] .cal-load__fill {
+  background: var(--stop);
+}
+
+.cal-load__notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.cal-load__missing {
+  color: var(--ink-2);
+}
+
+.cal-load[data-compact="true"] {
+  max-width: 320px;
+}
+
+.cal-load__day {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Contracts §88.2: a day off of the person's shift. */
+.cal-team__cell[data-off="true"] {
+  background: repeating-linear-gradient(135deg, var(--bg-2) 0 6px, transparent 6px 12px);
+}
+
+.cal-team__cell[data-overload="true"] {
+  box-shadow: inset 0 0 0 2px var(--stop-edge);
+}
+
+.cal-team__cell[data-overload="true"] .cal-load__day {
+  color: var(--stop-text);
+  font-weight: 700;
+}
+
+.cal-load-help {
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+
+.cal-load-help summary {
+  cursor: pointer;
+  color: var(--ink-2);
+}
+
+.cal-load-help ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  max-width: 72ch;
+  color: var(--ink-2);
+}
+
+/* the phone's Team week list */
+
+.cal-teamlist {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 0 16px;
+}
+
+.cal-teamlist__team {
+  margin: 0;
+  padding: 0 0 4px;
+  border-bottom: 1px solid var(--line-2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.cal-teamlist__person {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cal-teamlist__name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cal-teamlist__date {
+  margin: 4px 0 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cal-teamlist .cal-item__move {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+/* ----- agenda (phones) ----- */
+
+.cal-agenda {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 0 16px;
+}
+
+.cal-agenda__day {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cal-agenda__head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 4px;
+  border-bottom: 1px solid var(--line-2);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cal-agenda .cal-item__link {
+  padding: 8px 10px;
+}
+
+.cal-agenda .cal-item__move {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+/* ----- the unscheduled tray ----- */
+
+.cal-tray {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  background: var(--bg-2);
+}
+
+.cal-tray__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cal-tray__count {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cal-move {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Contracts §138.3: the switches of the toolbar (Show PM, Group by shift) as one group. */
+.cal-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+/* A narrow screen: ‹ the period › and Today on one line, the period centred. */
+.cal-toolbar[data-narrow] .cal-nav {
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.cal-toolbar[data-narrow] .cal-nav__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 17px;
+}
+
+.cal-toolbar[data-narrow] .cal-controls:empty {
+  display: none;
+}
+
+.cal-empty-days {
+  margin: 0 0 14px;
+}

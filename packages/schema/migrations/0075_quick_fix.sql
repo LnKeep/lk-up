@@ -1,0 +1,1 @@
+ALTER TABLE `work_order` ADD `quick_fix` integer DEFAULT false NOT NULL;

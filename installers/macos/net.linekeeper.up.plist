@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  LineKeeper Up — launchd LaunchDaemon (plan 5.3).
+  Installed by install-macos.sh at /Library/LaunchDaemons/net.linekeeper.up.plist,
+  loaded with: launchctl bootstrap system /Library/LaunchDaemons/net.linekeeper.up.plist
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>net.linekeeper.up</string>
+
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/lkup/lkup</string>
+		<string>serve</string>
+	</array>
+
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>LKUP_DATA_DIR</key>
+		<string>/Library/Application Support/LineKeeper Up</string>
+	</dict>
+
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+
+	<key>StandardOutPath</key>
+	<string>/Library/Application Support/LineKeeper Up/logs/lkup.out.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Library/Application Support/LineKeeper Up/logs/lkup.err.log</string>
+</dict>
+</plist>

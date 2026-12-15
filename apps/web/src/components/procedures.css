@@ -1,0 +1,163 @@
+/* The procedure library (contracts §53): the read-only checklist preview, the procedure header of
+   a work order's checklist, section headings, conditional items and the signature pad. */
+.checklist-preview {
+  margin: 0;
+  padding-left: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.checklist-preview__section {
+  list-style: none;
+  margin: 8px 0 0 -1.4em;
+  font-weight: 600;
+}
+
+.checklist-preview__cond {
+  display: block;
+  font-size: 13.5px;
+}
+
+.procedure-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.procedure-preview__head {
+  margin: 0;
+}
+
+.wo-checklist__procedure {
+  margin: -4px 0 8px;
+  font-size: 14px;
+}
+
+.wo-checklist__section {
+  padding: 16px 0 4px;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+  font-size: 15px;
+  text-transform: none;
+}
+
+.wo-checklist__cond {
+  font-size: 13.5px;
+}
+
+.wo-checklist__signed {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wo-checklist__signed img {
+  display: block;
+  max-width: 280px;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.signature-pad {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 420px;
+  width: 100%;
+}
+
+.signature-pad__canvas {
+  display: block;
+  width: 100%;
+  height: 160px;
+  border: 1px dashed var(--ink-2);
+  border-radius: 6px;
+  background: #fff;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.signature-pad__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.signature-pad__row .ui-input {
+  flex: 1 1 200px;
+}
+
+.procedure-attach {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 720px;
+}
+
+.procedure-attach > .wo__section-title {
+  margin-bottom: 2px;
+}
+
+/* Replace procedure closes the checklist section, under the items. */
+.procedure-attach--in-checklist {
+  margin-top: 16px;
+}
+
+.procedure-attach__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.procedure-attach__row .ui-select {
+  flex: 1 1 240px;
+}
+
+/* Contracts §170.2: the switch Operator check under the description. */
+.procedure-form__check {
+  display: grid;
+  gap: 4px;
+}
+
+.procedure-form__hint {
+  margin: 0;
+}
+
+/* Contracts §172.2: «Use it as» — the machine's check or a washdown checklist, under the switch;
+   contracts §171.2: «When to ask», the moments a check is asked at, under it. */
+.procedure-form__kind,
+.procedure-form__when {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.procedure-form__missed {
+  display: grid;
+  gap: 4px;
+}
+
+.procedure-form__missed-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.procedure-form__minutes {
+  width: 5rem;
+}
+
+.procedure-form__kind legend,
+.procedure-form__when legend {
+  padding: 0;
+  margin: 0 0 4px;
+}

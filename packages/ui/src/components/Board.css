@@ -1,0 +1,56 @@
+.ui-board {
+  display: grid;
+  grid-template-columns: var(--ui-board-columns, repeat(auto-fit, minmax(150px, 1fr)));
+  gap: 1px;
+  background: var(--line-2);
+  border: 1px solid var(--line-2);
+  color: var(--ink);
+}
+
+.ui-board > * {
+  background: var(--bg);
+  min-width: 0;
+}
+
+.ui-board--raised > * {
+  background: var(--bg-2);
+}
+
+.ui-cell {
+  padding: 20px 22px;
+  min-width: 0;
+}
+
+.ui-cell--raised {
+  background: var(--bg-2);
+}
+
+/* A cell on its own, outside a board, still reads as a cell. */
+.ui-cell:not(.ui-board > *) {
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+}
+
+.ui-cell__label {
+  margin-bottom: 8px;
+}
+
+.ui-cell__value {
+  font-family: var(--display);
+  font-stretch: var(--type-value-wdth);
+  font-weight: var(--type-value-weight);
+  font-size: var(--type-value-size);
+  line-height: var(--type-value-lh);
+  letter-spacing: var(--type-value-ls);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ui-cell__note {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 6px;
+}

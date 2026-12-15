@@ -1,0 +1,30 @@
+{
+  "fill": {
+    "solid": "srgb:0.10980,0.10196,0.40000,1.00000"
+  },
+  "groups": [
+    {
+      "name": "LK",
+      "layers": [
+        {
+          "image-name": "label.svg",
+          "name": "label"
+        },
+        {
+          "image-name": "mark.svg",
+          "name": "mark"
+        },
+        {
+          "image-name": "background.svg",
+          "name": "background"
+        }
+      ]
+    }
+  ],
+  "supported-platforms": {
+    "circles": [
+      "watchOS"
+    ],
+    "squares": "shared"
+  }
+}

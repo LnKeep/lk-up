@@ -1,0 +1,629 @@
+/*
+ * App frame. Phone (< 900px): top rail, content, fixed bottom tab bar, "More" sheet.
+ * Wide (>= 900px): top rail, sidebar + content grid, footer inside the content column.
+ */
+.ui-shell {
+  --shell-tabs-h: 58px;
+  /* How far the round Scan button stands above the tab bar; sticky bars below the content leave it room. */
+  --shell-tabs-rise: 18px;
+  --shell-side-w: 236px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  /* --keyboard-room: the on-screen keyboard's height while it is up (set by the app), so the last
+     form on a page can scroll its actions above it. */
+  padding-bottom: calc(
+    var(--shell-tabs-h) +
+    var(--shell-tabs-rise) +
+    env(safe-area-inset-bottom, 0px) +
+    var(--keyboard-room, 0px)
+  );
+}
+
+.ui-shell__skip {
+  position: absolute;
+  left: 8px;
+  top: -100px;
+  z-index: 200;
+  padding: 10px 14px;
+  background: var(--run);
+  color: var(--run-ink);
+  border-radius: var(--r-button);
+  font-weight: 700;
+}
+
+.ui-shell__skip:focus {
+  top: 8px;
+}
+
+/*
+ * Top rail: a board object. Above the tab bar (100): the page's «⋯» sheet opens inside the rail's
+ * layer and covers the bar (contracts §182.7).
+ */
+.ui-shell__top {
+  position: sticky;
+  top: 0;
+  z-index: 110;
+  border-bottom: 1px solid var(--line-2);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/*
+ * The browser's own scroll to a focused field and every scrollIntoView land below the sticky rail
+ * (and the status bar above it). On Android the keyboard resizes the page and Chromium put the
+ * field's first line under the rail (contracts §136.1); anchors and the documents viewer benefit
+ * everywhere.
+ */
+:root {
+  scroll-padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 8px);
+}
+
+.ui-shell__rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--nav-h);
+  padding: 0 var(--gutter);
+}
+
+.ui-shell__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* The brand never shrinks or gets cut (phone test 0.13.0: "LK Up" was cut to "I"): the actions
+     give way instead. The padding keeps the lamp's glow. */
+  flex: none;
+  overflow: hidden;
+  padding: 8px 0 8px 8px;
+  margin: -8px 0 -8px -8px;
+  font-family: var(--display);
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.ui-shell__brand a {
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/*
+ * «‹ Parent» (contracts §182.3): below 900 px it stands where the brand does; it gives way to the
+ * actions and shortens with an ellipsis. From 900 px the brand is back and this is gone.
+ */
+.ui-shell__back {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (max-width: 899px) {
+  .ui-shell__brand--behind-back {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .ui-shell__back {
+    display: none;
+  }
+}
+
+/*
+ * The search field (contracts §182.5): from 900 px it stands in the middle of the rail, between
+ * the brand and the actions, whatever the room; the field gives way first when the rail is full.
+ */
+.ui-shell__search {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .ui-shell__search {
+    display: flex;
+    flex: 0 1 560px;
+    min-width: 120px;
+    margin-inline: auto;
+  }
+}
+
+.ui-shell__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 359px) {
+  .ui-shell__rail {
+    gap: 8px;
+  }
+
+  .ui-shell__actions {
+    gap: 6px;
+  }
+}
+
+/* Body: content only on phones; sidebar + content on wide screens. */
+.ui-shell__body {
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 0;
+}
+
+.ui-shell__side {
+  display: none;
+}
+
+.ui-shell__main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ui-shell__content {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: var(--wrap);
+  min-width: 0;
+  padding: 0 var(--gutter) 40px;
+}
+
+/*
+ * A record or a form (contracts §188.5): at most 1 100 px of text, the gutters on top, and it stays
+ * on the left beside the sidebar, where the lists start. No width query: below 900 px the screen is
+ * narrower anyway.
+ */
+.ui-shell__main[data-width="narrow"] > .ui-shell__content {
+  max-width: calc(var(--wrap-narrow) + 2 * var(--gutter-wide));
+}
+
+.ui-nav-icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+/* Shared link look for the sidebar and the sheet. */
+.ui-shell__side-nav a,
+.ui-shell__sheet-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--shell-link-h, 44px);
+  padding: 0 12px;
+  border-radius: 4px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+
+.ui-shell__side-nav a:hover,
+.ui-shell__sheet-nav a:hover {
+  color: var(--ink);
+  background: var(--wash);
+}
+
+.ui-shell__side-nav a[aria-current],
+.ui-shell__sheet-nav a[aria-current] {
+  color: var(--ink);
+  background: var(--wash-2);
+  box-shadow: inset 3px 0 0 var(--run);
+}
+
+.ui-shell__side-nav a[aria-current] .ui-nav-icon,
+.ui-shell__sheet-nav a[aria-current] .ui-nav-icon {
+  color: var(--run);
+}
+
+/* Bottom tab bar (phones). */
+.ui-shell__tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  align-items: stretch;
+  border-top: 1px solid var(--line-2);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.ui-shell__tabs > a,
+.ui-shell__tab-more {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: var(--shell-tabs-h);
+  padding: 6px 2px;
+  background: transparent;
+  border: 0;
+  color: var(--ink-2);
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  text-align: center;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.ui-shell__tab-more > span,
+.ui-shell__tabs > a > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-shell__tabs > a[aria-current],
+.ui-shell__tab-more[aria-expanded="true"] {
+  color: var(--run);
+}
+
+/*
+ * Scan (docs/DESIGN_NAV.md, decided 2026-09-26): the middle slot is a raised round pushbutton,
+ * the same on every role and every screen — a big target for a gloved thumb.
+ */
+.ui-shell__tabs > a.ui-shell__tab-scan {
+  justify-content: flex-end;
+  overflow: visible;
+  color: var(--ink);
+}
+
+.ui-shell__scan-disc {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  margin-top: calc(-1 * var(--shell-tabs-rise) - 8px);
+  border-radius: 50%;
+  border: 4px solid var(--bg);
+  background: var(--run);
+  color: var(--run-ink);
+  box-shadow: var(--bevel);
+  transition: transform 0.08s;
+}
+
+.ui-shell__scan-disc > svg {
+  width: 24px;
+  height: 24px;
+}
+
+.ui-shell__tabs > a.ui-shell__tab-scan:active .ui-shell__scan-disc {
+  transform: translateY(1px);
+  box-shadow: var(--bevel-pressed);
+}
+
+.ui-shell__tabs > a.ui-shell__tab-scan:focus-visible {
+  outline: none;
+}
+
+.ui-shell__tabs > a.ui-shell__tab-scan:focus-visible .ui-shell__scan-disc {
+  outline: 2px solid var(--run-lit);
+  outline-offset: 2px;
+}
+
+/* Count pill (unread notifications, contracts §25): on the bell in the top rail. */
+.ui-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--stop);
+  color: var(--stop-ink);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* While the on-screen keyboard is up the bar would stand on it, over the form being filled. */
+:root[data-keyboard="open"] .ui-shell__tabs {
+  display: none;
+}
+
+/*
+ * A phone held sideways (landscape, under 500 px of height; touch only, so a short desktop window
+ * is unchanged): the top rail scrolls away with the page and the tab bar folds to a strip of icons
+ * (names kept for screen readers), so a chart or a form gets the height (phone check of 0.13.2).
+ * Sticky bars below the content follow `--shell-tabs-h`.
+ */
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .ui-shell {
+    --shell-tabs-h: 40px;
+    --shell-tabs-rise: 0px;
+  }
+
+  .ui-shell__top {
+    position: relative;
+  }
+
+  :root {
+    scroll-padding-top: 8px;
+  }
+
+  .ui-shell__tabs {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  .ui-shell__tabs > a,
+  .ui-shell__tab-more {
+    padding: 2px;
+  }
+
+  .ui-shell__tab-more > span:not(.ui-count),
+  .ui-shell__tabs > a > span:not(.ui-shell__scan-disc) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ui-shell__scan-disc {
+    width: 34px;
+    height: 34px;
+    margin-top: 0;
+    border-width: 2px;
+  }
+
+  .ui-shell__scan-disc > svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .ui-shell__tabs > a.ui-shell__tab-scan {
+    justify-content: center;
+  }
+
+  .ui-shell__tab-badge {
+    top: 2px;
+  }
+}
+
+/* "More" sheet (phones); it ends above the on-screen keyboard (`--keyboard-inset`, set by the app). */
+.ui-shell__sheet-root {
+  position: fixed;
+  inset: 0;
+  bottom: var(--keyboard-inset, 0px);
+  z-index: 150;
+}
+
+.ui-shell__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: var(--scrim);
+  cursor: default;
+}
+
+.ui-shell__sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 80dvh;
+  overflow-y: auto;
+  border-top: 1px solid var(--line-3);
+  border-radius: 12px 12px 0 0;
+  padding: 8px var(--gutter) calc(12px + env(safe-area-inset-bottom, 0px));
+  box-shadow: var(--lift-up);
+}
+
+.ui-shell__sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 4px;
+}
+
+.ui-shell__sheet-title {
+  font-family: var(--display);
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.ui-shell__sheet-close {
+  min-height: 36px;
+  padding: 0 12px;
+  background: transparent;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-button);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ui-shell__sheet-nav {
+  --shell-link-h: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 4px;
+}
+
+/*
+ * The sheet in groups (contracts §182.6, mockup F): Work, Plant, Me — a small uppercase label over
+ * two columns of 48 px links; a row that needs the room (Sync with its state, the language) takes
+ * both. Sign out stands last, under a hairline.
+ */
+.ui-shell__sheet-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.ui-shell__sheet-group-label {
+  margin: 12px 4px 2px;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.ui-shell__sheet-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 8px;
+}
+
+.ui-shell__sheet-grid > .ui-shell__sheet-wide {
+  grid-column: 1 / -1;
+}
+
+.ui-shell__sheet-nav .ui-shell__sheet-grid a > span:not(.ui-count),
+.ui-shell__sheet-nav .ui-shell__sheet-out > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A row's current value, muted at its end («up to date · 10:58»). */
+.ui-shell__sheet-value {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ui-shell__sheet-rule {
+  margin: 8px 0 2px;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.ui-shell__sheet-out {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--shell-link-h, 48px);
+  padding: 0 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: var(--ink-2);
+  font-family: var(--font);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ui-shell__sheet-out:hover {
+  color: var(--ink);
+  background: var(--wash);
+}
+
+/* Footer: the board's bottom strip under the body (full width; above the tab bar on phones). */
+.ui-shell__footer {
+  border-top: 1px solid var(--line-2);
+}
+
+.ui-shell__footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px var(--gutter);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+@media (min-width: 900px) {
+  .ui-shell {
+    --shell-tabs-rise: 0px;
+    padding-bottom: var(--keyboard-room, 0px);
+  }
+
+  .ui-shell__rail,
+  .ui-shell__footer-inner {
+    padding-left: var(--gutter-wide);
+    padding-right: var(--gutter-wide);
+  }
+
+  .ui-shell__side {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: none;
+    width: var(--shell-side-w);
+    position: sticky;
+    top: var(--nav-h);
+    align-self: flex-start;
+    height: calc(100dvh - var(--nav-h));
+    overflow-y: auto;
+    padding: 16px 12px;
+    border-right: 1px solid var(--line-2);
+  }
+
+  .ui-shell__side-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ui-shell__side-nav--secondary {
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .ui-shell__content {
+    padding: 0 var(--gutter-wide) 48px;
+  }
+
+  .ui-shell__tabs,
+  .ui-shell__sheet-root {
+    display: none;
+  }
+}
+
+/* The widest phones sideways get the sidebar: with the rail scrolling away it starts at the top. */
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) and (min-width: 900px) {
+  .ui-shell__side {
+    top: 0;
+    height: 100dvh;
+  }
+}

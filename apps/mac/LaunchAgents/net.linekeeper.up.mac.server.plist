@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  The server as the app's background item (plan 5.3). scripts/embed-server.sh copies this file into
+  LineKeeperUp.app/Contents/Library/LaunchAgents/; the app registers it with SMAppService. launchd runs
+  the app's own executable with dash-dash-serve, which reads the data folder and the port from the app's
+  preferences and becomes the bundled server binary (LKUpKit ServeLauncher). No per-user paths here:
+  the logs go to ~/Library/Logs/lkup, opened by the launcher. Its own label, not the net.linekeeper.up.server
+  of the old LaunchAgent: macOS keeps that one attributed to the old item and SMAppService refused it
+  ("Operation not permitted") while moving an installation from 0.6. ProcessType Standard, not Background: a
+  Background job runs at priority 4 and starves on a busy Mac (2026-09-26: at a load average of 280
+  the server did not get past start-up for minutes); phones wait on this process.
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>net.linekeeper.up.mac.server</string>
+	<key>BundleProgram</key>
+	<string>Contents/MacOS/LineKeeperUp</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>Contents/MacOS/LineKeeperUp</string>
+		<string>--serve</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ProcessType</key>
+	<string>Standard</string>
+</dict>
+</plist>

@@ -1,0 +1,48 @@
+/*
+ * The machine's pinned note (contracts §153): a paper block with an amber rule at the top of the
+ * asset page, before the scan landing. Tokens only.
+ */
+.machine-note {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin: 0 0 20px;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--line-2);
+  border-left: 4px solid var(--warn);
+  background: var(--bg-3);
+}
+
+/* No note yet: only the quiet button, no frame. */
+.machine-note[data-empty="true"] {
+  margin-bottom: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.machine-note__title {
+  margin: 0;
+}
+
+.machine-note__text {
+  margin: 0;
+  max-width: 68ch;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.machine-note__form {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.machine-note__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

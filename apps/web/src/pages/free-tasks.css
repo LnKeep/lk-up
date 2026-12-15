@@ -1,0 +1,23 @@
+/*
+ * Free tasks (contracts §168): the list of what nobody has taken yet. Rows are the home's rows with
+ * a button at the end; a stopped machine's rows carry a red-edged tag. Tokens only.
+ */
+.free-tag--stop {
+  padding: 1px 8px;
+  border: 1px solid var(--stop-text);
+  border-radius: var(--r);
+  color: var(--stop-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.free-row__kind {
+  flex: none;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.free-list {
+  margin-bottom: 24px;
+}

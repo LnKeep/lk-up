@@ -1,0 +1,1 @@
+ALTER TABLE `part_compatibility` ADD `qty` real;

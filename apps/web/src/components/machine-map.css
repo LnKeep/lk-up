@@ -1,0 +1,138 @@
+/*
+ * Contracts §181.2: the machine's Machine map — a chip per mechanism the device knows (a lamp, the
+ * name, a word) and, under the chips, the sheet of the records that mention the tapped one. The
+ * state is never colour alone (the lamp and the word say it). Tokens only.
+ */
+.machine-map__from {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.machine-map__chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.machine-map__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--line-2);
+  border-left-width: 4px;
+  border-radius: var(--r);
+  background: var(--bg-3);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.machine-map__chip[data-state="finding"] {
+  border-left-color: var(--stop-edge);
+}
+
+.machine-map__chip[data-state="drift"] {
+  border-left-color: var(--warn-edge);
+}
+
+.machine-map__chip[aria-expanded="true"] {
+  border-color: var(--ink);
+  border-left-color: var(--ink);
+}
+
+.machine-map__name {
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.machine-map__word {
+  color: var(--ink-2);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.machine-map__chip[data-state="finding"] .machine-map__word {
+  color: var(--stop-text);
+  font-weight: 600;
+}
+
+.machine-map__chip[data-state="drift"] .machine-map__word {
+  color: var(--warn-text);
+  font-weight: 600;
+}
+
+.machine-map__more,
+.machine-map__note {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.machine-map__sheet {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line-2);
+  border-left: 4px solid var(--ink);
+  background: var(--bg-3);
+}
+
+.machine-map__sheet > * {
+  margin: 0;
+}
+
+.machine-map__code,
+.machine-map__match,
+.machine-map__look {
+  overflow-wrap: anywhere;
+}
+
+.machine-map__match {
+  font-size: 14px;
+  max-width: 68ch;
+}
+
+.machine-map__list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.machine-map__list-title {
+  margin: 4px 0 2px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.machine-map__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+
+.machine-map__link {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.machine-map__list-more {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.machine-map__close {
+  display: flex;
+  justify-content: flex-end;
+}

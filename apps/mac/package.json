@@ -1,0 +1,13 @@
+{
+  "name": "@lkup/mac",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LineKeeper Up for macOS: menu-bar app that installs and runs the server (plan 5.3)",
+  "scripts": {
+    "bundle-server": "bash scripts/bundle-server.sh",
+    "build": "bash scripts/build.sh",
+    "dmg": "bash scripts/build.sh --dmg",
+    "test": "bash scripts/test.sh",
+    "smoke": "bash scripts/smoke.sh"
+  }
+}

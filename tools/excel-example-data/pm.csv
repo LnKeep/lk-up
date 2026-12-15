@@ -1,0 +1,5 @@
+title,asset,every,unit,mode,first due,priority,assignee,lead days,checklist,procedure,meter,meter every,meter first due,meter lead
+Filler gearbox oil change,A-0008,,,,,medium,Tom Tech,3,,,Run hours,500,12500,40
+Monthly guard gap check,A-0015,1,month,fixed,2026-11-30,medium,,1,,Guard gap check,,,,0
+Sealer five-point check,A-0007,1,week,fixed,2026-10-02,medium,Tom Tech,3,Sealing faces clean|Cables undamaged|Guard in place|Peel test passed|No heater alarm,,,,,0
+Weekly check of the filler-sealer,A-0001,1,week,fixed,2026-09-30,medium,Tom Tech,3,"Sealing heads go down and seal evenly|Filler nozzles clean, no drips|#text Heater zone 1-4 temperatures, C",,,,,0

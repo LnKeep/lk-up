@@ -1,0 +1,1470 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-10-06 06:49-0700\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#: src/SetupTab.tsx
+msgid "Step {number}: {title}, not checked yet"
+msgstr "Step {number}: {title}, not checked yet"
+
+#: src/setup-progress.ts
+msgid "This administrator already has a password. Change it in the web app under My security."
+msgstr "This administrator already has a password. Change it in the web app under My security."
+
+#: src/SetupSteps.tsx
+msgid "The technician's phone is not connected yet"
+msgstr "The technician's phone is not connected yet"
+
+#: src/health.ts
+msgid "Server: unexpected answer"
+msgstr "Server: unexpected answer"
+
+#: src/os-trust.ts
+msgid "The installer normally adds the certificate to Windows; here that did not work out. Adding it takes one Windows prompt."
+msgstr "The installer normally adds the certificate to Windows; here that did not work out. Adding it takes one Windows prompt."
+
+#: src/setup-progress.ts
+msgid "The server refused the change."
+msgstr "The server refused the change."
+
+#: src/SetupSteps.tsx
+msgid "Backup and finish"
+msgstr "Backup and finish"
+
+#: src/setup-progress.ts
+msgid "The old server could not be forgotten."
+msgstr "The old server could not be forgotten."
+
+#: src/App.tsx
+msgid "Assistant {version} · the server runs as the Windows service “lkup”."
+msgstr "Assistant {version} · the server runs as the Windows service “lkup”."
+
+#: src/health.ts
+msgid "Server: running"
+msgstr "Server: running"
+
+#: src/SetupSteps.tsx
+msgid "Forget and connect again"
+msgstr "Forget and connect again"
+
+#: src/SetupSteps.tsx
+msgid "Run the setup again"
+msgstr "Run the setup again"
+
+#: src/setup-progress.ts
+msgid "The server did not accept that value. Check the fields and try again."
+msgstr "The server did not accept that value. Check the fields and try again."
+
+#: src/people.ts
+msgid "Browser"
+msgstr "Browser"
+
+#: src/PeopleTab.tsx
+msgid "Confirm revoke"
+msgstr "Confirm revoke"
+
+#: src/SetupSteps.tsx
+msgid "Waiting for Windows; this can take up to half a minute."
+msgstr "Waiting for Windows; this can take up to half a minute."
+
+#: src/SetupSteps.tsx
+msgid "Open it, tap Scan plant QR and point the camera here."
+msgstr "Open it, tap Scan plant QR and point the camera here."
+
+#: src/os-trust.ts
+msgid "Not checked: the server does not answer, so the certificate cannot be tested."
+msgstr "Not checked: the server does not answer, so the certificate cannot be tested."
+
+#: src/SettingsTab.tsx
+msgid "Server logs"
+msgstr "Server logs"
+
+#: src/session.ts
+msgid "Not paired"
+msgstr "Not paired"
+
+#: src/OverviewTab.tsx
+msgid "CA fingerprint"
+msgstr "CA fingerprint"
+
+#: src/SetupSteps.tsx
+msgid "Enter a valid email address; it is what you sign in with."
+msgstr "Enter a valid email address; it is what you sign in with."
+
+#: src/SetupSteps.tsx
+msgid "The server on this PC"
+msgstr "The server on this PC"
+
+#: src/SetupSteps.tsx
+msgid "Two people to start: a manager who triages requests and assigns work, and a technician who does it on the phone. You can add more later in the web app."
+msgstr "Two people to start: a manager who triages requests and assigns work, and a technician who does it on the phone. You can add more later in the web app."
+
+#: src/SetupSteps.tsx
+msgid "Enter the organization's name."
+msgstr "Enter the organization's name."
+
+#: src/session.ts
+msgid "The server no longer accepts this PC's session ({refused}). Enter a new invite to pair again."
+msgstr "The server no longer accepts this PC's session ({refused}). Enter a new invite to pair again."
+
+#: src/PlantQrTab.tsx
+msgid "Install the LineKeeper Up app from the App Store or Google Play."
+msgstr "Install the LineKeeper Up app from the App Store or Google Play."
+
+#: src/Notice.tsx
+msgid "Dismiss"
+msgstr "Dismiss"
+
+#: src/App.tsx
+#: src/SetupSteps.tsx
+msgid "People"
+msgstr "People"
+
+#: src/SetupTab.tsx
+msgid "Reading the plant from the server…"
+msgstr "Reading the plant from the server…"
+
+#: src/SetupSteps.tsx
+msgid "Your plant is set up"
+msgstr "Your plant is set up"
+
+#: src/overview.ts
+msgid "Start setup"
+msgstr "Start setup"
+
+#: src/PeopleTab.tsx
+#: src/SetupTab.tsx
+msgid "Pair this PC with the server first."
+msgstr "Pair this PC with the server first."
+
+#: src/OverviewTab.tsx
+#: src/SettingsTab.tsx
+msgid "Open web app"
+msgstr "Open web app"
+
+#: src/session.ts
+msgid "Waiting for the server"
+msgstr "Waiting for the server"
+
+#: src/health.ts
+msgid "Not pinned: the server's certificate and its fingerprint disagree"
+msgstr "Not pinned: the server's certificate and its fingerprint disagree"
+
+#: src/SetupSteps.tsx
+msgid "A small work order for the technician. When it turns green here, the phone is connected, signed in and syncing — the whole path works."
+msgstr "A small work order for the technician. When it turns green here, the phone is connected, signed in and syncing — the whole path works."
+
+#: src/setup-progress.ts
+msgid "Windows did not let this app change whether it starts with Windows ({detail})."
+msgstr "Windows did not let this app change whether it starts with Windows ({detail})."
+
+#: src/os-trust.ts
+msgid "The service is already running."
+msgstr "The service is already running."
+
+#: src/SetupSteps.tsx
+msgid "Forget this server…"
+msgstr "Forget this server…"
+
+#: src/SetupSteps.tsx
+msgid "Go"
+msgstr "Go"
+
+#: src/SetupSteps.tsx
+msgid "Plant QR…"
+msgstr "Plant QR…"
+
+#: src/SetupSteps.tsx
+msgid "no email"
+msgstr "no email"
+
+#: src/App.tsx
+msgid "Opened in the browser: {webUrl}"
+msgstr "Opened in the browser: {webUrl}"
+
+#: src/setup-progress.ts
+#: src/SetupSteps.tsx
+msgid "The password needs at least {MIN_PASSWORD_LENGTH} characters."
+msgstr "The password needs at least {MIN_PASSWORD_LENGTH} characters."
+
+#: src/SetupSteps.tsx
+msgid "This app will forget the server it was set up with and trust the one that answers now. Do this only if you reinstalled LineKeeper Up on this PC on purpose. You will connect again as the administrator with an invite code."
+msgstr "This app will forget the server it was set up with and trust the one that answers now. Do this only if you reinstalled LineKeeper Up on this PC on purpose. You will connect again as the administrator with an invite code."
+
+#: src/session.ts
+msgid "Pairing failed ({error})."
+msgstr "Pairing failed ({error})."
+
+#: src/PlantQrTab.tsx
+msgid "Check the fingerprint matches, then sign in with the invite from your admin."
+msgstr "Check the fingerprint matches, then sign in with the invite from your admin."
+
+#: src/UpdatesTab.tsx
+msgid "Running server version"
+msgstr "Running server version"
+
+#: src/SetupSteps.tsx
+msgid "The organization is the company; the site is the plant your people belong to. More sites can be added later in the web app."
+msgstr "The organization is the company; the site is the plant your people belong to. More sites can be added later in the web app."
+
+#: src/overview.ts
+msgid "Not signed in: connect this app as an administrator (above) to open it signed in."
+msgstr "Not signed in: connect this app as an administrator (above) to open it signed in."
+
+#: src/App.tsx
+msgid "Overview"
+msgstr "Overview"
+
+#: src/SettingsTab.tsx
+msgid "This app"
+msgstr "This app"
+
+#: src/InviteForm.tsx
+msgid "Invite code"
+msgstr "Invite code"
+
+#: src/SetupSteps.tsx
+msgid "Fingerprints"
+msgstr "Fingerprints"
+
+#. placeholder {0}: Math.max(0, health.seq_high - health.journal_exported_seq)
+#: src/overview.ts
+msgid "{0, plural, one {# op waiting} other {# ops waiting}}"
+msgstr "{0, plural, one {# op waiting} other {# ops waiting}}"
+
+#: src/people.ts
+msgid "{days, plural, one {# day ago} other {# days ago}}"
+msgstr "{days, plural, one {# day ago} other {# days ago}}"
+
+#: src/CopyRow.tsx
+#: src/PeopleTab.tsx
+#: src/PlantQrTab.tsx
+msgid "Copied"
+msgstr "Copied"
+
+#: src/PeopleTab.tsx
+#: src/SetupSteps.tsx
+msgid "Name"
+msgstr "Name"
+
+#: src/SetupSteps.tsx
+msgid "On hold on the phone — press Start, then Done"
+msgstr "On hold on the phone — press Start, then Done"
+
+#: src/overview.ts
+msgid "Journal not exported yet ({waiting})"
+msgstr "Journal not exported yet ({waiting})"
+
+#: src/session.ts
+msgid "Pairing…"
+msgstr "Pairing…"
+
+#: src/os-trust.ts
+msgid "Service “lkup”: stopping…"
+msgstr "Service “lkup”: stopping…"
+
+#: src/PrefsSettings.tsx
+msgid "Use {defaultPort}"
+msgstr "Use {defaultPort}"
+
+#: src/os-trust.ts
+msgid "Windows could not start the service (code {code})."
+msgstr "Windows could not start the service (code {code})."
+
+#: src/os-trust.ts
+msgid "The service is running, but the server has not answered yet. That takes a few seconds after a start."
+msgstr "The service is running, but the server has not answered yet. That takes a few seconds after a start."
+
+#: src/SetupSteps.tsx
+msgid "No technician yet"
+msgstr "No technician yet"
+
+#: src/SetupSteps.tsx
+msgid "Password"
+msgstr "Password"
+
+#: src/people.ts
+msgid "That device is already gone from the server. Refresh the list."
+msgstr "That device is already gone from the server. Refresh the list."
+
+#: src/health.ts
+msgid "LineKeeper Up {version} · instance {instance}"
+msgstr "LineKeeper Up {version} · instance {instance}"
+
+#: src/PlantQrTab.tsx
+msgid "Print poster…"
+msgstr "Print poster…"
+
+#: src/setup-progress.ts
+msgid "The server answered with an error ({code})."
+msgstr "The server answered with an error ({code})."
+
+#: src/SetupSteps.tsx
+msgid "Press Start, then Done."
+msgstr "Press Start, then Done."
+
+#: src/people.ts
+msgid "Never seen"
+msgstr "Never seen"
+
+#: src/setup-progress.ts
+msgid "The port must be a whole number from 1 to 65535."
+msgstr "The port must be a whole number from 1 to 65535."
+
+#: src/PrefsSettings.tsx
+msgid "Change this only if the service listens on another port; the default is {defaultPort}."
+msgstr "Change this only if the service listens on another port; the default is {defaultPort}."
+
+#: src/SetupSteps.tsx
+msgid "At least {MIN_PASSWORD_LENGTH} characters."
+msgstr "At least {MIN_PASSWORD_LENGTH} characters."
+
+#: src/SetupSteps.tsx
+msgid "Checklist"
+msgstr "Checklist"
+
+#: src/setup-progress.ts
+msgid "This PC is not paired with the server yet."
+msgstr "This PC is not paired with the server yet."
+
+#: src/overview.ts
+msgid "Running · v{version} · #{seq}"
+msgstr "Running · v{version} · #{seq}"
+
+#: src/SetupSteps.tsx
+msgid "This assistant already trusts the server's certificate for its own requests: it pinned it on the first run. Whether the browsers on this PC trust it is a separate question that Windows answers from its own certificate store. The installer normally adds it there; the button does the same, once the two fingerprints above match, and Windows asks for permission once."
+msgstr "This assistant already trusts the server's certificate for its own requests: it pinned it on the first run. Whether the browsers on this PC trust it is a separate question that Windows answers from its own certificate store. The installer normally adds it there; the button does the same, once the two fingerprints above match, and Windows asks for permission once."
+
+#: src/os-trust.ts
+msgid "The certificate could not be saved to a file on this PC. Nothing was added."
+msgstr "The certificate could not be saved to a file on this PC. Nothing was added."
+
+#: src/backup-folder.ts
+msgid "The server cannot write to this folder ({detail})."
+msgstr "The server cannot write to this folder ({detail})."
+
+#: src/os-trust.ts
+msgid "Windows started a moment ago. The server starts with Windows and is usually up within a minute; this window checks again by itself."
+msgstr "Windows started a moment ago. The server starts with Windows and is usually up within a minute; this window checks again by itself."
+
+#: src/SetupSteps.tsx
+msgid "optional"
+msgstr "optional"
+
+#: src/os-trust.ts
+msgid "Windows could not add the certificate."
+msgstr "Windows could not add the certificate."
+
+#: src/SettingsTab.tsx
+msgid "Data folder"
+msgstr "Data folder"
+
+#: src/SetupSteps.tsx
+msgid "Make the first backup, check the list, and finish. Everything here can be changed later."
+msgstr "Make the first backup, check the list, and finish. Everything here can be changed later."
+
+#: src/SetupSteps.tsx
+msgid "Enter the site's name."
+msgstr "Enter the site's name."
+
+#: src/SetupSteps.tsx
+msgid "Choose folder…"
+msgstr "Choose folder…"
+
+#: src/overview.ts
+#: src/SetupSteps.tsx
+msgid "The newest snapshot is from {snapshotText}"
+msgstr "The newest snapshot is from {snapshotText}"
+
+#: src/SetupSteps.tsx
+msgid "The manager's email does not look right."
+msgstr "The manager's email does not look right."
+
+#: src/SetupSteps.tsx
+msgid "With an email and a password you can sign in to the web app from any computer on the plant network, without this PC."
+msgstr "With an email and a password you can sign in to the web app from any computer on the plant network, without this PC."
+
+#: src/SetupTab.tsx
+msgid "Step {number}: {title}, done"
+msgstr "Step {number}: {title}, done"
+
+#: src/SetupSteps.tsx
+msgid "Repeat"
+msgstr "Repeat"
+
+#: src/OverviewTab.tsx
+msgid "Addresses"
+msgstr "Addresses"
+
+#: src/os-trust.ts
+msgid "Windows asks for permission once."
+msgstr "Windows asks for permission once."
+
+#: src/SetupSteps.tsx
+msgid "Start the service"
+msgstr "Start the service"
+
+#: src/SetupSteps.tsx
+msgid "Waiting for the phone…"
+msgstr "Waiting for the phone…"
+
+#: src/SetupSteps.tsx
+msgid "Back to People"
+msgstr "Back to People"
+
+#: src/overview.ts
+msgid "Running · v{version}"
+msgstr "Running · v{version}"
+
+#: src/backup-folder.ts
+msgid "Type the full path, starting with a drive letter or {uncStart}."
+msgstr "Type the full path, starting with a drive letter or {uncStart}."
+
+#: src/SettingsTab.tsx
+msgid "This app's files"
+msgstr "This app's files"
+
+#: src/SetupSteps.tsx
+msgid "Add one in the previous step; the phone is theirs."
+msgstr "Add one in the previous step; the phone is theirs."
+
+#: src/overview.ts
+msgid "Opens the web app in your browser, without signing in."
+msgstr "Opens the web app in your browser, without signing in."
+
+#: src/health.ts
+msgid "The server answering is not the one this PC was set up with (instance {instance}). If you reinstalled LineKeeper Up on this PC on purpose, use “Forget this server…” below."
+msgstr "The server answering is not the one this PC was set up with (instance {instance}). If you reinstalled LineKeeper Up on this PC on purpose, use “Forget this server…” below."
+
+#: src/PrefsSettings.tsx
+msgid "The assistant now asks the server on port {applied}."
+msgstr "The assistant now asks the server on port {applied}."
+
+#: src/SetupSteps.tsx
+msgid "Connect it in the previous step; the task waits here."
+msgstr "Connect it in the previous step; the task waits here."
+
+#: src/PrefsSettings.tsx
+msgid "Apply"
+msgstr "Apply"
+
+#: src/os-trust.ts
+msgid "Service “lkup”: running"
+msgstr "Service “lkup”: running"
+
+#: src/session.ts
+msgid "That is not an invite code: eight letters or digits, as XXXX-XXXX."
+msgstr "That is not an invite code: eight letters or digits, as XXXX-XXXX."
+
+#: src/PeopleTab.tsx
+#: src/SetupSteps.tsx
+msgid "Cancel"
+msgstr "Cancel"
+
+#: src/OverviewTab.tsx
+msgid "Next: {cardNext}"
+msgstr "Next: {cardNext}"
+
+#: src/LanguageSwitch.tsx
+msgid "Español"
+msgstr "Español"
+
+#: src/PeopleTab.tsx
+msgid "Done"
+msgstr "Done"
+
+#: src/SetupSteps.tsx
+msgid "On the phone, install LineKeeper Up from the App Store or Google Play."
+msgstr "On the phone, install LineKeeper Up from the App Store or Google Play."
+
+#: src/people.ts
+#: src/SetupSteps.tsx
+msgid "Manager"
+msgstr "Manager"
+
+#: src/PlantQrTab.tsx
+msgid "Address"
+msgstr "Address"
+
+#: src/setup-progress.ts
+msgid "The server refused the change ({detail})."
+msgstr "The server refused the change ({detail})."
+
+#: src/SetupSteps.tsx
+msgid "On the phone:"
+msgstr "On the phone:"
+
+#: src/SetupSteps.tsx
+msgid "For {personName}"
+msgstr "For {personName}"
+
+#: src/OverviewTab.tsx
+msgid "Stopping the service is left to Windows Services."
+msgstr "Stopping the service is left to Windows Services."
+
+#: src/PlantQrTab.tsx
+msgid "LineKeeper Up {version}"
+msgstr "LineKeeper Up {version}"
+
+#: src/SetupSteps.tsx
+msgid "Site"
+msgstr "Site"
+
+#: src/SetupSteps.tsx
+msgid "{personName}'s phone is connected"
+msgstr "{personName}'s phone is connected"
+
+#: src/PeopleTab.tsx
+msgid "Invite for {personName}"
+msgstr "Invite for {personName}"
+
+#: src/backup-folder.ts
+msgid "No copy yet"
+msgstr "No copy yet"
+
+#: src/SetupSteps.tsx
+msgid "Triages requests, assigns work, keeps the asset list. Works in the web app with the email and a password, or on a phone."
+msgstr "Triages requests, assigns work, keeps the asset list. Works in the web app with the email and a password, or on a phone."
+
+#: src/people.ts
+#: src/SetupSteps.tsx
+msgid "Technician"
+msgstr "Technician"
+
+#: src/App.tsx
+msgid "Could not open the web app: {webError}"
+msgstr "Could not open the web app: {webError}"
+
+#: src/SetupSteps.tsx
+msgid "Administrator"
+msgstr "Administrator"
+
+#: src/SetupTab.tsx
+msgid "Setup steps"
+msgstr "Setup steps"
+
+#: src/PeopleTab.tsx
+msgid "The people come from the server through an administrator session. Enter the administrator's invite code on the Overview tab to pair this PC."
+msgstr "The people come from the server through an administrator session. Enter the administrator's invite code on the Overview tab to pair this PC."
+
+#: src/overview.ts
+msgid "Set up your plant"
+msgstr "Set up your plant"
+
+#: src/SetupSteps.tsx
+msgid "The technician's email does not look right."
+msgstr "The technician's email does not look right."
+
+#: src/os-trust.ts
+msgid "Run the LineKeeper Up installer again."
+msgstr "Run the LineKeeper Up installer again."
+
+#: src/health.ts
+msgid "Checking the server…"
+msgstr "Checking the server…"
+
+#: src/SetupSteps.tsx
+msgid "The task is called “{taskTitle}” and goes to {technicianName}."
+msgstr "The task is called “{taskTitle}” and goes to {technicianName}."
+
+#: src/backup-folder.ts
+msgid "The server cannot see this folder. It runs as the system account, so a mapped drive letter such as {mapped} is invisible to it: use the {uncForm} path instead."
+msgstr "The server cannot see this folder. It runs as the system account, so a mapped drive letter such as {mapped} is invisible to it: use the {uncForm} path instead."
+
+#: src/PeopleTab.tsx
+msgid "No devices yet"
+msgstr "No devices yet"
+
+#: src/SetupSteps.tsx
+msgid "Waiting: not opened on the phone yet"
+msgstr "Waiting: not opened on the phone yet"
+
+#: src/SetupSteps.tsx
+msgid "In progress on the phone — press Done there"
+msgstr "In progress on the phone — press Done there"
+
+#: src/os-trust.ts
+msgid "Not trusted yet: the browsers on this PC will warn about the server's certificate."
+msgstr "Not trusted yet: the browsers on this PC will warn about the server's certificate."
+
+#: src/os-trust.ts
+msgid "Start requested; waiting for the server…"
+msgstr "Start requested; waiting for the server…"
+
+#: src/PeopleTab.tsx
+msgid "Role"
+msgstr "Role"
+
+#: src/health.ts
+msgid "Server: not answering"
+msgstr "Server: not answering"
+
+#: src/overview.ts
+#: src/SetupSteps.tsx
+msgid "No backup yet"
+msgstr "No backup yet"
+
+#: src/PeopleTab.tsx
+msgid "Invite…"
+msgstr "Invite…"
+
+#: src/SetupTab.tsx
+msgid "{doneCount} of {total} steps done"
+msgstr "{doneCount} of {total} steps done"
+
+#: src/App.tsx
+msgid "Could not make the backup: {backupError}"
+msgstr "Could not make the backup: {backupError}"
+
+#: src/setup-progress.ts
+msgid "The server is restoring a backup. Try again in a minute."
+msgstr "The server is restoring a backup. Try again in a minute."
+
+#: src/SetupSteps.tsx
+msgid "It is your login, together with the password."
+msgstr "It is your login, together with the password."
+
+#: src/os-trust.ts
+msgid "Service “lkup”: starting…"
+msgstr "Service “lkup”: starting…"
+
+#: src/session.ts
+msgid "Paired as {role}"
+msgstr "Paired as {role}"
+
+#: src/PeopleTab.tsx
+msgid "Revoke"
+msgstr "Revoke"
+
+#: src/SetupSteps.tsx
+msgid "Snapshots are complete copies of the database, kept on this PC; the server also takes one every night."
+msgstr "Snapshots are complete copies of the database, kept on this PC; the server also takes one every night."
+
+#: src/PrefsSettings.tsx
+#: src/setup-progress.ts
+msgid "Not available in a development build."
+msgstr "Not available in a development build."
+
+#: src/SetupSteps.tsx
+msgid "The server runs as the Windows service “lkup”, which Windows starts with the PC. This app can start it when it is stopped; to stop it, open Services and use “LineKeeper Up”."
+msgstr "The server runs as the Windows service “lkup”, which Windows starts with the PC. This app can start it when it is stopped; to stop it, open Services and use “LineKeeper Up”."
+
+#: src/health.ts
+msgid "Server: certificate changed"
+msgstr "Server: certificate changed"
+
+#: src/SetupSteps.tsx
+msgid "Change it in the web app under My security."
+msgstr "Change it in the web app under My security."
+
+#: src/overview.ts
+msgid "Opens the web app in your browser and signs you in as the administrator."
+msgstr "Opens the web app in your browser and signs you in as the administrator."
+
+#: src/SetupSteps.tsx
+msgid "Skip for now"
+msgstr "Skip for now"
+
+#: src/OverviewTab.tsx
+#: src/SetupSteps.tsx
+msgid "Automatic copies"
+msgstr "Automatic copies"
+
+#: src/session.ts
+#: src/setup-progress.ts
+msgid "The server could not be reached. Check the lamp and try again."
+msgstr "The server could not be reached. Check the lamp and try again."
+
+#: src/os-trust.ts
+msgid "The port is a whole number: digits only."
+msgstr "The port is a whole number: digits only."
+
+#: src/SetupSteps.tsx
+msgid "Does the work orders on the phone. The email is optional; the phone signs in with an invite."
+msgstr "Does the work orders on the phone. The email is optional; the phone signs in with an invite."
+
+#: src/SettingsTab.tsx
+msgid "Where things are"
+msgstr "Where things are"
+
+#: src/os-trust.ts
+msgid "The service “lkup” is not installed. Run the LineKeeper Up installer again."
+msgstr "The service “lkup” is not installed. Run the LineKeeper Up installer again."
+
+#: src/SetupSteps.tsx
+msgid "Back"
+msgstr "Back"
+
+#: src/SetupSteps.tsx
+msgid "Trust in this PC's browsers"
+msgstr "Trust in this PC's browsers"
+
+#: src/os-trust.ts
+msgid "Trusted: Windows accepts the server's certificate, so the browsers on this PC will not warn."
+msgstr "Trusted: Windows accepts the server's certificate, so the browsers on this PC will not warn."
+
+#: src/InviteForm.tsx
+msgid "Connect"
+msgstr "Connect"
+
+#: src/people.ts
+msgid "Only an administrator can add people, issue invites or revoke devices."
+msgstr "Only an administrator can add people, issue invites or revoke devices."
+
+#: src/os-trust.ts
+msgid "Windows could not start the service."
+msgstr "Windows could not start the service."
+
+#: src/health.ts
+msgid "Pinned on the first run; only this CA is trusted"
+msgstr "Pinned on the first run; only this CA is trusted"
+
+#: src/SettingsTab.tsx
+msgid "on the server PC"
+msgstr "on the server PC"
+
+#: src/SetupSteps.tsx
+msgid "Plant"
+msgstr "Plant"
+
+#: src/people.ts
+msgid "The server did not accept that name or role. Check them and try again."
+msgstr "The server did not accept that name or role. Check them and try again."
+
+#: src/SetupSteps.tsx
+msgid "They differ: the server hands out another certificate than the pinned one. Do not trust it."
+msgstr "They differ: the server hands out another certificate than the pinned one. Do not trust it."
+
+#: src/SetupSteps.tsx
+msgid "Finished {finishedText}"
+msgstr "Finished {finishedText}"
+
+#: src/SetupSteps.tsx
+msgid "Finish"
+msgstr "Finish"
+
+#: src/health.ts
+msgid "The server's certificate is not signed by the CA this app pinned on its first run. If you reinstalled LineKeeper Up on this PC on purpose, use “Forget this server…” below."
+msgstr "The server's certificate is not signed by the CA this app pinned on its first run. If you reinstalled LineKeeper Up on this PC on purpose, use “Forget this server…” below."
+
+#: src/SetupSteps.tsx
+msgid "The server uses its own certificate. Trusting it once keeps the browsers on this PC from warning when you open the web app."
+msgstr "The server uses its own certificate. Trusting it once keeps the browsers on this PC from warning when you open the web app."
+
+#: src/setup-progress.ts
+msgid "This is a test task from the setup on the plant PC. Press Start, then Done. That proves your phone is connected, signed in and syncing."
+msgstr "This is a test task from the setup on the plant PC. Press Start, then Done. That proves your phone is connected, signed in and syncing."
+
+#: src/os-trust.ts
+msgid "The certificate the server hands out is not the one this assistant pinned. Nothing was added."
+msgstr "The certificate the server hands out is not the one this assistant pinned. Nothing was added."
+
+#: src/SetupSteps.tsx
+msgid "Type or paste the full path, for example {driveExample} or {shareForm}. The server runs as the system account and cannot see mapped drive letters, so write a network folder as {shareForm}."
+msgstr "Type or paste the full path, for example {driveExample} or {shareForm}. The server runs as the system account and cannot see mapped drive letters, so write a network folder as {shareForm}."
+
+#: src/people.ts
+#: src/SettingsTab.tsx
+msgid "This PC"
+msgstr "This PC"
+
+#: src/PlantQrTab.tsx
+msgid "Asking the server for its address…"
+msgstr "Asking the server for its address…"
+
+#: src/session.ts
+msgid "The server revoked this PC's access. Enter a new invite to pair again with a fresh key."
+msgstr "The server revoked this PC's access. Enter a new invite to pair again with a fresh key."
+
+#: src/PeopleTab.tsx
+msgid "Reading the people from the server…"
+msgstr "Reading the people from the server…"
+
+#: src/PlantQrTab.tsx
+msgid "Try again"
+msgstr "Try again"
+
+#: src/SetupSteps.tsx
+msgid "Connect the technician's phone"
+msgstr "Connect the technician's phone"
+
+#: src/os-trust.ts
+msgid "Service “lkup”: not installed"
+msgstr "Service “lkup”: not installed"
+
+#: src/PlantQrTab.tsx
+msgid "Connect your phone to this plant's server"
+msgstr "Connect your phone to this plant's server"
+
+#: src/SettingsTab.tsx
+msgid "Pinned"
+msgstr "Pinned"
+
+#: src/SetupSteps.tsx
+msgid "Folder"
+msgstr "Folder"
+
+#: src/health.ts
+msgid "The server answered, but not like LineKeeper Up."
+msgstr "The server answered, but not like LineKeeper Up."
+
+#: src/PlantQrTab.tsx
+msgid "Instance"
+msgstr "Instance"
+
+#: src/people.ts
+msgid "Station"
+msgstr "Station"
+
+#: src/SetupSteps.tsx
+msgid "A password is set."
+msgstr "A password is set."
+
+#: src/PeopleTab.tsx
+msgid "Refresh"
+msgstr "Refresh"
+
+#: src/UpdatesTab.tsx
+msgid "Automatic updates are not available yet. A new version is a new lkup-setup-<version>.exe: run it. It closes this app, replaces the program, restarts the service by itself and keeps your data."
+msgstr "Automatic updates are not available yet. A new version is a new lkup-setup-<version>.exe: run it. It closes this app, replaces the program, restarts the service by itself and keeps your data."
+
+#: src/SetupSteps.tsx
+msgid "Valid until {validUntil}"
+msgstr "Valid until {validUntil}"
+
+#: src/OverviewTab.tsx
+msgid "Backups"
+msgstr "Backups"
+
+#: src/os-trust.ts
+msgid "Windows could not add the certificate (code {code})."
+msgstr "Windows could not add the certificate (code {code})."
+
+#: src/overview.ts
+msgid "Signed in as an administrator on this PC ({label})"
+msgstr "Signed in as an administrator on this PC ({label})"
+
+#: src/SetupSteps.tsx
+msgid "The first task"
+msgstr "The first task"
+
+#: src/setup-progress.ts
+msgid "There is nothing to forget: the server is the one this app was set up with."
+msgstr "There is nothing to forget: the server is the one this app was set up with."
+
+#: src/SettingsTab.tsx
+#: src/SetupSteps.tsx
+msgid "Certificate"
+msgstr "Certificate"
+
+#: src/LanguageSwitch.tsx
+msgid "English"
+msgstr "English"
+
+#: src/PlantQrTab.tsx
+msgid "Open it and scan this code, or type the address below."
+msgstr "Open it and scan this code, or type the address below."
+
+#: src/SetupSteps.tsx
+msgid "Choose the folder for automatic copies"
+msgstr "Choose the folder for automatic copies"
+
+#: src/os-trust.ts
+msgid "Enter the port the service listens on."
+msgstr "Enter the port the service listens on."
+
+#: src/SetupSteps.tsx
+msgid "Typing instead: the address {address} and the code, on the Connect and Sign in screens."
+msgstr "Typing instead: the address {address} and the code, on the Connect and Sign in screens."
+
+#: src/PeopleTab.tsx
+#: src/SetupTab.tsx
+msgid "Waiting for the server…"
+msgstr "Waiting for the server…"
+
+#: src/SetupSteps.tsx
+msgid "First task"
+msgstr "First task"
+
+#: src/setup-progress.ts
+msgid "That person is gone from the server. Reload the step and try again."
+msgstr "That person is gone from the server. Reload the step and try again."
+
+#: src/overview.ts
+msgid "Signed in as an administrator on this PC"
+msgstr "Signed in as an administrator on this PC"
+
+#: src/SettingsTab.tsx
+msgid "This app's node"
+msgstr "This app's node"
+
+#: src/SetupSteps.tsx
+msgid "The two passwords differ."
+msgstr "The two passwords differ."
+
+#: src/SetupSteps.tsx
+msgid "No folder for automatic copies"
+msgstr "No folder for automatic copies"
+
+#: src/backup-folder.ts
+msgid "That path is a file, not a folder."
+msgstr "That path is a file, not a folder."
+
+#: src/SetupSteps.tsx
+msgid "Finish marks the setup as complete; the steps that are still open stay reachable here."
+msgstr "Finish marks the setup as complete; the steps that are still open stay reachable here."
+
+#: src/SetupSteps.tsx
+msgid "Time zone"
+msgstr "Time zone"
+
+#: src/SetupSteps.tsx
+msgid "Assigned to {technicianName}"
+msgstr "Assigned to {technicianName}"
+
+#: src/people.ts
+msgid "One person, one use. On the phone: Connect (scan the QR or type the address), then Sign in with this code. Valid until {validUntil}"
+msgstr "One person, one use. On the phone: Connect (scan the QR or type the address), then Sign in with this code. Valid until {validUntil}"
+
+#: src/SetupSteps.tsx
+msgid "Folder for the copies"
+msgstr "Folder for the copies"
+
+#: src/people.ts
+msgid "Pair this PC with the server first: enter an invite on the Overview tab."
+msgstr "Pair this PC with the server first: enter an invite on the Overview tab."
+
+#: src/PeopleTab.tsx
+msgid "Copy code"
+msgstr "Copy code"
+
+#: src/backup-folder.ts
+msgid "Choose a folder outside the LineKeeper Up data folder."
+msgstr "Choose a folder outside the LineKeeper Up data folder."
+
+#: src/setup-progress.ts
+#: src/SetupSteps.tsx
+msgid "The password is too long."
+msgstr "The password is too long."
+
+#: src/os-trust.ts
+msgid "The certificate was added, but Windows still does not accept the server's certificate. Check again in a moment."
+msgstr "The certificate was added, but Windows still does not accept the server's certificate. Check again in a moment."
+
+#: src/OverviewTab.tsx
+msgid "A backup needs an administrator session."
+msgstr "A backup needs an administrator session."
+
+#: src/setup-progress.ts
+msgid "The old server could not be forgotten ({detail})."
+msgstr "The old server could not be forgotten ({detail})."
+
+#: src/SetupSteps.tsx
+msgid "Email"
+msgstr "Email"
+
+#: src/health.ts
+msgid "The LineKeeper Up service is not running or does not answer on its port."
+msgstr "The LineKeeper Up service is not running or does not answer on its port."
+
+#: src/SetupSteps.tsx
+msgid "New code"
+msgstr "New code"
+
+#: src/os-trust.ts
+msgid "The server did not answer, so its certificate could not be fetched. Check the lamp and try again."
+msgstr "The server did not answer, so its certificate could not be fetched. Check the lamp and try again."
+
+#: src/SetupSteps.tsx
+msgid "Enter the technician's name, or skip for now."
+msgstr "Enter the technician's name, or skip for now."
+
+#: src/App.tsx
+msgid "This is a new server. The Assistant forgot the old one."
+msgstr "This is a new server. The Assistant forgot the old one."
+
+#: src/session.ts
+#: src/setup-progress.ts
+msgid "The server wants a newer Assistant. Update the Assistant and try again."
+msgstr "The server wants a newer Assistant. Update the Assistant and try again."
+
+#: src/people.ts
+msgid "Device"
+msgstr "Device"
+
+#: src/os-trust.ts
+msgid "Not started, nothing changed. The Windows prompt was declined."
+msgstr "Not started, nothing changed. The Windows prompt was declined."
+
+#: src/SetupSteps.tsx
+msgid "Work orders and reports show times in the site's time zone."
+msgstr "Work orders and reports show times in the site's time zone."
+
+#: src/App.tsx
+msgid "Backup saved: {backupFile}"
+msgstr "Backup saved: {backupFile}"
+
+#: src/people.ts
+msgid "{hours, plural, one {# hour ago} other {# hours ago}}"
+msgstr "{hours, plural, one {# hour ago} other {# hours ago}}"
+
+#: src/SetupSteps.tsx
+msgid "Watch this line turn green — usually within a few seconds."
+msgstr "Watch this line turn green — usually within a few seconds."
+
+#: src/SettingsTab.tsx
+msgid "Server now"
+msgstr "Server now"
+
+#: src/PeopleTab.tsx
+msgid "Add person"
+msgstr "Add person"
+
+#: src/health.ts
+msgid "The server names another CA"
+msgstr "The server names another CA"
+
+#: src/overview.ts
+msgid "{done} of {total}"
+msgstr "{done} of {total}"
+
+#: src/session.ts
+msgid "The server knows this node under another key. Enter a new invite to pair again with a fresh key."
+msgstr "The server knows this node under another key. Enter a new invite to pair again with a fresh key."
+
+#: src/os-trust.ts
+msgid "The port must be from {MIN_PORT} to {MAX_PORT}."
+msgstr "The port must be from {MIN_PORT} to {MAX_PORT}."
+
+#: src/SetupSteps.tsx
+msgid "Install LineKeeper Up on the technician's phone and scan this code. It carries the server address, the certificate fingerprint and a one-time invite; the phone connects and signs in by itself."
+msgstr "Install LineKeeper Up on the technician's phone and scan this code. It carries the server address, the certificate fingerprint and a one-time invite; the phone connects and signs in by itself."
+
+#: src/people.ts
+msgid "{minutes, plural, one {# minute ago} other {# minutes ago}}"
+msgstr "{minutes, plural, one {# minute ago} other {# minutes ago}}"
+
+#: src/OverviewTab.tsx
+msgid "This app is not connected as an administrator. Enter an administrator invite code once."
+msgstr "This app is not connected as an administrator. Enter an administrator invite code once."
+
+#: src/SetupSteps.tsx
+msgid "The folder window could not be opened ({reason})."
+msgstr "The folder window could not be opened ({reason})."
+
+#: src/App.tsx
+msgid "Updates"
+msgstr "Updates"
+
+#: src/SetupTab.tsx
+msgid "Step {currentNumber} of {total}"
+msgstr "Step {currentNumber} of {total}"
+
+#: src/PlantQrTab.tsx
+msgid "Copy QR text"
+msgstr "Copy QR text"
+
+#: src/health.ts
+msgid "The certificate the server hands out is not the one its fingerprint names. Nothing was pinned; the server may not be LineKeeper Up."
+msgstr "The certificate the server hands out is not the one its fingerprint names. Nothing was pinned; the server may not be LineKeeper Up."
+
+#: src/people.ts
+msgid "No role"
+msgstr "No role"
+
+#: src/people.ts
+msgid "Seen {when}"
+msgstr "Seen {when}"
+
+#. placeholder {0}: state.label
+#: src/session.ts
+msgid "This PC is the node “{0}” of the plant."
+msgstr "This PC is the node “{0}” of the plant."
+
+#: src/SetupSteps.tsx
+msgid "What next"
+msgstr "What next"
+
+#: src/SetupSteps.tsx
+msgid "Open web app (signed in)"
+msgstr "Open web app (signed in)"
+
+#: src/App.tsx
+msgid "Setup"
+msgstr "Setup"
+
+#: src/session.ts
+msgid "The invite is not valid any more: it was used, expired or mistyped. Ask for a new one."
+msgstr "The invite is not valid any more: it was used, expired or mistyped. Ask for a new one."
+
+#: src/os-trust.ts
+msgid "Done: this PC's browsers now trust the server's certificate."
+msgstr "Done: this PC's browsers now trust the server's certificate."
+
+#: src/backup-folder.ts
+msgid "Last copy: {when}"
+msgstr "Last copy: {when}"
+
+#: src/SetupSteps.tsx
+msgid "Open web app signs you in as the administrator: assets, requests, work orders and people live there."
+msgstr "Open web app signs you in as the administrator: assets, requests, work orders and people live there."
+
+#: src/SetupSteps.tsx
+msgid "Backup"
+msgstr "Backup"
+
+#: src/PeopleTab.tsx
+msgid "No people yet."
+msgstr "No people yet."
+
+#: src/CopyRow.tsx
+msgid "Click to copy"
+msgstr "Click to copy"
+
+#: src/OverviewTab.tsx
+#: src/people.ts
+#: src/SettingsTab.tsx
+#: src/SetupSteps.tsx
+msgid "Server"
+msgstr "Server"
+
+#: src/os-trust.ts
+msgid "Service “lkup”: stopped"
+msgstr "Service “lkup”: stopped"
+
+#: src/os-trust.ts
+msgid "Not trusted yet, nothing changed. The Windows prompt was declined."
+msgstr "Not trusted yet, nothing changed. The Windows prompt was declined."
+
+#: src/OverviewTab.tsx
+msgid "Web app"
+msgstr "Web app"
+
+#: src/SetupSteps.tsx
+msgid "Done — the phone is connected, signed in and syncing"
+msgstr "Done — the phone is connected, signed in and syncing"
+
+#: src/SetupSteps.tsx
+msgid "The server names"
+msgstr "The server names"
+
+#: src/health.ts
+msgid "Server: a different instance"
+msgstr "Server: a different instance"
+
+#: src/os-trust.ts
+msgid "The service did not report running in time. Look at it in Services, or try again."
+msgstr "The service did not report running in time. Look at it in Services, or try again."
+
+#: src/SetupSteps.tsx
+msgid "Enter the manager's name, or skip for now."
+msgstr "Enter the manager's name, or skip for now."
+
+#: src/SetupSteps.tsx
+msgid "Name the plant"
+msgstr "Name the plant"
+
+#: src/os-trust.ts
+msgid "The certificate was added, but the server stopped answering, so it could not be tested again. Check the lamp, then look at this step again."
+msgstr "The certificate was added, but the server stopped answering, so it could not be tested again. Check the lamp, then look at this step again."
+
+#: src/PeopleTab.tsx
+msgid "Could not copy the code. Select it and press Ctrl+C."
+msgstr "Could not copy the code. Select it and press Ctrl+C."
+
+#: src/setup-progress.ts
+msgid "Windows did not let this app change whether it starts with Windows."
+msgstr "Windows did not let this app change whether it starts with Windows."
+
+#: src/os-trust.ts
+msgid "The certificate the server hands out does not match its fingerprint. Do not trust it; nothing was installed."
+msgstr "The certificate the server hands out does not match its fingerprint. Do not trust it; nothing was installed."
+
+#: src/SetupSteps.tsx
+msgid "Change…"
+msgstr "Change…"
+
+#: src/PrefsSettings.tsx
+msgid "The assistant waits in the tray; its lamp shows whether the server answers."
+msgstr "The assistant waits in the tray; its lamp shows whether the server answers."
+
+#: src/SetupSteps.tsx
+msgid "Backup & finish"
+msgstr "Backup & finish"
+
+#: src/SetupSteps.tsx
+msgid "Save"
+msgstr "Save"
+
+#: src/people.ts
+msgid "Operator"
+msgstr "Operator"
+
+#: src/SetupSteps.tsx
+msgid "Check the fingerprint, tap Trust. The phone signs in by itself."
+msgstr "Check the fingerprint, tap Trust. The phone signs in by itself."
+
+#: src/OverviewTab.tsx
+msgid "Assets, requests, work orders and people live in the web app."
+msgstr "Assets, requests, work orders and people live in the web app."
+
+#: src/PeopleTab.tsx
+msgid "People with access to this server. Each person signs in on their own phone with a one-time invite."
+msgstr "People with access to this server. Each person signs in on their own phone with a one-time invite."
+
+#: src/SetupSteps.tsx
+msgid "Open Work orders (or Assigned to me on the home screen) and tap the task."
+msgstr "Open Work orders (or Assigned to me on the home screen) and tap the task."
+
+#: src/SetupSteps.tsx
+msgid "Add a manager and a technician"
+msgstr "Add a manager and a technician"
+
+#: src/UpdatesTab.tsx
+msgid "App version"
+msgstr "App version"
+
+#: src/App.tsx
+msgid "Settings"
+msgstr "Settings"
+
+#: src/OverviewTab.tsx
+msgid "Windows does not trust this server's certificate yet: the browser will show a warning until you trust it."
+msgstr "Windows does not trust this server's certificate yet: the browser will show a warning until you trust it."
+
+#: src/people.ts
+msgid "Admin"
+msgstr "Admin"
+
+#: src/SetupSteps.tsx
+msgid "Organization"
+msgstr "Organization"
+
+#: src/overview.ts
+msgid "The addresses on the plant network need an administrator session."
+msgstr "The addresses on the plant network need an administrator session."
+
+#: src/OverviewTab.tsx
+#: src/SetupSteps.tsx
+msgid "Backup now"
+msgstr "Backup now"
+
+#: src/PlantQrTab.tsx
+msgid "Could not copy the QR text."
+msgstr "Could not copy the QR text."
+
+#: src/health.ts
+msgid "Not pinned yet: waiting for the server's certificate"
+msgstr "Not pinned yet: waiting for the server's certificate"
+
+#: src/PlantQrTab.tsx
+msgid "Fingerprint"
+msgstr "Fingerprint"
+
+#: src/PeopleTab.tsx
+#: src/PlantQrTab.tsx
+#: src/SetupTab.tsx
+msgid "Open Overview"
+msgstr "Open Overview"
+
+#: src/health.ts
+msgid "The server names a CA other than the one this app pinned. The pin was kept. If you reinstalled LineKeeper Up on this PC on purpose, use “Forget this server…” below."
+msgstr "The server names a CA other than the one this app pinned. The pin was kept. If you reinstalled LineKeeper Up on this PC on purpose, use “Forget this server…” below."
+
+#: src/overview.ts
+msgid "Continue setup"
+msgstr "Continue setup"
+
+#: src/SetupSteps.tsx
+msgid "An invite works once and expires in 24 hours. The plant QR without a code is under Plant QR… — post it where the phones are."
+msgstr "An invite works once and expires in 24 hours. The plant QR without a code is under Plant QR… — post it where the phones are."
+
+#: src/PlantQrTab.tsx
+msgid "The plant QR needs an administrator session."
+msgstr "The plant QR needs an administrator session."
+
+#: src/SetupSteps.tsx
+msgid "LineKeeper Up runs as a Windows service on this PC: it starts with Windows and keeps running after you close this window. Phones on the same Wi‑Fi connect to it."
+msgstr "LineKeeper Up runs as a Windows service on this PC: it starts with Windows and keeps running after you close this window. Phones on the same Wi‑Fi connect to it."
+
+#: src/SetupSteps.tsx
+msgid "A copy away from this PC survives a broken disk. Choose a folder on another disk or a network share."
+msgstr "A copy away from this PC survives a broken disk. Choose a folder on another disk or a network share."
+
+#: src/App.tsx
+msgid "Plant QR"
+msgstr "Plant QR"
+
+#: src/OverviewTab.tsx
+msgid "Assistant v{version}"
+msgstr "Assistant v{version}"
+
+#: src/os-trust.ts
+msgid "Windows did not finish adding the certificate in time. Check this step again before trying once more."
+msgstr "Windows did not finish adding the certificate in time. Check this step again before trying once more."
+
+#: src/SetupSteps.tsx
+msgid "Trust the certificate"
+msgstr "Trust the certificate"
+
+#: src/LanguageSwitch.tsx
+msgid "Language"
+msgstr "Language"
+
+#: src/overview.ts
+msgid "Journal exported up to #{seq}, {seconds} s ago"
+msgstr "Journal exported up to #{seq}, {seconds} s ago"
+
+#: src/SetupSteps.tsx
+msgid "Waiting for Windows; this can take up to a minute."
+msgstr "Waiting for Windows; this can take up to a minute."
+
+#: src/SetupSteps.tsx
+msgid "They match: this is the certificate the assistant pinned on its first run."
+msgstr "They match: this is the certificate the assistant pinned on its first run."
+
+#: src/SettingsTab.tsx
+msgid "open it as an administrator"
+msgstr "open it as an administrator"
+
+#: src/SetupTab.tsx
+msgid "Step {number}: {title}, to do"
+msgstr "Step {number}: {title}, to do"
+
+#: src/SetupTab.tsx
+msgid "The setup changes the plant through an administrator session. Enter the administrator's invite code on the Overview tab to pair this PC."
+msgstr "The setup changes the plant through an administrator session. Enter the administrator's invite code on the Overview tab to pair this PC."
+
+#: src/App.tsx
+msgid "Assistant views"
+msgstr "Assistant views"
+
+#: src/SetupSteps.tsx
+msgid "Your administrator account"
+msgstr "Your administrator account"
+
+#: src/setup-progress.ts
+msgid "Only an administrator can change the setup."
+msgstr "Only an administrator can change the setup."
+
+#: src/PeopleTab.tsx
+msgid "The address to type: {address}"
+msgstr "The address to type: {address}"
+
+#: src/SetupSteps.tsx
+msgid "Starting the service…"
+msgstr "Starting the service…"
+
+#: src/session.ts
+msgid "The server forgot this PC. Enter a new invite to pair again with a fresh key."
+msgstr "The server forgot this PC. Enter a new invite to pair again with a fresh key."
+
+#: src/backup-folder.ts
+msgid "The last copy failed: {error}"
+msgstr "The last copy failed: {error}"
+
+#: src/SetupSteps.tsx
+msgid "Stop automatic copies"
+msgstr "Stop automatic copies"
+
+#: src/App.tsx
+msgid "LineKeeper Up Assistant"
+msgstr "LineKeeper Up Assistant"
+
+#: src/PlantQrTab.tsx
+msgid "Post it where the phones are. Scanning it connects a phone; signing in still needs an invite."
+msgstr "Post it where the phones are. Scanning it connects a phone; signing in still needs an invite."
+
+#: src/people.ts
+msgid "Revoked"
+msgstr "Revoked"
+
+#: src/SetupSteps.tsx
+msgid "Continue"
+msgstr "Continue"
+
+#: src/SetupSteps.tsx
+msgid "Add one in step 5; the first task is theirs."
+msgstr "Add one in step 5; the first task is theirs."
+
+#: src/PrefsSettings.tsx
+msgid "Start the assistant when I sign in to Windows"
+msgstr "Start the assistant when I sign in to Windows"
+
+#: src/people.ts
+msgid "just now"
+msgstr "just now"
+
+#: src/PeopleTab.tsx
+#: src/SetupSteps.tsx
+msgid "First and last name"
+msgstr "First and last name"
+
+#: src/SetupSteps.tsx
+msgid "Plant QR prints the poster for the shop floor; phones connect with it, people sign in with an invite."
+msgstr "Plant QR prints the poster for the shop floor; phones connect with it, people sign in with an invite."
+
+#: src/health.ts
+msgid "Server: certificate not trusted"
+msgstr "Server: certificate not trusted"
+
+#: src/backup-folder.ts
+msgid "The server cannot write to this folder."
+msgstr "The server cannot write to this folder."
+
+#: src/health.ts
+msgid "Server: certificate does not match"
+msgstr "Server: certificate does not match"
+
+#: src/os-trust.ts
+msgid "This assistant has not pinned the server's certificate yet, so it cannot tell which one to add. Wait for the lamp to turn green and try again."
+msgstr "This assistant has not pinned the server's certificate yet, so it cannot tell which one to add. Wait for the lamp to turn green and try again."
+
+#: src/os-trust.ts
+msgid "Service “lkup”: state unknown"
+msgstr "Service “lkup”: state unknown"
+
+#: src/os-trust.ts
+msgid "The installer normally adds the certificate to Windows; here that did not work out. The button appears once the server answers and its certificate is pinned."
+msgstr "The installer normally adds the certificate to Windows; here that did not work out. The button appears once the server answers and its certificate is pinned."
+
+#: src/PeopleTab.tsx
+msgid "Add and invite"
+msgstr "Add and invite"
+
+#: src/PrefsSettings.tsx
+msgid "Server port"
+msgstr "Server port"
+
+#: src/people.ts
+msgid "That person is gone from the server. Refresh the list and try again."
+msgstr "That person is gone from the server. Refresh the list and try again."
+
+#: src/setup-progress.ts
+msgid "Check in from your phone"
+msgstr "Check in from your phone"
+
+#: src/people.ts
+#: src/SetupSteps.tsx
+msgid "Phone"
+msgstr "Phone"
+
+#: src/setup-progress.ts
+msgid "The plant has no site yet."
+msgstr "The plant has no site yet."
+
+#: src/SetupSteps.tsx
+msgid "Pinned by this assistant"
+msgstr "Pinned by this assistant"
+
+#: src/PeopleTab.tsx
+msgid "Add a person"
+msgstr "Add a person"
+
+#: src/SetupSteps.tsx
+msgid "Create the first task"
+msgstr "Create the first task"

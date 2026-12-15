@@ -1,0 +1,38 @@
+{
+  "name": "@lkup/db-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ClientDb for the LineKeeper Up apps: wa-sqlite on OPFS (web), @capacitor-community/sqlite (native), better-sqlite3 (Node tests), and a persistent ClientNode on top (plan 5.10, 5.11)",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@capacitor-community/sqlite": "^7.0.3",
+    "@capacitor/core": "^7.6.9",
+    "@lkup/sync": "workspace:*",
+    "wa-sqlite": "github:rhashimoto/wa-sqlite#v1.1.2"
+  },
+  "devDependencies": {
+    "@lkup/schema": "workspace:*",
+    "better-sqlite3": "^12.4.1",
+    "vitest": "^5.0.1"
+  },
+  "peerDependencies": {
+    "@lkup/schema": "workspace:*",
+    "better-sqlite3": ">=11"
+  },
+  "peerDependenciesMeta": {
+    "@lkup/schema": {
+      "optional": true
+    },
+    "better-sqlite3": {
+      "optional": true
+    }
+  }
+}

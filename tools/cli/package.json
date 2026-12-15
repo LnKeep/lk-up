@@ -1,0 +1,17 @@
+{
+  "name": "@lkup/cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The `lkup` command-line tool: serve, install-service, backup, restore, migrate, trust, pair, status, version.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "lkup": "./src/bin.ts"
+  },
+  "scripts": {
+    "start": "bun run src/bin.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

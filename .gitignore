@@ -1,0 +1,79 @@
+# dependencies
+node_modules/
+.bun/
+
+# builds
+dist/
+build/
+out/
+*.tsbuildinfo
+apps/server/public/
+
+# tests
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
+# runtime data and secrets — never commit
+data/
+.lkup-data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.key
+*.pem
+*.p12
+*.p8
+*.cer
+*.certSigningRequest
+*.provisionprofile
+*.mobileprovision
+*.jks
+*.keystore
+instance.key
+.env
+.env.*
+!.env.example
+
+# local reference material stays outside git
+docs/reference/*
+!docs/reference/.gitkeep
+
+# git worktrees for parallel tracks
+.worktrees/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
+
+# mobile (Capacitor)
+apps/mobile/ios/App/Pods/
+apps/mobile/ios/App/App.xcworkspace/xcuserdata/
+apps/mobile/ios/App/App.xcodeproj/xcuserdata/
+apps/mobile/ios/App/App.xcodeproj/project.xcworkspace/xcuserdata/
+apps/mobile/ios/App/public/
+apps/mobile/ios/App/App/public/
+apps/mobile/ios/DerivedData/
+apps/mobile/ios/capacitor-cordova-ios-plugins/
+apps/mobile/android/.gradle/
+apps/mobile/android/build/
+apps/mobile/android/app/build/
+apps/mobile/android/app/src/main/assets/public/
+apps/mobile/android/local.properties
+apps/mobile/android/.idea/
+apps/mobile/android/capacitor-cordova-android-plugins/
+apps/mobile/android/app/release/
+
+# installers output
+installers/out/
+
+# Windows assistant (Tauri): cargo output and the generated capability schemas
+apps/windows/src-tauri/target/
+apps/windows/src-tauri/gen/

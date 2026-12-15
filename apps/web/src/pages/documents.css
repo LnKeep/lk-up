@@ -1,0 +1,302 @@
+/* Documents (contracts §27): the list, the document page, the sections on the asset, location and
+   work-order pages, the viewer and the /sync line. Paper, not board (docs/DESIGN_NAV.md item 4). */
+
+.docs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.docs-list__item {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+
+.docs-list__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  min-height: 40px;
+}
+
+.docs-list__title {
+  flex: 1 1 200px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.docs-list__meta {
+  font-size: 13.5px;
+}
+
+.docs-list__marks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.docs-list__actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.docs-list__note {
+  margin: 4px 0 0;
+  font-size: 14px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.docs-section__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.docs-link,
+.docs-panel {
+  display: grid;
+  gap: 10px;
+  max-width: 560px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+}
+
+.docs-link__pin {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.docs-link__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.docs-form__file {
+  font: inherit;
+  max-width: 100%;
+}
+
+/*
+ * The viewer's section is scrolled to when a revision is opened: its title and Full screen land
+ * below the sticky top rail, which on an iPhone is the rail plus the status bar (the phone check
+ * of 0.13.2: scrolled to the very top, both sat under the rail and Full screen could not be
+ * tapped). The root's `scroll-padding-top` (`AppShell.css`, contracts §136.1) clears the rail,
+ * 8 px included, in every orientation; this adds the rest of the 12 px.
+ */
+.doc-viewer-section {
+  scroll-margin-top: 4px;
+}
+
+.doc-viewer {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/*
+ * The frame's box: it never grows past the column (min-width 0 in the grid, clipped), so a page
+ * wider than the phone cannot push the frame off the right edge (the phone check of 0.13.2). On
+ * iOS the frame inside may be laid out at the page's width and scaled down (`PdfViewer`).
+ */
+.doc-viewer__box {
+  min-width: 0;
+  height: min(70vh, 720px);
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  background: var(--bg);
+}
+
+.doc-viewer__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--bg);
+}
+
+/* A restricted image in the phone app (contracts §61.1): the whole picture in the box. */
+.doc-viewer__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* A restricted file the phone app does not show: its name, type and size above the line. */
+.doc-viewer__file {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.doc-viewer__file-name {
+  font-weight: 600;
+}
+
+.doc-viewer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 0;
+  font-size: 14px;
+}
+
+/*
+ * Full screen (2026-09-27): above the tab bar (100) and the More sheet (150); safe areas kept.
+ * A state of the viewer itself, so its frame is never moved or loaded again (2026-09-29).
+ */
+.doc-viewer--full {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  background: var(--bg);
+}
+
+.doc-full__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: calc(6px + env(safe-area-inset-top, 0px))
+    calc(var(--gutter) + env(safe-area-inset-right, 0px)) 6px
+    calc(var(--gutter) + env(safe-area-inset-left, 0px));
+  border-bottom: 1px solid var(--line-2);
+}
+
+.doc-full__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.doc-full__close {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  background: transparent;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-button);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.doc-full__close:focus-visible {
+  outline: 2px solid var(--run-lit);
+  outline-offset: 2px;
+}
+
+.doc-viewer--full .doc-viewer__box {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  border: 0;
+  margin-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Paper stays white behind a PDF shown full screen, whatever the theme. */
+.doc-viewer--full .doc-viewer__box,
+.doc-viewer--full .doc-viewer__frame {
+  background: #fff;
+}
+
+.doc-viewer__note {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+.doc-cache-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 28px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+/* Contracts §74.2: the offline box of /documents. */
+.offline-room {
+  display: grid;
+  gap: 8px;
+  max-width: 420px;
+  margin: 28px 0 0;
+}
+
+.offline-room__line {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Restricted documents (contracts §50): the section of /documents and the Access choice. */
+.docs-restricted__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.docs-access {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.docs-access__choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+}
+
+.docs-access__warning {
+  max-width: 560px;
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--warn);
+  font-size: 14px;
+}
+
+/* Restricted = online only, nothing to switch on (the phone check of 0.13.0, finding 2). */
+.docs-online-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 70ch;
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.docs-online-note .ui-lamp {
+  margin-top: 6px;
+}
+
+.docs-access__warning + .docs-online-note {
+  margin: 12px 0 0;
+}

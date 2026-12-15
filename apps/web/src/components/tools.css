@@ -1,0 +1,90 @@
+/* Contracts §106.5: the Tool section of an asset, the check-out sheet, the history, the cards. */
+.tool__state {
+  display: grid;
+  gap: 6px;
+}
+
+.tool__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tool__overdue,
+.tool__error {
+  color: var(--stop-text);
+  font-weight: 600;
+}
+
+.tool__warn {
+  color: var(--warn-text);
+}
+
+.tool__pm,
+.tool__note {
+  margin: 10px 0 0;
+}
+
+.tool__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tool__twice {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  border-left: 4px solid var(--stop-text);
+  border-radius: 6px;
+}
+
+.tool__twice-title {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.tool__sheet {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  max-width: 520px;
+}
+
+.tool__history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.tool__history-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.tool__out {
+  color: var(--warn-text);
+}
+
+.tool__settings {
+  margin-top: 16px;
+  max-width: 320px;
+}
+
+.tools-card {
+  list-style: none;
+}

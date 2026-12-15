@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#0e0f11" />
+    <meta name="application-name" content="LineKeeper Up" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="LineKeeper Up" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <title>LineKeeper Up</title>
+    <script>
+      // The device's appearance before the first paint (src/lib/theme.ts owns the keys and values).
+      try {
+        const root = document.documentElement;
+        const theme = localStorage.getItem("lkup.theme");
+        if (theme === "auto" || theme === "dark" || theme === "contrast") root.dataset.theme = theme;
+        if (localStorage.getItem("lkup.lamps") === "cvd") root.dataset.lamps = "cvd";
+      } catch {
+        // Storage blocked: the default appearance.
+      }
+      // Contracts §160.5: the wall board is dark whatever the device's setting, from the first paint.
+      if (location.pathname === "/board") document.documentElement.dataset.theme = "dark";
+    </script>
+    <!--
+      No service worker yet. The offline contract (plan 5.10) arrives with phase 1 together with the
+      client replica; until then the app is a plain installable PWA that needs the server.
+    -->
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "name": "@lkup/schema",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Drizzle tables, Zod payload schemas, migrations and the permission matrix (read + write)",
+  "exports": {
+    ".": "./src/index.ts",
+    "./drivers/better-sqlite3": "./src/drivers/better-sqlite3.ts",
+    "./report-data": "./src/report-data/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:bundle": "bun run scripts/bundle-migrations.ts",
+    "db:check": "drizzle-kit generate && git diff --exit-code -- migrations"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.3",
+    "ulidx": "^2.4.1",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.0.0",
+    "better-sqlite3": "^12.4.1",
+    "drizzle-kit": "^0.31.11"
+  },
+  "peerDependencies": {
+    "better-sqlite3": ">=11"
+  },
+  "peerDependenciesMeta": {
+    "better-sqlite3": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,185 @@
+.ui-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 28px;
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line-2);
+  margin-bottom: 28px;
+}
+
+.ui-page-header__text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.ui-page-header__title {
+  font-stretch: var(--type-headline-wdth);
+  font-weight: var(--type-headline-weight);
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: var(--type-headline-lh);
+  letter-spacing: var(--type-headline-ls);
+  text-transform: none;
+  /*
+   * Contracts §182.7 (audit finding 1.4): the min-content width is the longest word again. With
+   * `anywhere` it was one letter, so the text block never needed its room and the actions stood
+   * beside it; «Notifications» broke into «Notificatio-ns» instead of sending them under the title.
+   */
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
+.ui-page-header__desc {
+  color: var(--ink-2);
+  font-size: 16px;
+  max-width: 70ch;
+}
+
+.ui-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* The header's primary button (contracts §186.1); the page's other buttons only from 900 px. */
+.ui-page-header__primary,
+.ui-page-header__wide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.ui-page-header__wide {
+  display: none;
+}
+
+/*
+ * The breadcrumb line (contracts §182.4): from 900 px, above the title. The ancestors are links, the
+ * page itself is plain text; the middle crumbs shorten first, the first and the last keep their room.
+ */
+.ui-page-header__crumbs {
+  display: none;
+}
+
+.ui-page-header__crumbs ol {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.ui-page-header__crumbs li {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.ui-page-header__crumbs li:first-child,
+.ui-page-header__crumbs li:last-child {
+  flex-shrink: 0;
+}
+
+.ui-page-header__crumbs li:last-child {
+  flex-shrink: 0.001;
+  min-width: 6ch;
+}
+
+.ui-page-header__crumbs li + li::before {
+  content: "›";
+  flex: none;
+  margin: 0 8px;
+  color: var(--muted);
+}
+
+.ui-page-header__crumbs li > a,
+.ui-page-header__crumbs li > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ui-page-header__crumbs li > a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ui-page-header__crumbs li > a:hover {
+  color: var(--ink);
+}
+
+/* The header's own «⋯» is for a desktop; a phone's rail carries the page's menu (contracts §182.5). */
+.ui-page-header .ui-page-header__menu {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .ui-page-header__crumbs {
+    display: block;
+  }
+
+  .ui-page-header .ui-page-header__menu {
+    display: inline-flex;
+  }
+
+  .ui-page-header__wide {
+    display: flex;
+  }
+}
+
+@media (max-width: 899px) {
+  .ui-page-header__actions--menu {
+    display: none;
+  }
+}
+
+/* The title with the app's aside (the «?» help button, contracts §93) at its end. */
+.ui-page-header__title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ui-page-header__title-row > .ui-page-header__title {
+  min-width: 0;
+}
+
+/*
+ * Below 900 px, a phone and a tablet as a wide phone (contracts §138.1, §188.2): the description
+ * gives way to the «?» unless it is essential; the title is smaller and shares its line with the
+ * main action when both fit; tighter paddings.
+ */
+@media (max-width: 899px) {
+  .ui-page-header {
+    gap: 12px 16px;
+    padding: 20px 0 16px;
+    margin-bottom: 20px;
+  }
+
+  .ui-page-header__text {
+    flex: 1 1 140px;
+    gap: 8px;
+  }
+
+  .ui-page-header__title {
+    font-size: 24px;
+  }
+
+  .ui-page-header__desc:not(.ui-page-header__desc--essential) {
+    display: none;
+  }
+}

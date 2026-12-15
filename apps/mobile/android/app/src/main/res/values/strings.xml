@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">LineKeeper Up</string>
+    <string name="title_activity_main">LineKeeper Up</string>
+    <string name="package_name">net.linekeeper.up</string>
+    <string name="custom_url_scheme">net.linekeeper.up</string>
+    <!-- Contracts §178: the notification service (the words of a notification itself come from the server). -->
+    <string name="notify_channel_alerts">LineKeeper Up notifications</string>
+    <string name="notify_channel_alerts_desc">New work orders and other notifications for you.</string>
+    <string name="notify_channel_service">LK Up connection</string>
+    <string name="notify_channel_service_desc">Shows that this phone keeps its connection to the plant server, so notifications arrive while the app is closed.</string>
+    <string name="notify_connecting">LK Up connecting…</string>
+    <string name="notify_connected">LK Up connected</string>
+    <string name="notify_connected_to">LK Up connected to %1$s</string>
+    <string name="notify_reconnecting">LK Up reconnecting…</string>
+    <string name="notify_reconnecting_to">LK Up reconnecting to %1$s…</string>
+    <plurals name="notify_overdue_count">
+        <item quantity="one">%d work order is overdue</item>
+        <item quantity="other">%d work orders are overdue</item>
+    </plurals>
+</resources>

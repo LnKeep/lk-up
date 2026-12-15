@@ -1,0 +1,54 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.14/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/node_modules",
+      "!apps/mobile/ios",
+      "!apps/mobile/android",
+      "!**/*.gen.ts",
+      "!apps/web/src/generated",
+      "!packages/i18n/src/locales/**/*.js",
+      "!docs/PLAN.md",
+      "!docs/STATUS.md",
+      "!docs/UX_NAV_MOCKUP.html",
+      "!apps/mac/LineKeeperUp",
+      "!apps/mac/LKUpKit",
+      "!apps/mac/build",
+      "!apps/mac/dist",
+      "!apps/windows/src-tauri"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended"
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "trailingCommas": "all",
+      "semicolons": "always"
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  }
+}

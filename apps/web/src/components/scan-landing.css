@@ -1,0 +1,134 @@
+/*
+ * The landing after a scan (contracts §39): a paper section at the top of the asset and location
+ * pages. It borrows the home's tiles, rows and counters (app.css: .home-actions, .home-row,
+ * .home-sec) — board objects for the lamp and the counters, paper for the lists. Tokens only.
+ */
+.scan-landing {
+  margin: 0 0 28px;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--line-2);
+  border-left: 4px solid var(--run);
+  background: var(--bg-3);
+}
+
+.scan-landing__title {
+  margin: 0 0 12px;
+}
+
+.scan-landing .home-actions,
+.scan-landing__actions {
+  margin-bottom: 14px;
+}
+
+/* A button in the tile grid (Machine running again) looks like the tiles around it. */
+.scan-landing__actions button.home-tile {
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+/* …and a paper one keeps the paper tile's edge that the reset above would take. */
+.scan-landing__actions button.home-tile--paper {
+  border: 1px solid var(--line-2);
+}
+
+.scan-landing__actions button.home-tile:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Contracts §170.4: the muted «Last: 06:05 · Olga · 1 No» under Check the machine. */
+.scan-landing__actions .home-tile__sub {
+  color: var(--ink-2);
+  font-family: var(--body, inherit);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* Contracts §171.4: «Check due: after washdown» above «Last» on the check's tile — a reminder, not a note. */
+.scan-landing__actions .home-tile__due {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.scan-landing__actions .ui-lamp {
+  width: 14px;
+  height: 14px;
+}
+
+.scan-landing__lamp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.scan-landing__counters {
+  margin: 0 0 16px;
+}
+
+.scan-landing__counter {
+  color: inherit;
+  text-decoration: none;
+}
+
+.scan-landing__counter:hover {
+  text-decoration: underline;
+}
+
+.scan-landing__sec {
+  margin-bottom: 16px;
+}
+
+.scan-landing__sec .home-sec__title {
+  font-size: 15px;
+}
+
+/* "I see it too": the rows of open reports and the operator's count line */
+.seen {
+  margin: 0 0 16px;
+}
+
+.seen--line {
+  padding: 10px 14px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+}
+
+.seen__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  margin: 0;
+}
+
+.seen__count {
+  font-weight: 600;
+}
+
+.seen__actions {
+  margin-top: 8px;
+}
+
+.seen__form {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.seen__done {
+  margin: 8px 0 0;
+  color: var(--run-text);
+  font-weight: 600;
+}

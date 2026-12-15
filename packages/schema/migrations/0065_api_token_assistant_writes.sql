@@ -1,0 +1,1 @@
+ALTER TABLE `api_token` ADD `assistant_writes` integer DEFAULT false NOT NULL;

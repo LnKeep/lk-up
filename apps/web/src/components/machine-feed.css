@@ -1,0 +1,32 @@
+/*
+ * The machine's feed on the scan landing (contracts §167): rows of the home list with an icon, the
+ * whole row one tap target (a stretched link; the work order links in the muted line stay above it).
+ * Tokens only; the rows borrow .home-row and .home-sec (app.css).
+ */
+.feed-row {
+  position: relative;
+}
+
+.feed-row__icon {
+  color: var(--ink-2);
+}
+
+.feed-row__title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.feed-row__title:focus-visible {
+  outline: none;
+}
+
+.feed-row__title:focus-visible::after {
+  outline: 2px solid var(--run-edge);
+  outline-offset: -2px;
+}
+
+.feed-row .home-row__meta a {
+  position: relative;
+  z-index: 1;
+}

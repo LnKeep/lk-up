@@ -1,0 +1,21 @@
+# Build context for installers/Dockerfile (built in CI only)
+.git
+.worktrees
+node_modules
+**/node_modules
+**/dist
+**/build
+data
+.lkup-data
+*.db
+*.db-wal
+*.db-shm
+*.key
+*.pem
+.env
+.env.*
+docs/reference
+apps/mobile/ios
+apps/mobile/android
+test-results
+playwright-report

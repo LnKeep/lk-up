@@ -1,0 +1,10 @@
+code,name,manufacturer,part no,unit,unit cost,minimum,maximum,bin,category,compatible,stock
+P-0001,Heater cartridge 400 W,,,pc,38.5,4,,B-12,,,10
+P-0002,Gearbox oil ISO VG 220,,,L,12.5,200,,Oil store,,,125
+P-0003,PT Bearing 6204,,,pc,7.4,2,6,,,A-0006;PT-F1;PT-F2;A-0019,-1
+P-0004,PT Hose 10 mm,,,m,3.1,,,,,A-0006;PT-F1;PT-F2;A-0019,18
+P-0005,PT Seal ring 40,,,pc,1.25,,,,,A-0006;PT-F1;PT-F2;A-0019,10
+P-0006,PT Bearing 6204 Z,,,pc,2.5,,,,,A-0005,25
+P-0008,PT Belt A,,,pc,,,,,,A-0020,0
+P-0010,PT192 Bearing 6205,,,pc,2.5,,,,,,8
+P-0011,PT195 Seal kit,,,pc,,5,,,,,0

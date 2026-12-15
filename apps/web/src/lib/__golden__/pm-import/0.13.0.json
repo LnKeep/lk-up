@@ -1,0 +1,337 @@
+{
+  "template": {
+    "rows": [[2, []], [3, []]],
+    "schedules": [
+      {
+        "row": 2,
+        "payload": {
+          "site_id": "01J9Z3M4Q8R2T6V0W5X7Y9ZS01",
+          "asset_id": "01J9Z3M4Q8R2T6V0W5X7Y9ZA01",
+          "title": "Sealer heaters check",
+          "priority": "high",
+          "interval_count": 1,
+          "interval_unit": "week",
+          "mode": "floating",
+          "start_at": 1791269999999,
+          "lead_days": 2,
+          "active": true,
+          "assignee_id": "01J9Z3M4Q8R2T6V0W5X7Y9ZP01",
+          "checklist": {
+            "version": 1,
+            "items": [
+              {
+                "id": "i1",
+                "label": "Heater temperature",
+                "kind": "number",
+                "unit": "°C",
+                "min": 150,
+                "max": 180
+              },
+              {
+                "id": "i2",
+                "label": "Air pressure",
+                "kind": "number",
+                "unit": "bar",
+                "min": 5.5,
+                "max": 7
+              },
+              {
+                "id": "i3",
+                "label": "Sealing plate",
+                "kind": "photo",
+                "required": true
+              },
+              {
+                "id": "i4",
+                "label": "Sealing faces clean",
+                "kind": "pass_fail"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "row": 3,
+        "payload": {
+          "site_id": "01J9Z3M4Q8R2T6V0W5X7Y9ZS01",
+          "asset_id": "01J9Z3M4Q8R2T6V0W5X7Y9ZA03",
+          "title": "Compressor service",
+          "priority": "medium",
+          "interval_count": 3,
+          "interval_unit": "month",
+          "mode": "fixed",
+          "start_at": 1796198399999,
+          "lead_days": 7,
+          "active": true,
+          "checklist": {
+            "version": 1,
+            "items": [
+              {
+                "id": "i1",
+                "label": "Air filter replaced",
+                "kind": "pass_fail"
+              },
+              {
+                "id": "i2",
+                "label": "Oil level correct",
+                "kind": "pass_fail"
+              },
+              {
+                "id": "i3",
+                "label": "Running hours",
+                "kind": "number",
+                "unit": "h"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "english": {
+    "rows": [
+      [2, []],
+      [3, []],
+      [
+        4,
+        [
+          {
+            "kind": "asset_missing"
+          }
+        ]
+      ],
+      [
+        5,
+        [
+          {
+            "kind": "asset_not_found",
+            "code": "X-9"
+          }
+        ]
+      ],
+      [
+        6,
+        [
+          {
+            "kind": "interval_invalid",
+            "value": "0"
+          },
+          {
+            "kind": "unit_unknown",
+            "value": "fortnight"
+          },
+          {
+            "kind": "mode_unknown",
+            "value": "sometimes"
+          },
+          {
+            "kind": "first_due_invalid",
+            "value": "05/10/2026"
+          },
+          {
+            "kind": "assignee_not_found",
+            "value": "Nobody"
+          },
+          {
+            "kind": "lead_invalid",
+            "value": "99"
+          },
+          {
+            "kind": "checklist",
+            "problem": {
+              "kind": "limits_reversed",
+              "index": 1
+            }
+          }
+        ]
+      ],
+      [
+        7,
+        [
+          {
+            "kind": "title_missing"
+          }
+        ]
+      ],
+      [
+        8,
+        [
+          {
+            "kind": "asset_not_found",
+            "code": "PR-1"
+          }
+        ]
+      ]
+    ],
+    "schedules": [
+      {
+        "row": 2,
+        "payload": {
+          "site_id": "01J9Z3M4Q8R2T6V0W5X7Y9ZS01",
+          "asset_id": "01J9Z3M4Q8R2T6V0W5X7Y9ZA01",
+          "title": "Sealer heaters check",
+          "priority": "high",
+          "interval_count": 1,
+          "interval_unit": "week",
+          "mode": "floating",
+          "start_at": 1791269999999,
+          "lead_days": 2,
+          "active": true,
+          "assignee_id": "01J9Z3M4Q8R2T6V0W5X7Y9ZP01",
+          "checklist": {
+            "version": 1,
+            "items": [
+              {
+                "id": "i1",
+                "label": "Heater temperature",
+                "kind": "number",
+                "unit": "°C",
+                "min": 150,
+                "max": 180
+              },
+              {
+                "id": "i2",
+                "label": "Sealing plate",
+                "kind": "photo",
+                "required": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "row": 3,
+        "payload": {
+          "site_id": "01J9Z3M4Q8R2T6V0W5X7Y9ZS01",
+          "asset_id": "01J9Z3M4Q8R2T6V0W5X7Y9ZA01",
+          "title": "Compressor service",
+          "priority": "medium",
+          "interval_count": 3,
+          "interval_unit": "month",
+          "mode": "fixed",
+          "start_at": 1796198399999,
+          "lead_days": 3,
+          "active": true,
+          "assignee_id": "01J9Z3M4Q8R2T6V0W5X7Y9ZP01",
+          "checklist": {
+            "version": 1,
+            "items": [
+              {
+                "id": "i1",
+                "label": "Air filter replaced",
+                "kind": "pass_fail"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "spanish": {
+    "rows": [
+      [2, []],
+      [
+        3,
+        [
+          {
+            "kind": "asset_not_found",
+            "code": "PR-1"
+          }
+        ]
+      ]
+    ],
+    "schedules": [
+      {
+        "row": 2,
+        "payload": {
+          "site_id": "01J9Z3M4Q8R2T6V0W5X7Y9ZS02",
+          "asset_id": "01J9Z3M4Q8R2T6V0W5X7Y9ZA02",
+          "title": "Revisión prensa",
+          "priority": "high",
+          "interval_count": 2,
+          "interval_unit": "week",
+          "mode": "floating",
+          "start_at": 1793599199999,
+          "lead_days": 3,
+          "active": true,
+          "assignee_id": "01J9Z3M4Q8R2T6V0W5X7Y9ZP02"
+        }
+      }
+    ]
+  },
+  "page": {
+    "rows": [
+      [2, []],
+      [
+        3,
+        [
+          {
+            "kind": "asset_not_found",
+            "code": "X-9"
+          }
+        ]
+      ],
+      [
+        4,
+        [
+          {
+            "kind": "interval_invalid",
+            "value": "0"
+          },
+          {
+            "kind": "first_due_invalid",
+            "value": "05/10/2026"
+          },
+          {
+            "kind": "checklist",
+            "problem": {
+              "kind": "limits_reversed",
+              "index": 1
+            }
+          }
+        ]
+      ]
+    ],
+    "schedules": [
+      {
+        "row": 2,
+        "payload": {
+          "site_id": "01J9Z3M4Q8R2T6V0W5X7Y9ZS01",
+          "asset_id": "01J9Z3M4Q8R2T6V0W5X7Y9ZA01",
+          "title": "Sealer heaters check",
+          "priority": "high",
+          "interval_count": 1,
+          "interval_unit": "week",
+          "mode": "floating",
+          "start_at": 1791269999999,
+          "lead_days": 2,
+          "active": true,
+          "checklist": {
+            "version": 1,
+            "items": [
+              {
+                "id": "i1",
+                "label": "Heater temperature",
+                "kind": "number",
+                "unit": "°C",
+                "min": 150,
+                "max": 180
+              },
+              {
+                "id": "i2",
+                "label": "Sealing plate",
+                "kind": "photo",
+                "required": true
+              },
+              {
+                "id": "i3",
+                "label": "Guards closed",
+                "kind": "pass_fail"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

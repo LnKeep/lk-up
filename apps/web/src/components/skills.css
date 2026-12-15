@@ -1,0 +1,96 @@
+/* Skills and certifications (contracts §87): the Required skills boxes of the work order and PM
+   forms, the warning under an assignee, and the certificate list of a person. Tokens only. */
+
+.skills-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.skills-field legend {
+  margin-bottom: 4px;
+  padding: 0;
+}
+
+.skills-field__boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.skills-field__box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+}
+
+.skill-warnings {
+  display: grid;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.skill-warnings__note {
+  margin: 0;
+  font-size: 13px;
+}
+
+.certs {
+  display: grid;
+  gap: 12px;
+  max-width: 720px;
+}
+
+.certs__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.certs__item {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg-2);
+}
+
+.certs__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.certs__skill {
+  font-weight: 600;
+}
+
+.certs__meta {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.certs__scans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 14px;
+}
+
+.certs__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.people__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}

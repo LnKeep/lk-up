@@ -1,0 +1,114 @@
+/* The banners of the open app (contracts §175.3): small dark boards under the top rail, newest on top,
+   over the rail and the tab bar (100) and a dialog (60), under the More sheet (150). The host takes
+   no clicks itself; only the banners do. */
+.notify-banners {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + var(--nav-h, 56px) + 8px);
+  left: var(--gutter, 16px);
+  right: var(--gutter, 16px);
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 560px;
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+.notify-banners > * {
+  pointer-events: auto;
+}
+
+.notify-banner {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--line-2);
+  border-left: 4px solid var(--warn);
+  border-radius: 2px;
+  box-shadow: var(--shadow);
+  touch-action: pan-y;
+  animation: notify-banner-in 160ms ease-out;
+}
+
+.notify-banner__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 12px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.notify-banner__site {
+  overflow: hidden;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.notify-banner__text {
+  display: -webkit-box;
+  overflow: hidden;
+  font-weight: 600;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+
+/* Contracts §137.1: a 44 px target for a gloved thumb. */
+.notify-banner__dismiss {
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+}
+
+.notify-banners__more {
+  display: block;
+  padding: 8px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 2px;
+  box-shadow: var(--shadow);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+@media (pointer: coarse) {
+  .notify-banner {
+    min-height: 56px;
+  }
+
+  .notify-banners__more {
+    min-height: 44px;
+    line-height: 28px;
+  }
+}
+
+@keyframes notify-banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notify-banner {
+    animation: none;
+  }
+}

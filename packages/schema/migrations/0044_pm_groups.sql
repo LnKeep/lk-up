@@ -1,0 +1,1 @@
+ALTER TABLE `pm_schedule` ADD `absorbs_ids` text;

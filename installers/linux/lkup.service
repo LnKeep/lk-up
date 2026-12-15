@@ -1,0 +1,33 @@
+# LineKeeper Up — systemd unit template (plan 5.3).
+# Installed by install.sh at /etc/systemd/system/lkup.service, unmodified:
+# the account and paths below are exactly what install.sh creates.
+[Unit]
+Description=LineKeeper Up
+After=network.target
+
+[Service]
+Type=simple
+User=lkup
+Group=lkup
+ExecStart=/opt/lkup/lkup serve
+Environment=LKUP_DATA_DIR=/var/lib/lkup
+Restart=always
+RestartSec=5
+TimeoutStartSec=60
+TimeoutStopSec=20
+
+# Port 8420 is unprivileged (>1024), so the service needs no ambient
+# capabilities at all — deliberately empty, not omitted, so a future edit
+# does not silently reintroduce one.
+AmbientCapabilities=
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/lkup
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=lkup
+
+[Install]
+WantedBy=multi-user.target

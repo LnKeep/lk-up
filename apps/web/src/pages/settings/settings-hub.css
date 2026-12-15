@@ -1,0 +1,70 @@
+/* Settings (contracts §185): the setup card, the search, the groups with their rows. Tokens only. */
+.settings-setup {
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--warn-edge);
+  background: var(--warn-ring);
+}
+
+.settings-setup__title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.settings-setup__text {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.settings-search {
+  margin-bottom: 20px;
+  max-width: 640px;
+}
+
+/* The groups of the plant and Me flow in one column on a phone, in two from 900 (the columns break
+   between groups, never inside one). The hub is a landmark only: its groups join Me's. */
+.settings-groups--me {
+  max-width: 640px;
+}
+
+.settings-hub {
+  display: contents;
+}
+
+.settings-me {
+  break-inside: avoid;
+}
+
+.settings-group {
+  margin: 0 0 24px;
+  break-inside: avoid;
+}
+
+.settings-group__label {
+  margin: 0 0 8px;
+  color: var(--ink-2);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  font-stretch: var(--type-label-wdth);
+  line-height: var(--type-label-lh);
+  letter-spacing: var(--type-label-ls);
+  text-transform: uppercase;
+}
+
+.settings-group__rows {
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+}
+
+@media (min-width: 900px) {
+  .settings-groups {
+    columns: 2;
+    column-gap: 32px;
+  }
+
+  .settings-groups--me {
+    columns: auto;
+  }
+}

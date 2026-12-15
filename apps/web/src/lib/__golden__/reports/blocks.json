@@ -1,0 +1,481 @@
+{
+  "seed": 408,
+  "now": "2026-09-27T17:00:00.000Z",
+  "zone": "America/Los_Angeles",
+  "period": {
+    "from": "2026-07-01T07:00:00.000Z",
+    "to": "2026-10-01T07:00:00.000Z"
+  },
+  "ops": 2575,
+  "replica": {
+    "work_orders": 144,
+    "transitions": 339,
+    "requests": 40,
+    "downtime_events": 25,
+    "movements": 157,
+    "labor_entries": 124,
+    "additional_costs": 4
+  },
+  "blocks": {
+    "work_orders": {
+      "lines": [
+        {
+          "type": "corrective",
+          "created": 55,
+          "done": 47,
+          "closed": 35,
+          "open_now": 8
+        },
+        {
+          "type": "preventive",
+          "created": 78,
+          "done": 75,
+          "closed": 30,
+          "open_now": 3
+        },
+        {
+          "type": "inspection",
+          "created": 5,
+          "done": 2,
+          "closed": 2,
+          "open_now": 3
+        },
+        {
+          "type": "other",
+          "created": 4,
+          "done": 0,
+          "closed": 0,
+          "open_now": 4
+        },
+        {
+          "type": "total",
+          "created": 142,
+          "done": 124,
+          "closed": 67,
+          "open_now": 18
+        }
+      ],
+      "open_by_status": {
+        "open": 10,
+        "in_progress": 4,
+        "on_hold": 4
+      },
+      "completeness": {
+        "based_on": 143,
+        "gaps": []
+      }
+    },
+    "requests": {
+      "by_status": {
+        "new": 5,
+        "accepted": 27,
+        "merged": 4,
+        "rejected": 4
+      },
+      "total": 40,
+      "completeness": {
+        "based_on": 40,
+        "gaps": []
+      }
+    },
+    "pm": {
+      "on_time": 75,
+      "late": 0,
+      "open_past_due": 1,
+      "completeness": {
+        "based_on": 75,
+        "gaps": []
+      }
+    },
+    "downtime": {
+      "top": [
+        {
+          "asset_id": "01KVG8WGJ0EZP6RK4NNCEVPNAX",
+          "hours": 7.783333333333333,
+          "stops": 3
+        },
+        {
+          "asset_id": "01KVG6X1A0TFKE6DEK1XGTH736",
+          "hours": 5.416666666666666,
+          "stops": 3
+        },
+        {
+          "asset_id": "01KVG78MD0KRVXWC527MHS0A8X",
+          "hours": 3.033333333333333,
+          "stops": 2
+        },
+        {
+          "asset_id": "01KVG6YVX0SQR7X0FMPGA6KDJZ",
+          "hours": 1.75,
+          "stops": 2
+        },
+        {
+          "asset_id": "01KVG7XCF0H2AW5TGT50G2BQ0W",
+          "hours": 1.5,
+          "stops": 2
+        },
+        {
+          "asset_id": "01KVG79VF0Y19HFT3VZ8FEFXDS",
+          "hours": 1.45,
+          "stops": 1
+        },
+        {
+          "asset_id": "01KVG71XJ07GCFYSJNAFJVQ8SQ",
+          "hours": 1.4,
+          "stops": 2
+        },
+        {
+          "asset_id": "01KVG7E460EEP6JGV41PW7RG02",
+          "hours": 1.1333333333333333,
+          "stops": 2
+        },
+        {
+          "asset_id": "01KVG780W0AK8E32DHMS19ZR5B",
+          "hours": 1.0333333333333332,
+          "stops": 2
+        },
+        {
+          "asset_id": "01KVG74Z708FVG16CJ640NDC77",
+          "hours": 1,
+          "stops": 1
+        }
+      ],
+      "total_hours": 27.766666666666666,
+      "completeness": {
+        "based_on": 25,
+        "gaps": [
+          {
+            "kind": "ongoing",
+            "count": 2
+          }
+        ]
+      }
+    },
+    "parts": {
+      "top": [
+        {
+          "part_id": "01KVGNCX20BC88GR4VP3Y800TB",
+          "qty": 11,
+          "cost": 308
+        },
+        {
+          "part_id": "01KVGNHSA0XY66D7X9BRZJ0WFZ",
+          "qty": 13,
+          "cost": 234
+        },
+        {
+          "part_id": "01KVGMPXY0PPQV87N3PF69ZBZY",
+          "qty": 3,
+          "cost": 198
+        },
+        {
+          "part_id": "01KVGNGJ80M74EXTTMJ3FMAJC4",
+          "qty": 14,
+          "cost": 196
+        },
+        {
+          "part_id": "01KVGN4Z50YTZ5J7A2P1WVC8X7",
+          "qty": 2,
+          "cost": 144
+        },
+        {
+          "part_id": "01KVGNH5S0ZJ8BHN8RZ3E08PPQ",
+          "qty": 20,
+          "cost": 120
+        },
+        {
+          "part_id": "01KVGMKW90060K0GAEMXPXR9VT",
+          "qty": 2,
+          "cost": 92
+        },
+        {
+          "part_id": "01KVGMF0105BQJGJ5MJR1VZ8P3",
+          "qty": 2,
+          "cost": 76
+        },
+        {
+          "part_id": "01KVGMWDQ0QRFJZA591QA3YQJX",
+          "qty": 1,
+          "cost": 61
+        },
+        {
+          "part_id": "01KVGN19Z0RP2DPKM18Y7W4BFN",
+          "qty": 1,
+          "cost": 58
+        }
+      ],
+      "total_cost": 1789.8999999999999,
+      "completeness": {
+        "based_on": 86,
+        "gaps": []
+      }
+    },
+    "labour": {
+      "top": [
+        {
+          "asset_id": "01KVG8J4H01H4YX7XZ6B3D81M0",
+          "hours": 14.333333333333334,
+          "cost": 519.8333333333334,
+          "entries": 9
+        },
+        {
+          "asset_id": "01KVG6YVX0SQR7X0FMPGA6KDJZ",
+          "hours": 12,
+          "cost": 411.8333333333333,
+          "entries": 15
+        },
+        {
+          "asset_id": "01KVG8WGJ0EZP6RK4NNCEVPNAX",
+          "hours": 11.416666666666666,
+          "cost": 409,
+          "entries": 6
+        },
+        {
+          "asset_id": "01KVG8TNZ0HP1268BP0N5TCBQZ",
+          "hours": 11.083333333333336,
+          "cost": 399,
+          "entries": 14
+        },
+        {
+          "asset_id": "01KVG9E6Z0673KR8CMGDEZYJBV",
+          "hours": 10.166666666666666,
+          "cost": 366,
+          "entries": 13
+        },
+        {
+          "asset_id": "01KVG72H3090JGVGPPZ2V4NJ5E",
+          "hours": 9,
+          "cost": 306,
+          "entries": 13
+        },
+        {
+          "asset_id": "01KVG7E460EEP6JGV41PW7RG02",
+          "hours": 7.666666666666666,
+          "cost": 268.16666666666663,
+          "entries": 6
+        },
+        {
+          "asset_id": "01KVG7XCF0H2AW5TGT50G2BQ0W",
+          "hours": 6.666666666666667,
+          "cost": 230.83333333333331,
+          "entries": 5
+        },
+        {
+          "asset_id": "01KVG9ETG05SXMW2D296K2APKN",
+          "hours": 6.416666666666666,
+          "cost": 239,
+          "entries": 2
+        },
+        {
+          "asset_id": "01KVG8C1706HA9H9RABHM3YA98",
+          "hours": 6.250000000000001,
+          "cost": 234.83333333333334,
+          "entries": 4
+        }
+      ],
+      "total_hours": 133.00000000000003,
+      "total_cost": 4756.833333333332,
+      "completeness": {
+        "based_on": 123,
+        "gaps": []
+      }
+    },
+    "cost": {
+      "top": [
+        {
+          "asset_id": "01KVG8J4H01H4YX7XZ6B3D81M0",
+          "labor": 519.8333333333334,
+          "parts": 38,
+          "other": 2200,
+          "total": 2757.8333333333335
+        },
+        {
+          "asset_id": "01KVG6YVX0SQR7X0FMPGA6KDJZ",
+          "labor": 411.8333333333333,
+          "parts": 500,
+          "other": 0,
+          "total": 911.8333333333333
+        },
+        {
+          "asset_id": "01KVG9QZF01RG0RV72M1KYR4B6",
+          "labor": 124.33333333333331,
+          "parts": 0,
+          "other": 640,
+          "total": 764.3333333333333
+        },
+        {
+          "asset_id": "01KVG9E6Z0673KR8CMGDEZYJBV",
+          "labor": 366,
+          "parts": 156,
+          "other": 0,
+          "total": 522
+        },
+        {
+          "asset_id": "01KVG8TNZ0HP1268BP0N5TCBQZ",
+          "labor": 399,
+          "parts": 94,
+          "other": 0,
+          "total": 493
+        },
+        {
+          "asset_id": "01KVG72H3090JGVGPPZ2V4NJ5E",
+          "labor": 306,
+          "parts": 150,
+          "other": 0,
+          "total": 456
+        },
+        {
+          "asset_id": "01KVG8WGJ0EZP6RK4NNCEVPNAX",
+          "labor": 409,
+          "parts": 0,
+          "other": 0,
+          "total": 409
+        },
+        {
+          "asset_id": "01KVG7E460EEP6JGV41PW7RG02",
+          "labor": 268.16666666666663,
+          "parts": 62.99999999999999,
+          "other": 0,
+          "total": 331.16666666666663
+        },
+        {
+          "asset_id": "01KVG9ETG05SXMW2D296K2APKN",
+          "labor": 239,
+          "parts": 63.7,
+          "other": 0,
+          "total": 302.7
+        },
+        {
+          "asset_id": "01KVG78MD0KRVXWC527MHS0A8X",
+          "labor": 99,
+          "parts": 180,
+          "other": 0,
+          "total": 279
+        }
+      ],
+      "total": 9386.733333333335,
+      "completeness": {
+        "based_on": 213,
+        "gaps": []
+      }
+    },
+    "reliability": {
+      "figures": {
+        "failures": 22,
+        "ended": 20,
+        "downtime_ms": 80460000,
+        "mttr_ms": 3582000,
+        "mtbf_ms": 17705397272.727272,
+        "availability": 0.9997934800687476
+      },
+      "assets": [
+        {
+          "asset_id": "01KVG6X1A0TFKE6DEK1XGTH736",
+          "failures": 15,
+          "ended": 14,
+          "downtime_ms": 44040000,
+          "mttr_ms": 3081428.5714285714,
+          "mtbf_ms": 506344000,
+          "availability": 0.9942349984291549
+        },
+        {
+          "asset_id": "01KVG8WGJ0EZP6RK4NNCEVPNAX",
+          "failures": 3,
+          "ended": 2,
+          "downtime_ms": 28020000,
+          "mttr_ms": 10050000,
+          "mtbf_ms": 2537060000,
+          "availability": 0.9963320766572415
+        },
+        {
+          "asset_id": "01KVG7W5D0VNM1HAGFZ9GFYHGZ",
+          "failures": 2,
+          "ended": 2,
+          "downtime_ms": 5400000,
+          "mttr_ms": 2700000,
+          "mtbf_ms": 3816900000,
+          "availability": 0.9992931196983977
+        },
+        {
+          "asset_id": "01KVG7KKZ0S635DBW52E3GE745",
+          "failures": 1,
+          "ended": 1,
+          "downtime_ms": 1500000,
+          "mttr_ms": 1500000,
+          "mtbf_ms": 7637700000,
+          "availability": 0.999803644360666
+        },
+        {
+          "asset_id": "01KVG7VHW0ATMSF42QT0BASG8D",
+          "failures": 1,
+          "ended": 1,
+          "downtime_ms": 1500000,
+          "mttr_ms": 1500000,
+          "mtbf_ms": 7637700000,
+          "availability": 0.999803644360666
+        }
+      ],
+      "asset_count": 51,
+      "top_problem_codes": [
+        {
+          "code_id": "01M3N7C300SFY7DN0W5RT9XJW6",
+          "count": 8
+        },
+        {
+          "code_id": "01M3N7C3009XZ6V2HXYW207MWZ",
+          "count": 7
+        },
+        {
+          "code_id": "01M3N7C300V26DA754B6RHNWBA",
+          "count": 6
+        },
+        {
+          "code_id": null,
+          "count": 6
+        },
+        {
+          "code_id": "01M3N7C300FMDT92KVRMDD7TTB",
+          "count": 5
+        },
+        {
+          "code_id": "01M3N7C300NTR2HRS6GJBJ63BW",
+          "count": 4
+        },
+        {
+          "code_id": "01M3N7C300SDD85SDEV3WB01NN",
+          "count": 4
+        },
+        {
+          "code_id": "01M3N7C3007MTYA4EW9GADPBBT",
+          "count": 3
+        },
+        {
+          "code_id": "01M3N7C300JSC95WKGJYGBA6P9",
+          "count": 3
+        },
+        {
+          "code_id": "01M3N7C300PK1C0TCA32Y7NVHP",
+          "count": 2
+        },
+        {
+          "code_id": "01M3N7C300T11ATMMDJZ6RNQEM",
+          "count": 1
+        }
+      ],
+      "unspecified": {
+        "stops": 0,
+        "downtime_ms": 0
+      },
+      "repeats": 16,
+      "completeness": {
+        "based_on": 22,
+        "gaps": [
+          {
+            "kind": "ongoing",
+            "count": 2
+          }
+        ]
+      }
+    }
+  }
+}

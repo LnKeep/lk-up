@@ -1,0 +1,181 @@
+/*
+ * The operator's check (contracts §170): one screen, big Yes / No, a number. Tokens only. The Yes /
+ * No buttons share the width (half each) and grow on a touch screen (§137.1); the picked one fills
+ * with its verdict, as the work order's Pass / Fail do. The bar at the bottom is the work order's
+ * sticky action bar (`.wo__actions`).
+ */
+.check {
+  display: grid;
+  gap: 18px;
+}
+
+.check__section {
+  margin: 8px 0 -6px;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.check__item {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.check__label {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.check__verdict {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+}
+
+.check__yes,
+.check__no {
+  flex: 1 1 50%;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-3);
+  border-radius: var(--r);
+  background: var(--bg-2);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.check__yes[aria-pressed="true"] {
+  border-color: var(--run);
+  background: color-mix(in srgb, var(--run) 22%, transparent);
+  color: var(--run-text);
+  box-shadow: inset 0 -3px 0 var(--run);
+}
+
+.check__no[aria-pressed="true"] {
+  border-color: var(--stop);
+  background: color-mix(in srgb, var(--stop) 18%, transparent);
+  color: var(--stop-text);
+  box-shadow: inset 0 -3px 0 var(--stop);
+}
+
+.check__yes:focus-visible,
+.check__no:focus-visible {
+  outline: 2px solid var(--run-edge);
+  outline-offset: 2px;
+}
+
+.check__yes:disabled,
+.check__no:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.check__number {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.check__value {
+  width: 9em;
+  min-height: 56px;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.check__unit {
+  font-weight: 600;
+}
+
+.check__limits,
+.check__hint {
+  margin: 0;
+}
+
+.check__out {
+  margin: 0;
+  color: var(--stop-text);
+  font-weight: 600;
+}
+
+.check__bar {
+  margin-top: 8px;
+}
+
+/* A mouse or a pen: the buttons need not be as big as for a gloved thumb. */
+@media (pointer: fine) {
+  .check__yes,
+  .check__no,
+  .check__value {
+    min-height: 48px;
+  }
+}
+
+/* A No (contracts §170.5): one photo and a few words, under the verdict. */
+.check__extra {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* The check's page (contracts §170.5): the facts, then each answer on its own row. */
+.check-page__removed {
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.check-page__answers {
+  display: grid;
+  gap: 0;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-page__answer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.check-page__label {
+  overflow-wrap: anywhere;
+}
+
+.check-page__value {
+  text-align: right;
+}
+
+.check-page__answer[data-pass="no"] .check-page__value strong {
+  color: var(--stop-text);
+}
+
+.check-page__answer[data-pass="yes"] .check-page__value strong {
+  color: var(--run-text);
+}
+
+.check-page__remark {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.check-page__remove {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}

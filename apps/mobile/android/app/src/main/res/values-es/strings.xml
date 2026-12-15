@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Contracts §178: Spanish for the notification service. -->
+    <string name="notify_channel_alerts">Notificaciones de LineKeeper Up</string>
+    <string name="notify_channel_alerts_desc">Nuevas órdenes de trabajo y otras notificaciones para usted.</string>
+    <string name="notify_channel_service">Conexión de LK Up</string>
+    <string name="notify_channel_service_desc">Indica que este teléfono mantiene su conexión con el servidor de la planta, para que las notificaciones lleguen con la aplicación cerrada.</string>
+    <string name="notify_connecting">LK Up conectando…</string>
+    <string name="notify_connected">LK Up conectado</string>
+    <string name="notify_connected_to">LK Up conectado a %1$s</string>
+    <string name="notify_reconnecting">LK Up reconectando…</string>
+    <string name="notify_reconnecting_to">LK Up reconectando a %1$s…</string>
+    <plurals name="notify_overdue_count">
+        <item quantity="one">%d orden de trabajo vencida</item>
+        <item quantity="other">%d órdenes de trabajo vencidas</item>
+    </plurals>
+</resources>

@@ -1,0 +1,1 @@
+ALTER TABLE `attachment_link` ADD `source_sha` text;

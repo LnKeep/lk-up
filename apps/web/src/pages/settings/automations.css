@@ -1,0 +1,221 @@
+/* Settings → Automations (contracts §119.19, §119.20): the rule list, one rule's page with its run
+   log and «Try on a record», and the editor's sections, chips and rows. Tokens only. */
+.automations__dialog {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  width: min(720px, calc(100vw - 32px));
+}
+
+.automations__section {
+  border: 1px solid var(--line-2);
+  margin: 0 0 12px;
+  padding: 8px 12px 12px;
+  min-width: 0;
+}
+
+.automations__section legend {
+  font-weight: 700;
+  padding: 0 6px;
+}
+
+.automations__waits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0 12px;
+}
+
+.automations__hint {
+  margin: 4px 0 0;
+  font-size: 0.875em;
+}
+
+.automations__waits .automations__hint {
+  grid-column: 1 / -1;
+}
+
+.automations__row {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+  display: grid;
+  gap: 6px;
+}
+
+.automations__row:last-of-type {
+  border-bottom: 0;
+}
+
+.automations__row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.automations__inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.automations__chips,
+.automations__checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.automations__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px 2px 10px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+}
+
+.automations__chip-x {
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+  padding: 2px 6px;
+  min-height: 28px;
+}
+
+.automations__chip-x:hover {
+  color: var(--ink);
+}
+
+.automations__notice {
+  border-left: 3px solid var(--warn-edge);
+  padding-left: 10px;
+}
+
+.automations__owner-warning {
+  border-left: 3px solid var(--stop-edge);
+  padding-left: 10px;
+}
+
+.automations__order {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.automations__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0 0 16px;
+}
+
+.automations__facts dt {
+  color: var(--ink-2);
+}
+
+.automations__facts dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.automations__list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.automations__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.automations__presets {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.automations__preset {
+  display: grid;
+  gap: 2px;
+  text-align: start;
+  width: 100%;
+}
+
+.automations__try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.automations__try-result {
+  margin: 8px 0 0;
+}
+
+.automations__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.automations__log {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  border-top: 1px solid var(--line-2);
+}
+
+.automations__run {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 4px;
+  display: grid;
+  gap: 4px;
+}
+
+.automations__run-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.automations__when {
+  color: var(--ink-2);
+}
+
+.automations__run-actions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+@media (max-width: 599px) {
+  .automations__facts {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .automations__facts dd {
+    margin-bottom: 8px;
+  }
+}
+
+.automations__scope {
+  display: block;
+  margin-top: 2px;
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	Read by the dormant LKUpPush target only (contracts §180.2); `App.entitlements` keeps its associated
+	domains until switch L. `app-push-provider` is the Local Push Connectivity entitlement Apple grants
+	(Next J.0); the app group is where the app hands the server, the pin, the person, the cursor and the
+	foreground lease to this extension, and the keychain access group of the phone token (§180.1 (d)).
+	-->
+	<key>com.apple.developer.networking.networkextension</key>
+	<array>
+		<string>app-push-provider</string>
+	</array>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.net.linekeeper.up</string>
+	</array>
+</dict>
+</plist>

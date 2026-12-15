@@ -1,0 +1,5 @@
+/* Contracts §146.1: Settings → LineKeeper devices — the second line of a name and of a device. */
+.lk-devices__sub {
+  display: block;
+  font-size: 13px;
+}

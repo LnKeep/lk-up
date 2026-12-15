@@ -1,0 +1,130 @@
+/* Settings → Webhooks (contracts §116.14): the form's event groups, the facts of one webhook, the
+   secret, and the delivery log with the body of one delivery opened. Tokens only. */
+.webhooks__dialog {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+
+.webhooks__events {
+  border: 0;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.webhooks__events legend {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.webhooks__group .settings__subtitle {
+  margin-top: 12px;
+}
+
+.webhooks__secret {
+  display: block;
+  overflow-wrap: anywhere;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+  color: var(--ink);
+}
+
+.webhooks__notice {
+  border-left: 3px solid var(--warn-edge);
+  padding-left: 10px;
+}
+
+.webhooks__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0 0 16px;
+}
+
+.webhooks__facts dt {
+  color: var(--ink-2);
+}
+
+.webhooks__facts dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.webhooks__url {
+  overflow-wrap: anywhere;
+}
+
+.webhooks__actions,
+.webhooks__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.webhooks__log {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  border-top: 1px solid var(--line-2);
+}
+
+.webhooks__entry {
+  border-bottom: 1px solid var(--line);
+}
+
+.webhooks__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  width: 100%;
+  padding: 10px 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.webhooks__line:hover {
+  background: var(--bg-2);
+}
+
+.webhooks__when {
+  color: var(--ink-2);
+}
+
+.webhooks__kind {
+  font-weight: 700;
+}
+
+.webhooks__body {
+  padding: 4px 4px 14px;
+}
+
+.webhooks__body pre {
+  margin: 0 0 10px;
+  max-height: 320px;
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 599px) {
+  .webhooks__facts {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .webhooks__facts dd {
+    margin-bottom: 8px;
+  }
+}

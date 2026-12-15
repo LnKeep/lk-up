@@ -1,0 +1,1 @@
+ALTER TABLE `part` ADD `max_qty` real;

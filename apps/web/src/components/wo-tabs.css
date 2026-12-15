@@ -1,0 +1,64 @@
+/*
+ * The work order's section tabs (contracts §184.2): one row, 44 px, stuck under the rail on every
+ * width (the rail is z-index 100, the action bar 20), scrolling sideways when the tabs do not fit.
+ */
+.wo {
+  --wo-tabs-h: 44px;
+}
+
+.wo-tabs {
+  position: sticky;
+  top: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  z-index: 15;
+  display: flex;
+  gap: 2px;
+  height: var(--wo-tabs-h);
+  margin: 0 calc(-1 * var(--gutter)) 12px;
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  background: var(--bg);
+  border-bottom: 2px solid var(--line-2);
+}
+
+.wo-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.wo-tabs__tab {
+  flex: none;
+  min-height: var(--wo-tabs-h);
+  padding: 0 10px;
+  margin-bottom: -2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.wo-tabs__tab[aria-current="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.wo-tabs__count {
+  font-family: var(--mono);
+  font-weight: 400;
+}
+
+@media (min-width: 900px) {
+  .wo-tabs {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+/* Every run of the page stops under the tabs when a tap scrolls to it. */
+[data-wo-group] {
+  scroll-margin-top: var(--wo-tabs-h);
+}

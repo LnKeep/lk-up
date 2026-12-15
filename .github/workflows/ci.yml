@@ -1,0 +1,126 @@
+# PR checks (plan 5.9): Biome, typecheck, unit tests, web + server build, Playwright e2e.
+# Manual only since 2026-09-26 (owner decision): the private repo's Actions minutes ran out, and the macOS
+# job is billed ten to one. The gate is `tools/ci-local.sh` on the owner's Mac (CLAUDE.md, "Git, pushes
+# and CI"). Run this from the Actions tab or `gh workflow run CI --ref <branch>` only when asked.
+name: CI
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: lint, typecheck, test, build, e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.x
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Unit tests
+        run: bun run test
+
+      - name: Build web
+        run: bun run build:web
+
+      - name: Build server (linux x64)
+        run: bun run build:server -- --target bun-linux-x64
+
+      - name: Install Playwright browsers
+        run: bunx playwright install --with-deps chromium
+
+      - name: E2E
+        run: bun run e2e
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: e2e/playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  mac:
+    name: mac app (LKUpKit tests, xcodebuild, smoke)
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.x
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app && xcodebuild -version
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: LKUpKit tests (Swift Testing)
+        run: bun run --filter @lkup/mac test
+
+      - name: Build web
+        run: bun run build:web
+
+      - name: Build server (darwin)
+        run: bun run build:server -- --target bun-darwin-arm64 --target bun-darwin-x64
+
+      # Release app with the two darwin binaries embedded, ad-hoc signed (no Developer ID on PRs).
+      - name: Build app
+        run: bun run --filter @lkup/mac build
+
+      - name: "Smoke (headless: pair, invite, people, snapshot)"
+        run: bun run --filter @lkup/mac smoke
+
+      - name: String catalog is in sync
+        run: python3 apps/mac/scripts/sync-strings.py && git diff --exit-code -- apps/mac/LineKeeperUp/Resources/Localizable.xcstrings
+
+  docker:
+    name: docker image (build only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-qemu-action@v3
+
+      - uses: docker/setup-buildx-action@v3
+
+      # Same build as the tag workflow, so a broken Dockerfile fails on push, not at release time.
+      - uses: docker/build-push-action@v6
+        env:
+          DOCKER_BUILD_RECORD_UPLOAD: false
+        with:
+          context: .
+          file: installers/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: false
+          tags: lkup:ci

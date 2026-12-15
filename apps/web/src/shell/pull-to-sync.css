@@ -1,0 +1,112 @@
+/*
+ * Pull to sync (contracts §187): a row of 44 px that comes down from under the top rail while a
+ * finger pulls the page from its top, and stays for «Syncing…» and the result. It overlays the
+ * page — the content never moves, so the sticky action bars and the fixed sheets inside it stay
+ * put — under the rail (110) and the tab bar (100).
+ */
+.pull-to-sync {
+  --pull-row: 44px;
+  position: fixed;
+  top: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  z-index: 90;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: var(--pull-row);
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--line-2);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  /* Hidden under the rail; the offset is how far the finger has brought it down. */
+  transform: translateY(calc(var(--pull-offset, 0px) - var(--pull-row)));
+  transition:
+    transform 150ms ease-out,
+    visibility 0s linear 150ms;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.pull-to-sync--shown {
+  visibility: visible;
+  transition: transform 150ms ease-out;
+}
+
+/* Under the finger the row follows without a delay. */
+.pull-to-sync--dragging {
+  transition: none;
+}
+
+.pull-to-sync__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pull-to-sync__arrow {
+  flex: none;
+  color: var(--ink-2);
+  transition: transform 120ms ease-out;
+}
+
+/* Past the line the arrow turns: let go to sync. */
+.pull-to-sync__arrow[data-armed] {
+  color: var(--run);
+  transform: rotate(180deg);
+}
+
+.pull-to-sync__spin {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--ink-2);
+  animation: pull-to-sync-spin 1s linear infinite;
+}
+
+@keyframes pull-to-sync-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* «Details» on a failure: a 44 px target that takes the touch the row itself does not. */
+.pull-to-sync__details {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: var(--pull-row);
+  padding: 0 8px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  pointer-events: auto;
+}
+
+/*
+ * Contracts §187.5: while the pull is on, the browser's own pull-to-refresh (Chrome on Android
+ * reloads the whole app) and the iPhone's rubber band are off, so the page does not move under the
+ * row. Set by `PullToSync` on <html> only where it is enabled.
+ */
+html[data-pull="on"] {
+  overscroll-behavior-y: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pull-to-sync,
+  .pull-to-sync--shown,
+  .pull-to-sync__arrow {
+    transition: none;
+  }
+
+  .pull-to-sync__spin {
+    animation: none;
+  }
+}

@@ -1,0 +1,42 @@
+require_relative '../../../../node_modules/.bun/@capacitor+ios@7.6.9+22269fde31107d14/node_modules/@capacitor/ios/scripts/pods_helpers'
+
+platform :ios, '15.5'
+use_frameworks!
+
+# workaround to avoid Xcode caching of Pods that requires
+# Product -> Clean Build Folder after new Cordova plugins installed
+# Requires CocoaPods 1.6 or newer
+install! 'cocoapods', :disable_input_output_paths => true
+
+def capacitor_pods
+  pod 'Capacitor', :path => '../../../../node_modules/.bun/@capacitor+ios@7.6.9+22269fde31107d14/node_modules/@capacitor/ios'
+  pod 'CapacitorCordova', :path => '../../../../node_modules/.bun/@capacitor+ios@7.6.9+22269fde31107d14/node_modules/@capacitor/ios'
+  pod 'AparajitaCapacitorSecureStorage', :path => '../../../../node_modules/.bun/@aparajita+capacitor-secure-storage@7.1.6/node_modules/@aparajita/capacitor-secure-storage'
+  pod 'CapacitorCommunitySqlite', :path => '../../../../node_modules/.bun/@capacitor-community+sqlite@7.0.3+22269fde31107d14/node_modules/@capacitor-community/sqlite'
+  pod 'CapacitorMlkitBarcodeScanning', :path => '../../../../node_modules/.bun/@capacitor-mlkit+barcode-scanning@7.5.0+22269fde31107d14/node_modules/@capacitor-mlkit/barcode-scanning'
+  pod 'CapacitorApp', :path => '../../../../node_modules/.bun/@capacitor+app@7.1.2+22269fde31107d14/node_modules/@capacitor/app'
+  pod 'CapacitorCamera', :path => '../../../../node_modules/.bun/@capacitor+camera@7.0.5+22269fde31107d14/node_modules/@capacitor/camera'
+  pod 'CapacitorFilesystem', :path => '../../../../node_modules/.bun/@capacitor+filesystem@7.1.8+22269fde31107d14/node_modules/@capacitor/filesystem'
+  pod 'CapacitorHaptics', :path => '../../../../node_modules/.bun/@capacitor+haptics@7.0.5+22269fde31107d14/node_modules/@capacitor/haptics'
+  pod 'CapacitorLocalNotifications', :path => '../../../../node_modules/.bun/@capacitor+local-notifications@7.0.7+22269fde31107d14/node_modules/@capacitor/local-notifications'
+  pod 'CapacitorNetwork', :path => '../../../../node_modules/.bun/@capacitor+network@7.0.4+22269fde31107d14/node_modules/@capacitor/network'
+  pod 'CapacitorPreferences', :path => '../../../../node_modules/.bun/@capacitor+preferences@7.0.4+22269fde31107d14/node_modules/@capacitor/preferences'
+  pod 'CapacitorShare', :path => '../../../../node_modules/.bun/@capacitor+share@7.0.4+22269fde31107d14/node_modules/@capacitor/share'
+end
+
+target 'App' do
+  capacitor_pods
+  # Add your Pods here
+end
+
+post_install do |installer|
+  assertDeploymentTarget(installer)
+  # Xcode 27 refuses deployment targets below iOS 15; pods still declare 14.0.
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      if Gem::Version.new(config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_s) < Gem::Version.new('15.5')
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.5'
+      end
+    end
+  end
+end

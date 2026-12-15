@@ -1,0 +1,53 @@
+/* Scan confirmation of presence (contracts §89): the fact on the card, the button with its note
+   and error, the confirmation by hand, the prompt above the checklist. */
+.scan-confirm__fact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scan-confirm__moment,
+.scan-confirm__button,
+.scan-confirm__actions,
+.scan-confirm__by-hand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.scan-confirm__by-hand .ui-input {
+  flex: 1 1 200px;
+  max-width: 360px;
+}
+
+.scan-confirm__note {
+  font-size: 14px;
+}
+
+.scan-confirm__gate {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+}
+
+.wo-round__scan[data-scanned="false"] {
+  color: var(--warn-text);
+  font-weight: 600;
+}
+
+/* Contracts §96.4: the work order list's «Without scan» chip. */
+.scan-confirm__chip {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1px solid var(--line-2);
+  color: var(--warn-text);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}

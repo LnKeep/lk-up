@@ -1,0 +1,133 @@
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+
+// ---------------------------------------------------------------------------------------------
+// Release identity without secrets in git (README, "Release signing").
+//
+// The upload key is read from the environment first:
+//   LKUP_UPLOAD_KEYSTORE            path to the .jks (absolute, or relative to apps/mobile/android)
+//   LKUP_UPLOAD_KEYSTORE_PASSWORD   store password
+//   LKUP_UPLOAD_KEY_ALIAS           key alias (README uses `upload`)
+//   LKUP_UPLOAD_KEY_PASSWORD        key password
+// and, for any variable that is unset, from apps/mobile/android/keystore.properties (git-ignored,
+// keys storeFile / storePassword / keyAlias / keyPassword). When no keystore path comes from either
+// place the release build type stays unsigned, so `assembleDebug` never needs secrets.
+// ---------------------------------------------------------------------------------------------
+def keystoreProps = new Properties()
+def keystorePropsFile = rootProject.file('keystore.properties')
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+def signingValue = { String envName, String propName ->
+    def fromEnv = System.getenv(envName)
+    (fromEnv != null && !fromEnv.isEmpty()) ? fromEnv : keystoreProps.getProperty(propName)
+}
+def uploadKeystorePath = signingValue('LKUP_UPLOAD_KEYSTORE', 'storeFile')
+def uploadKeystorePassword = signingValue('LKUP_UPLOAD_KEYSTORE_PASSWORD', 'storePassword')
+def uploadKeyAlias = signingValue('LKUP_UPLOAD_KEY_ALIAS', 'keyAlias')
+def uploadKeyPassword = signingValue('LKUP_UPLOAD_KEY_PASSWORD', 'keyPassword')
+def hasUploadKeystore = uploadKeystorePath != null && !uploadKeystorePath.isEmpty()
+if (hasUploadKeystore) {
+    def uploadKeystoreFile = rootProject.file(uploadKeystorePath)
+    if (!uploadKeystoreFile.exists()) {
+        throw new GradleException("LKUP_UPLOAD_KEYSTORE points to a missing file: ${uploadKeystoreFile}")
+    }
+    if (!uploadKeystorePassword || !uploadKeyAlias || !uploadKeyPassword) {
+        throw new GradleException(
+            'LKUP_UPLOAD_KEYSTORE is set but LKUP_UPLOAD_KEYSTORE_PASSWORD, LKUP_UPLOAD_KEY_ALIAS or ' +
+            'LKUP_UPLOAD_KEY_PASSWORD is missing (environment or android/keystore.properties)'
+        )
+    }
+}
+
+// versionName is the repo-root VERSION file, the single source of the version (CLAUDE.md);
+// android/app -> ../../../../ is the repository root. versionCode is LKUP_VERSION_CODE when set
+// (Play requires a strictly increasing integer per upload), else 1 for local builds.
+def repoVersionFile = file('../../../../VERSION')
+def repoVersionName = repoVersionFile.exists() ? repoVersionFile.text.trim() : '0.0.0'
+def repoVersionCode = (System.getenv('LKUP_VERSION_CODE') ?: '1').trim().toInteger()
+logger.lifecycle(
+    "LineKeeper Up: versionName=${repoVersionName} versionCode=${repoVersionCode} " +
+    "release signing=${hasUploadKeystore ? 'upload keystore' : 'unsigned'}"
+)
+
+android {
+    namespace "net.linekeeper.up"
+    compileSdk rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "net.linekeeper.up"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode repoVersionCode
+        versionName repoVersionName
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        release {
+            if (hasUploadKeystore) {
+                storeFile rootProject.file(uploadKeystorePath)
+                storePassword uploadKeystorePassword
+                keyAlias uploadKeyAlias
+                keyPassword uploadKeyPassword
+            }
+        }
+    }
+    kotlinOptions {
+        // Contracts §178: Kotlin beside the Java; the same target as capacitor.build.gradle's compileOptions.
+        jvmTarget = '21'
+    }
+    buildTypes {
+        release {
+            // R8 shrinks, optimises and renames the DEX (contracts §196; Play asks for it from 2027-02).
+            // Resources stay whole: Capacitor plugins look them up by name at run time.
+            minifyEnabled true
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasUploadKeystore) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    // Background sync: periodic SyncWorker (plan 5.10, contracts §13).
+    implementation "androidx.work:work-runtime:$androidxWorkVersion"
+    // Notification service (contracts §178): the stream is read with OkHttp; ServiceCompat and
+    // NotificationCompat come from core.
+    implementation "androidx.core:core:$androidxCoreVersion"
+    implementation "com.squareup.okhttp3:okhttp:$okhttpVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    testImplementation "org.json:json:$orgJsonVersion"
+    testImplementation "com.squareup.okhttp3:mockwebserver:$okhttpVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

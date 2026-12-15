@@ -1,0 +1,92 @@
+/*
+ * Contracts §189.3: «On the drawing» in the machine's Bill of materials — a row per part number the
+ * machine's device read from the drawing: the number, what it is for, a trust word, one state and
+ * the buttons. The state and the trust are words first, never colour alone. Tokens only.
+ */
+.drawing-parts {
+  margin-top: 18px;
+}
+
+.drawing-parts__from,
+.drawing-parts__foot {
+  margin: 0 0 8px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.drawing-parts__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.drawing-parts__item {
+  display: grid;
+  gap: 4px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.drawing-parts__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.drawing-parts__number {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.drawing-parts__item p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.drawing-parts__where,
+.drawing-parts__trust {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.drawing-parts__trust[data-trust="doubt"] {
+  color: var(--warn-text);
+  font-weight: 600;
+}
+
+.drawing-parts__state {
+  font-weight: 600;
+}
+
+.drawing-parts__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.drawing-parts__all {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line-2);
+  border-left: 4px solid var(--ink);
+  background: var(--bg-3);
+}
+
+.drawing-parts__all p {
+  margin: 0;
+}
+
+.drawing-parts__hidden {
+  margin-top: 8px;
+}
+
+.drawing-parts__hidden summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}

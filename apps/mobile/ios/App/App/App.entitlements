@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	Universal links for printed labels (plan 5.8): https://qr.linekeeper.net/a/<ulid>?s=<instance_id>
+	(and /l/, /p/). The host serves /.well-known/apple-app-site-association for
+	VZ69PZ34B9.net.linekeeper.up (repository linekeeper-site, folder qr/). With automatic signing
+	Xcode turns Associated Domains on for the App ID; a signed archive must carry this key
+	(codesign -d - -entitlements :- App.app).
+	Single sign-on (contracts 120.14): webcredentials lets ASWebAuthenticationSession intercept
+	https://qr.linekeeper.net/sso/callback; the AASA needs a matching "webcredentials" entry.
+	-->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:qr.linekeeper.net</string>
+		<string>webcredentials:qr.linekeeper.net</string>
+	</array>
+</dict>
+</plist>

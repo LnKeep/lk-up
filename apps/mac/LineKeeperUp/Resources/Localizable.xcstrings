@@ -1,0 +1,3415 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ · %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        }
+      }
+    },
+    "%@'s phone is connected": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El teléfono de %@ está conectado"
+          }
+        }
+      }
+    },
+    "%lld of %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de %lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld steps done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de %lld pasos hechos"
+          }
+        }
+      }
+    },
+    "%lld snapshot(s), the newest %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld instantánea(s), la más reciente %@"
+          }
+        }
+      }
+    },
+    "1. Install the LineKeeper Up app from the App Store or Google Play.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Instale la app LineKeeper Up desde App Store o Google Play."
+          }
+        }
+      }
+    },
+    "1. Install the LineKeeper Up app on the phone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Instale la app LineKeeper Up en el teléfono."
+          }
+        }
+      }
+    },
+    "1. On the phone, install LineKeeper Up from the App Store or Google Play.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. En el teléfono, instale LineKeeper Up desde App Store o Google Play."
+          }
+        }
+      }
+    },
+    "1. On the phone, install the LineKeeper Up app.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. En el teléfono, instale la app LineKeeper Up."
+          }
+        }
+      }
+    },
+    "1. Open Work orders (or Assigned to me on the home screen) and tap the task.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Abra Órdenes de trabajo (o Asignadas a mí en la pantalla de inicio) y toque la tarea."
+          }
+        }
+      }
+    },
+    "2. Open it and scan this code, or type the address below.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Ábrala y escanee este código, o escriba la dirección de abajo."
+          }
+        }
+      }
+    },
+    "2. Open it, tap Scan plant QR and point the camera here.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Ábrala, toque Escanear QR de la planta y apunte la cámara aquí."
+          }
+        }
+      }
+    },
+    "2. Press Start, then Done.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Pulse Iniciar y luego Terminada."
+          }
+        }
+      }
+    },
+    "3. Check the fingerprint matches, then sign in with the invite from your admin.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. Compruebe que la huella coincide y luego inicie sesión con la invitación de su administrador."
+          }
+        }
+      }
+    },
+    "3. Check the fingerprint, tap Trust. The phone signs in by itself.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. Compruebe la huella y toque Confiar. El teléfono inicia sesión solo."
+          }
+        }
+      }
+    },
+    "3. Watch this line turn green — usually within a few seconds.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. Vea cómo esta línea se pone verde, normalmente en unos segundos."
+          }
+        }
+      }
+    },
+    "8420": {
+      "shouldTranslate": false
+    },
+    "A copy away from this Mac survives a broken disk: choose a folder on another disk, a NAS or a synced folder such as iCloud Drive or Dropbox. LineKeeper Up copies the newest snapshot, the journal and the attachments there every day.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una copia fuera de este Mac sobrevive a un disco averiado: elija una carpeta en otro disco, un NAS o una carpeta sincronizada como iCloud Drive o Dropbox. LineKeeper Up copia allí cada día la instantánea más reciente, el diario y los adjuntos."
+          }
+        }
+      }
+    },
+    "A copy is already running in the background.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya hay una copia en curso en segundo plano."
+          }
+        }
+      }
+    },
+    "A password is set": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay una contraseña establecida"
+          }
+        }
+      }
+    },
+    "A small work order for the technician. When it turns green here, the phone is connected, signed in and syncing — the whole path works.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una pequeña orden de trabajo para el técnico. Cuando aquí se ponga verde, el teléfono está conectado, con sesión iniciada y sincronizando: todo el camino funciona."
+          }
+        }
+      }
+    },
+    "About LineKeeper Up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acerca de LineKeeper Up"
+          }
+        }
+      }
+    },
+    "Acme Plastics": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plásticos Acme"
+          }
+        }
+      }
+    },
+    "Add a manager and a technician": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregue un gerente y un técnico"
+          }
+        }
+      }
+    },
+    "Add a person": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregar una persona"
+          }
+        }
+      }
+    },
+    "Add a technician first (step 5).": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregue primero un técnico (paso 5)."
+          }
+        }
+      }
+    },
+    "Add and invite": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregar e invitar"
+          }
+        }
+      }
+    },
+    "Add one in step 5; the first task is theirs.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregue uno en el paso 5; la primera tarea es suya."
+          }
+        }
+      }
+    },
+    "Add one in the previous step; the phone is theirs.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregue uno en el paso anterior; el teléfono es suyo."
+          }
+        }
+      }
+    },
+    "Add person": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregar persona"
+          }
+        }
+      }
+    },
+    "Adding LineKeeper Up to Login Items": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadiendo LineKeeper Up a los ítems de inicio"
+          }
+        }
+      }
+    },
+    "Address": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dirección"
+          }
+        }
+      }
+    },
+    "Addresses": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direcciones"
+          }
+        }
+      }
+    },
+    "Addresses on the plant network": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direcciones en la red de la planta"
+          }
+        }
+      }
+    },
+    "Adds the server's certificate to this Mac's keychain, so Safari and Chrome open the web app without a warning. macOS asks for your login password once.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrega el certificado del servidor al llavero de este Mac, para que Safari y Chrome abran la app web sin advertencia. macOS pide su contraseña de inicio de sesión una vez."
+          }
+        }
+      }
+    },
+    "Admin": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Administrador"
+          }
+        }
+      }
+    },
+    "Administrator": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Administrador"
+          }
+        }
+      }
+    },
+    "Allow and start the server": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir e iniciar el servidor"
+          }
+        }
+      }
+    },
+    "An invite works once and expires in 24 hours; a new one comes from People & invites at any time. The plant QR without a code is under Show plant QR — post it where the phones are.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una invitación sirve una vez y caduca en 24 horas; puede crear otra en Personas e invitaciones cuando quiera. El QR de la planta sin código está en Mostrar QR de la planta: péguelo donde estén los teléfonos."
+          }
+        }
+      }
+    },
+    "Another LineKeeper Up server (instance %@) answers on this port. Stop it or choose another port.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otro servidor LineKeeper Up (instancia %@) responde en este puerto. Deténgalo o elija otro puerto."
+          }
+        }
+      }
+    },
+    "Another LineKeeper Up server answers on this port": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otro servidor LineKeeper Up responde en este puerto"
+          }
+        }
+      }
+    },
+    "Another program listens on this port": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otro programa escucha en este puerto"
+          }
+        }
+      }
+    },
+    "Another program listens on this port. Choose another port in Settings.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otro programa escucha en este puerto. Elija otro puerto en Ajustes."
+          }
+        }
+      }
+    },
+    "App version": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión de la app"
+          }
+        }
+      }
+    },
+    "Apply and restart server": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicar y reiniciar el servidor"
+          }
+        }
+      }
+    },
+    "Assets, requests, work orders and people live in the web app.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los activos, las solicitudes, las órdenes de trabajo y las personas están en la app web."
+          }
+        }
+      }
+    },
+    "Assigned to %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asignada a %@"
+          }
+        }
+      }
+    },
+    "At least 8 characters": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al menos 8 caracteres"
+          }
+        }
+      }
+    },
+    "At least 8 characters. The email is your login, together with the name.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al menos 8 caracteres. El correo es su usuario, junto con el nombre."
+          }
+        }
+      }
+    },
+    "Automatic copies": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copias automáticas"
+          }
+        }
+      }
+    },
+    "Automatic copies stopped. What was copied stays in the folder.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copias automáticas detenidas. Lo ya copiado se queda en la carpeta."
+          }
+        }
+      }
+    },
+    "Automatic signed updates are not available yet. New versions are published as a disk image; download it, drag the app to Applications and open it: the server restarts with the new version by itself.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las actualizaciones firmadas automáticas aún no están disponibles. Las versiones nuevas se publican como imagen de disco; descárguela, arrastre la app a Aplicaciones y ábrala: el servidor se reinicia con la nueva versión por sí solo."
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrás"
+          }
+        }
+      }
+    },
+    "Back to People": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a Personas"
+          }
+        }
+      }
+    },
+    "Background item": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ítem en segundo plano"
+          }
+        }
+      }
+    },
+    "Backup": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia de seguridad"
+          }
+        }
+      }
+    },
+    "Backup & finish": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia y finalizar"
+          }
+        }
+      }
+    },
+    "Backup and finish": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia de seguridad y finalizar"
+          }
+        }
+      }
+    },
+    "Backup copied: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia realizada: %@"
+          }
+        }
+      }
+    },
+    "Backup not copied: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia no realizada: %@"
+          }
+        }
+      }
+    },
+    "Backup now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia de seguridad ahora"
+          }
+        }
+      }
+    },
+    "Backup saved": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia de seguridad guardada"
+          }
+        }
+      }
+    },
+    "Backup settings…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes de copias…"
+          }
+        }
+      }
+    },
+    "Backups": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copias de seguridad"
+          }
+        }
+      }
+    },
+    "Backups have not been copied since %@.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las copias de seguridad no se copian desde %@."
+          }
+        }
+      }
+    },
+    "Backups have not been copied yet.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no se ha copiado ninguna copia de seguridad."
+          }
+        }
+      }
+    },
+    "Bundled server": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servidor incluido"
+          }
+        }
+      }
+    },
+    "CA fingerprint": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huella de la CA"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Cannot reach the server: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede conectar con el servidor: %@"
+          }
+        }
+      }
+    },
+    "Cannot use that folder: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede usar esa carpeta: %@"
+          }
+        }
+      }
+    },
+    "Certificate": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certificado"
+          }
+        }
+      }
+    },
+    "Certificate not installed: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certificado no instalado: %@"
+          }
+        }
+      }
+    },
+    "Change port…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar puerto…"
+          }
+        }
+      }
+    },
+    "Change…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar…"
+          }
+        }
+      }
+    },
+    "Changing the folder points the server at another data set: a new one is created there if it is empty, and phones must connect again to the new server. Move the old folder first if you want to keep the data.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar la carpeta apunta el servidor a otro conjunto de datos: si está vacía se crea uno nuevo y los teléfonos deben conectarse de nuevo al nuevo servidor. Mueva antes la carpeta anterior si quiere conservar los datos."
+          }
+        }
+      }
+    },
+    "Check for updates": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar actualizaciones"
+          }
+        }
+      }
+    },
+    "Check in from your phone": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirme desde su teléfono"
+          }
+        }
+      }
+    },
+    "Checking the keychain…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobando el llavero…"
+          }
+        }
+      }
+    },
+    "Checklist": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lista de comprobación"
+          }
+        }
+      }
+    },
+    "Choose a folder on another disk, a NAS or a synced folder such as iCloud Drive or Dropbox.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elija una carpeta en otro disco, un NAS o una carpeta sincronizada como iCloud Drive o Dropbox."
+          }
+        }
+      }
+    },
+    "Choose folder…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir carpeta…"
+          }
+        }
+      }
+    },
+    "Choose the data folder of the older install": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elija la carpeta de datos de la instalación anterior"
+          }
+        }
+      }
+    },
+    "Choose…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir…"
+          }
+        }
+      }
+    },
+    "Click to copy": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clic para copiar"
+          }
+        }
+      }
+    },
+    "Connect": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectar"
+          }
+        }
+      }
+    },
+    "Connect it in the previous step; the task waits here.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conéctelo en el paso anterior; la tarea espera aquí."
+          }
+        }
+      }
+    },
+    "Connect the technician's phone": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecte el teléfono del técnico"
+          }
+        }
+      }
+    },
+    "Connect your phone to this plant's server": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecte su teléfono al servidor de esta planta"
+          }
+        }
+      }
+    },
+    "Connecting this app as the admin station": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectando esta app como estación de administrador"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
+          }
+        }
+      }
+    },
+    "Continue setup": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar la configuración"
+          }
+        }
+      }
+    },
+    "Copied": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiado"
+          }
+        }
+      }
+    },
+    "Copied every day to this folder": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se copia cada día en esta carpeta"
+          }
+        }
+      }
+    },
+    "Copies run only while this app is open: the background item was refused (%@).": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las copias solo se hacen mientras esta app está abierta: se rechazó el ítem en segundo plano (%@)."
+          }
+        }
+      }
+    },
+    "Copy": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar"
+          }
+        }
+      }
+    },
+    "Copy QR text": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar texto del QR"
+          }
+        }
+      }
+    },
+    "Copy backups here": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar las copias aquí"
+          }
+        }
+      }
+    },
+    "Copy code": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar código"
+          }
+        }
+      }
+    },
+    "Copy now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar ahora"
+          }
+        }
+      }
+    },
+    "Copy to": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar en"
+          }
+        }
+      }
+    },
+    "Copying…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiando…"
+          }
+        }
+      }
+    },
+    "Create an invite for %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear una invitación para %@"
+          }
+        }
+      }
+    },
+    "Creating the first task…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creando la primera tarea…"
+          }
+        }
+      }
+    },
+    "Data folder": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpeta de datos"
+          }
+        }
+      }
+    },
+    "Details": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detalles"
+          }
+        }
+      }
+    },
+    "Dismiss": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar"
+          }
+        }
+      }
+    },
+    "Does the work orders on the phone. The email is optional; the phone signs in with an invite.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hace las órdenes de trabajo en el teléfono. El correo es opcional; el teléfono inicia sesión con una invitación."
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo"
+          }
+        }
+      }
+    },
+    "Done — the phone is connected, signed in and syncing": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminada: el teléfono está conectado, con sesión iniciada y sincronizando"
+          }
+        }
+      }
+    },
+    "Email": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correo"
+          }
+        }
+      }
+    },
+    "Enter a valid email address; it is what you sign in with.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escriba un correo válido; es con lo que inicia sesión."
+          }
+        }
+      }
+    },
+    "Enter the manager's name, or skip for now.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escriba el nombre del gerente, u omita por ahora."
+          }
+        }
+      }
+    },
+    "Enter the organization's name.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escriba el nombre de la organización."
+          }
+        }
+      }
+    },
+    "Enter the site's name.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escriba el nombre de la planta."
+          }
+        }
+      }
+    },
+    "Enter the technician's name, or skip for now.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escriba el nombre del técnico, u omita por ahora."
+          }
+        }
+      }
+    },
+    "Enter your name.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escriba su nombre."
+          }
+        }
+      }
+    },
+    "Every day LineKeeper Up takes a snapshot of the database and copies it, the journal and the attachments into this folder, keeping the last 14 snapshots. Choose a folder on another disk, a NAS or a synced folder such as iCloud Drive or Dropbox. The server's keys are not copied.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada día LineKeeper Up hace una instantánea de la base de datos y la copia, junto con el diario y los adjuntos, en esta carpeta, conservando las últimas 14 instantáneas. Elija una carpeta en otro disco, un NAS o una carpeta sincronizada como iCloud Drive o Dropbox. Las claves del servidor no se copian."
+          }
+        }
+      }
+    },
+    "Failed %@: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falló %@: %@"
+          }
+        }
+      }
+    },
+    "Fills the new plant with about 150 machines, people and work orders so you can look around. It cannot be taken out again later; leave it off for a real plant.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llena la nueva planta con unas 150 máquinas, personas y órdenes de trabajo para que pueda explorar. Después no se puede quitar; déjelo desactivado en una planta real."
+          }
+        }
+      }
+    },
+    "Fingerprint": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huella"
+          }
+        }
+      }
+    },
+    "Finish": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finalizar"
+          }
+        }
+      }
+    },
+    "Finish marks the setup as complete; the steps that are still open stay reachable from the menu.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finalizar marca la configuración como completa; los pasos aún abiertos siguen accesibles desde el menú."
+          }
+        }
+      }
+    },
+    "Finished %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finalizada el %@"
+          }
+        }
+      }
+    },
+    "Firefox keeps its own list: import ca.crt from the data folder there, or open the trust page of the web app. Other computers on the network use the same trust page.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Firefox tiene su propia lista: importe ahí ca.crt desde la carpeta de datos, o abra la página de confianza de la app web. Los demás equipos de la red usan esa misma página."
+          }
+        }
+      }
+    },
+    "First and last name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre y apellido"
+          }
+        }
+      }
+    },
+    "First task": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primera tarea"
+          }
+        }
+      }
+    },
+    "Folder chosen, no copy yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpeta elegida, todavía sin copia"
+          }
+        }
+      }
+    },
+    "For %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para %@"
+          }
+        }
+      }
+    },
+    "Go": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir"
+          }
+        }
+      }
+    },
+    "Import": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar"
+          }
+        }
+      }
+    },
+    "Import an older install…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar una instalación anterior…"
+          }
+        }
+      }
+    },
+    "Imported. The server now runs on the data of the older install; phones keep their connection. If this app asks for an admin invite, issue one in the web app.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importado. El servidor ahora usa los datos de la instalación anterior; los teléfonos conservan su conexión. Si esta app pide una invitación de administrador, genere una en la app web."
+          }
+        }
+      }
+    },
+    "In progress on the phone — press Done there": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En curso en el teléfono: pulse Terminada allí"
+          }
+        }
+      }
+    },
+    "Install LineKeeper Up on the technician's phone and scan this code. It carries the server address, the certificate fingerprint and a one-time invite; the phone connects and signs in by itself.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instale LineKeeper Up en el teléfono del técnico y escanee este código. Lleva la dirección del servidor, la huella del certificado y una invitación de un solo uso; el teléfono se conecta e inicia sesión solo."
+          }
+        }
+      }
+    },
+    "Install and start": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalar e iniciar"
+          }
+        }
+      }
+    },
+    "Instance": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instancia"
+          }
+        }
+      }
+    },
+    "Instance %@. Stop it or choose another port.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instancia %@. Deténgala o elija otro puerto."
+          }
+        }
+      }
+    },
+    "Invite for %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invitación para %@"
+          }
+        }
+      }
+    },
+    "Invite the manager too": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invitar también al gerente"
+          }
+        }
+      }
+    },
+    "Invite…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invitar…"
+          }
+        }
+      }
+    },
+    "Journal": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diario"
+          }
+        }
+      }
+    },
+    "Journal exported up to #%@, %@ s ago": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diario exportado hasta #%1$@, hace %2$@ s"
+          }
+        }
+      }
+    },
+    "Journal not exported yet (%@ ops waiting)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diario aún no exportado (%@ operaciones en espera)"
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idioma"
+          }
+        }
+      }
+    },
+    "Last copy": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última copia"
+          }
+        }
+      }
+    },
+    "Leave the fields below empty to keep it.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deje vacíos los campos de abajo para conservarla."
+          }
+        }
+      }
+    },
+    "LineKeeper Up": {
+      "shouldTranslate": false
+    },
+    "LineKeeper Up Help": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayuda de LineKeeper Up"
+          }
+        }
+      }
+    },
+    "LineKeeper Up in Login Items, on": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LineKeeper Up en ítems de inicio, activado"
+          }
+        }
+      }
+    },
+    "LineKeeper Up is switched off in Login Items, so the server cannot run. Switch it on in System Settings.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LineKeeper Up está desactivado en los ítems de inicio, así que el servidor no puede ejecutarse. Actívelo en Ajustes del Sistema."
+          }
+        }
+      }
+    },
+    "LineKeeper Up runs as a background service on this Mac: it starts at login and keeps running after you close this window. Phones on the same Wi‑Fi connect to it.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LineKeeper Up se ejecuta como servicio en segundo plano en este Mac: arranca al iniciar sesión y sigue funcionando después de cerrar esta ventana. Los teléfonos en la misma Wi‑Fi se conectan a él."
+          }
+        }
+      }
+    },
+    "Login Items…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ítems de inicio…"
+          }
+        }
+      }
+    },
+    "Logs": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registros"
+          }
+        }
+      }
+    },
+    "Main plant": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planta principal"
+          }
+        }
+      }
+    },
+    "Make the first backup, check the list, and finish. Everything here can be changed later.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haga la primera copia de seguridad, revise la lista y finalice. Todo esto se puede cambiar después."
+          }
+        }
+      }
+    },
+    "Manager": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerente"
+          }
+        }
+      }
+    },
+    "Managers usually work in the web app: at %@ choose Invite code, then set a password under Settings. The same code works on a phone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los gerentes suelen trabajar en la app web: en %@ elija Código de invitación y luego defina una contraseña en Ajustes. El mismo código sirve en un teléfono."
+          }
+        }
+      }
+    },
+    "Name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre"
+          }
+        }
+      }
+    },
+    "Name the plant": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre la planta"
+          }
+        }
+      }
+    },
+    "New password": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nueva contraseña"
+          }
+        }
+      }
+    },
+    "Next:": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiente:"
+          }
+        }
+      }
+    },
+    "No backup yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay copia de seguridad"
+          }
+        }
+      }
+    },
+    "No devices yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún sin dispositivos"
+          }
+        }
+      }
+    },
+    "No folder for automatic copies": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin carpeta para las copias automáticas"
+          }
+        }
+      }
+    },
+    "No people to show yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no hay personas que mostrar"
+          }
+        }
+      }
+    },
+    "No technician yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay técnico"
+          }
+        }
+      }
+    },
+    "Not installed": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No instalado"
+          }
+        }
+      }
+    },
+    "Not registered (the server is stopped)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No registrado (el servidor está detenido)"
+          }
+        }
+      }
+    },
+    "Not trusted yet: the browser would show a certificate warning": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no es de confianza: el navegador mostraría una advertencia de certificado"
+          }
+        }
+      }
+    },
+    "Not yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no"
+          }
+        }
+      }
+    },
+    "Off: the app lives in the menu bar and appears in the Dock, with its menu, only while its window is open.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivado: la app vive en la barra de menús y aparece en el Dock, con su menú, solo mientras su ventana está abierta."
+          }
+        }
+      }
+    },
+    "On hold on the phone — press Start, then Done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En espera en el teléfono: pulse Iniciar y luego Terminada"
+          }
+        }
+      }
+    },
+    "On the phone:": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En el teléfono:"
+          }
+        }
+      }
+    },
+    "One person, one use. On the phone: Connect (scan the QR or type the address), then Sign in with this code. Valid until %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una persona, un solo uso. En el teléfono: Conectar (escanee el QR o escriba la dirección) y luego Iniciar sesión con este código. Válida hasta %@"
+          }
+        }
+      }
+    },
+    "Open": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir"
+          }
+        }
+      }
+    },
+    "Open Login Items": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ítems de inicio"
+          }
+        }
+      }
+    },
+    "Open logs": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir registros"
+          }
+        }
+      }
+    },
+    "Open the saved file, then install it in System Settings → Privacy & Security → Profiles.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra el archivo guardado y luego instálelo en Ajustes del Sistema → Privacidad y seguridad → Perfiles."
+          }
+        }
+      }
+    },
+    "Open web app": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir la app web"
+          }
+        }
+      }
+    },
+    "Opens the web app in your browser and signs you in as the administrator.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre la app web en su navegador e inicia su sesión como administrador."
+          }
+        }
+      }
+    },
+    "Operator": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operador"
+          }
+        }
+      }
+    },
+    "Organization": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Organización"
+          }
+        }
+      }
+    },
+    "Overview": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumen"
+          }
+        }
+      }
+    },
+    "Password": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contraseña"
+          }
+        }
+      }
+    },
+    "People": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personas"
+          }
+        }
+      }
+    },
+    "People & invites": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personas e invitaciones"
+          }
+        }
+      }
+    },
+    "People & invites…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personas e invitaciones…"
+          }
+        }
+      }
+    },
+    "People with access to this server. Each person signs in on their own phone with a one-time invite.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personas con acceso a este servidor. Cada persona inicia sesión en su propio teléfono con una invitación de un solo uso."
+          }
+        }
+      }
+    },
+    "Phone": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teléfono"
+          }
+        }
+      }
+    },
+    "Plant": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planta"
+          }
+        }
+      }
+    },
+    "Plant QR": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR de planta"
+          }
+        }
+      }
+    },
+    "Port": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puerto"
+          }
+        }
+      }
+    },
+    "Port %@ is already in use on this Mac. Choose another port and try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El puerto %@ ya está en uso en este Mac. Elija otro puerto e inténtelo de nuevo."
+          }
+        }
+      }
+    },
+    "Port %@ is used by another LineKeeper Up server": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El puerto %@ lo usa otro servidor LineKeeper Up"
+          }
+        }
+      }
+    },
+    "Port %@ is used by another program": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El puerto %@ lo usa otro programa"
+          }
+        }
+      }
+    },
+    "Post it where the phones are. Scanning it connects a phone; signing in still needs an invite.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colóquelo donde estén los teléfonos. Escanearlo conecta un teléfono; para iniciar sesión sigue haciendo falta una invitación."
+          }
+        }
+      }
+    },
+    "Preparing the data folder": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparando la carpeta de datos"
+          }
+        }
+      }
+    },
+    "Print poster…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imprimir cartel…"
+          }
+        }
+      }
+    },
+    "Profile saved. In System Settings → Privacy & Security → Profiles, open “LineKeeper Up” and press Install. This window notices when it is done.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perfil guardado. En Ajustes del Sistema → Privacidad y seguridad → Perfiles, abra «LineKeeper Up» y pulse Instalar. Esta ventana lo detecta cuando termina."
+          }
+        }
+      }
+    },
+    "Quit": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salir"
+          }
+        }
+      }
+    },
+    "Quit the older LineKeeper Up first (Stop server and quit). Its data folder is usually Library/Application Support/lkup in your home folder.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cierre primero el LineKeeper Up anterior (Detener el servidor y salir). Su carpeta de datos suele ser Library/Application Support/lkup dentro de su carpeta de inicio."
+          }
+        }
+      }
+    },
+    "Ready": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo"
+          }
+        }
+      }
+    },
+    "Refresh": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar"
+          }
+        }
+      }
+    },
+    "Releases on GitHub": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versiones en GitHub"
+          }
+        }
+      }
+    },
+    "Reopen now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reabrir ahora"
+          }
+        }
+      }
+    },
+    "Repeat": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repetir"
+          }
+        }
+      }
+    },
+    "Revoke": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revocar"
+          }
+        }
+      }
+    },
+    "Role": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rol"
+          }
+        }
+      }
+    },
+    "Run the setup again": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repetir la configuración"
+          }
+        }
+      }
+    },
+    "Running server": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servidor en ejecución"
+          }
+        }
+      }
+    },
+    "Running · v%@ · #%@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En marcha · v%1$@ · #%2$@"
+          }
+        }
+      }
+    },
+    "Safari and Chrome do not trust this server yet: the browser will show a warning until you trust the certificate (below).": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari y Chrome aún no confían en este servidor: el navegador mostrará una advertencia hasta que confíe en el certificado (abajo)."
+          }
+        }
+      }
+    },
+    "Safari and Chrome on this Mac trust the server": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari y Chrome en este Mac confían en el servidor"
+          }
+        }
+      }
+    },
+    "Same as macOS": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Igual que macOS"
+          }
+        }
+      }
+    },
+    "Save and open": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar y abrir"
+          }
+        }
+      }
+    },
+    "Save the certificate profile": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar el perfil del certificado"
+          }
+        }
+      }
+    },
+    "Save the certificate profile…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar el perfil del certificado…"
+          }
+        }
+      }
+    },
+    "Saves a certificate profile that you install in System Settings, so Safari and Chrome open the web app without a warning.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda un perfil de certificado que usted instala en Ajustes del Sistema, para que Safari y Chrome abran la app web sin advertencias."
+          }
+        }
+      }
+    },
+    "Section": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sección"
+          }
+        }
+      }
+    },
+    "Server": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servidor"
+          }
+        }
+      }
+    },
+    "Server binary": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Binario del servidor"
+          }
+        }
+      }
+    },
+    "Server error: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error del servidor: %@"
+          }
+        }
+      }
+    },
+    "Server keeps exiting": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor se cierra una y otra vez"
+          }
+        }
+      }
+    },
+    "Server keeps exiting (code %lld)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor se cierra una y otra vez (código %lld)"
+          }
+        }
+      }
+    },
+    "Server starting…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciando el servidor…"
+          }
+        }
+      }
+    },
+    "Server stopped. It will not start again until you press Start.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servidor detenido. No volverá a arrancar hasta que pulse Iniciar."
+          }
+        }
+      }
+    },
+    "Set up LineKeeper Up…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configurar LineKeeper Up…"
+          }
+        }
+      }
+    },
+    "Set up your plant": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configure su planta"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes"
+          }
+        }
+      }
+    },
+    "Settings…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes…"
+          }
+        }
+      }
+    },
+    "Setup": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuración"
+          }
+        }
+      }
+    },
+    "Setup adds LineKeeper Up to Login Items for your user account, so the server runs in the background; no administrator password is needed.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La configuración añade LineKeeper Up a los ítems de inicio de su cuenta de usuario, para que el servidor se ejecute en segundo plano; no hace falta la contraseña de administrador."
+          }
+        }
+      }
+    },
+    "Setup assistant": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asistente de configuración"
+          }
+        }
+      }
+    },
+    "Setup did not finish": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La configuración no terminó"
+          }
+        }
+      }
+    },
+    "Show": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar"
+          }
+        }
+      }
+    },
+    "Show in Finder": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar en el Finder"
+          }
+        }
+      }
+    },
+    "Show in the Dock": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar en el Dock"
+          }
+        }
+      }
+    },
+    "Show plant QR": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar QR de planta"
+          }
+        }
+      }
+    },
+    "Signed in as": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesión iniciada como"
+          }
+        }
+      }
+    },
+    "Signed in as %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesión iniciada como %@"
+          }
+        }
+      }
+    },
+    "Site": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planta"
+          }
+        }
+      }
+    },
+    "Skip for now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitir por ahora"
+          }
+        }
+      }
+    },
+    "Snapshots": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instantáneas"
+          }
+        }
+      }
+    },
+    "Snapshots are complete copies of the database, kept on this Mac; the journal export next to them runs by itself.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las instantáneas son copias completas de la base de datos, guardadas en este Mac; la exportación del diario junto a ellas funciona sola."
+          }
+        }
+      }
+    },
+    "Start server": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar servidor"
+          }
+        }
+      }
+    },
+    "Start setup": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar la configuración"
+          }
+        }
+      }
+    },
+    "Starting the server and creating its certificates": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciando el servidor y creando sus certificados"
+          }
+        }
+      }
+    },
+    "Starting…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciando…"
+          }
+        }
+      }
+    },
+    "Step %lld of %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paso %lld de %lld"
+          }
+        }
+      }
+    },
+    "Stop copying": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dejar de copiar"
+          }
+        }
+      }
+    },
+    "Stop server": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detener servidor"
+          }
+        }
+      }
+    },
+    "Stop server and quit": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detener servidor y salir"
+          }
+        }
+      }
+    },
+    "Stopped": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detenido"
+          }
+        }
+      }
+    },
+    "Switched off in Login Items": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivado en los ítems de inicio"
+          }
+        }
+      }
+    },
+    "Technician": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Técnico"
+          }
+        }
+      }
+    },
+    "That folder holds no LineKeeper Up data (there is no lkup.db in it).": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esa carpeta no contiene datos de LineKeeper Up (no hay lkup.db en ella)."
+          }
+        }
+      }
+    },
+    "That invite code is not valid.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ese código de invitación no es válido."
+          }
+        }
+      }
+    },
+    "That invite has expired. Issue a new one.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esa invitación ha caducado. Emita una nueva."
+          }
+        }
+      }
+    },
+    "That invite was already used. Issue a new one.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esa invitación ya se usó. Emita una nueva."
+          }
+        }
+      }
+    },
+    "The app could not reopen itself: quit it and open it again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La app no pudo reabrirse: ciérrela y ábrala de nuevo."
+          }
+        }
+      }
+    },
+    "The app is not connected to the server as an admin yet.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La app aún no está conectada al servidor como administrador."
+          }
+        }
+      }
+    },
+    "The data folder holds the database, the attachments, the certificates and the backups. Keep it on this Mac's own disk; you can back it up like any folder.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La carpeta de datos contiene la base de datos, los adjuntos, los certificados y las copias de seguridad. Manténgala en el disco de este Mac; puede respaldarla como cualquier carpeta."
+          }
+        }
+      }
+    },
+    "The data folder is inside this app's container and holds the database, the attachments and the certificates. The last step sets up automatic copies into a folder you choose.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La carpeta de datos está dentro del contenedor de esta app y guarda la base de datos, los adjuntos y los certificados. El último paso configura copias automáticas en una carpeta que usted elija."
+          }
+        }
+      }
+    },
+    "The data folder is inside this app's container, the only place the sandbox lets the server write. Automatic copies below go to a folder you choose, for example on another disk.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La carpeta de datos está dentro del contenedor de esta app, el único lugar donde el entorno protegido deja escribir al servidor. Las copias automáticas de abajo van a una carpeta que usted elija, por ejemplo en otro disco."
+          }
+        }
+      }
+    },
+    "The first task": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La primera tarea"
+          }
+        }
+      }
+    },
+    "The manager's email does not look right.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El correo del gerente no parece correcto."
+          }
+        }
+      }
+    },
+    "The new language appears after the app is reopened.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El nuevo idioma aparece cuando la app se vuelve a abrir."
+          }
+        }
+      }
+    },
+    "The organization is the company; the site is the plant your people belong to. More sites can be added later in the web app.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La organización es la empresa; la planta es el sitio al que pertenece su gente. Más plantas se pueden agregar después en la app web."
+          }
+        }
+      }
+    },
+    "The password needs at least 8 characters.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La contraseña necesita al menos 8 caracteres."
+          }
+        }
+      }
+    },
+    "The poster phones scan to connect.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El cartel que escanean los teléfonos para conectarse."
+          }
+        }
+      }
+    },
+    "The same password again": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La misma contraseña otra vez"
+          }
+        }
+      }
+    },
+    "The server certificate is now trusted by Safari and Chrome on this Mac. Firefox keeps its own list: import ca.crt there.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari y Chrome en este Mac ya confían en el certificado del servidor. Firefox tiene su propia lista: importe ca.crt allí."
+          }
+        }
+      }
+    },
+    "The server could not move to Login Items and runs as before: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor no pudo pasar a los ítems de inicio y funciona como antes: %@"
+          }
+        }
+      }
+    },
+    "The server did not answer within 90 seconds. Check the logs.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor no respondió en 90 segundos. Revise los registros."
+          }
+        }
+      }
+    },
+    "The server did not start from Login Items, so it runs as before. Open the logs for the reason.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor no arrancó desde los ítems de inicio, así que funciona como antes. Abra los registros para ver el motivo."
+          }
+        }
+      }
+    },
+    "The server did not start.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor no arrancó."
+          }
+        }
+      }
+    },
+    "The server does not recognise this app. Enter an admin invite.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor no reconoce esta app. Introduzca una invitación de administrador."
+          }
+        }
+      }
+    },
+    "The server has not started yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor aún no ha arrancado"
+          }
+        }
+      }
+    },
+    "The server is not running.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor no está en marcha."
+          }
+        }
+      }
+    },
+    "The server is not set up yet. The assistant installs it and walks you through the first settings.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor aún no está configurado. El asistente lo instala y le guía por los primeros ajustes."
+          }
+        }
+      }
+    },
+    "The server is restoring a backup. Try again in a moment.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor está restaurando una copia de seguridad. Inténtelo en un momento."
+          }
+        }
+      }
+    },
+    "The server is running": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor está funcionando"
+          }
+        }
+      }
+    },
+    "The server is starting…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor está arrancando…"
+          }
+        }
+      }
+    },
+    "The server is stopped": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor está detenido"
+          }
+        }
+      }
+    },
+    "The server keeps running in the background.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor sigue funcionando en segundo plano."
+          }
+        }
+      }
+    },
+    "The server on this Mac": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor en este Mac"
+          }
+        }
+      }
+    },
+    "The server presented a certificate that this app does not trust.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor presentó un certificado en el que esta app no confía."
+          }
+        }
+      }
+    },
+    "The server process exits right after starting": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El proceso del servidor termina justo después de arrancar"
+          }
+        }
+      }
+    },
+    "The server process exits right after starting. The last log line:": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El proceso del servidor se cierra justo después de arrancar. Última línea del registro:"
+          }
+        }
+      }
+    },
+    "The server runs in the background so phones can reach it at any time, also after you close this window. Pressing the button adds LineKeeper Up to Login Items for your user account, so it starts when you log in. You can switch it off in System Settings → General → Login Items or with Stop server in this app.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor se ejecuta en segundo plano para que los teléfonos puedan conectarse en cualquier momento, también después de cerrar esta ventana. Al pulsar el botón se añade LineKeeper Up a los ítems de inicio de su cuenta de usuario, de modo que arranca al iniciar sesión. Puede desactivarlo en Ajustes del Sistema → General → Ítems de inicio o con Detener servidor en esta app."
+          }
+        }
+      }
+    },
+    "The server starts at login and is restarted if it exits; macOS lists it under Login Items as LineKeeper Up. Stop and Start live in the menu; the data folder and the port under Settings.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor arranca al iniciar sesión y se reinicia si se detiene; macOS lo muestra en los ítems de inicio como LineKeeper Up. Detener e Iniciar están en el menú; la carpeta de datos y el puerto, en Ajustes."
+          }
+        }
+      }
+    },
+    "The server starts at login and is restarted if it exits; macOS lists it under Login Items as LineKeeper Up. Stop and Start live in the menu; the port under Settings.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor arranca al iniciar sesión y se reinicia si se detiene; macOS lo muestra en los ítems de inicio como LineKeeper Up. Detener e Iniciar están en el menú; el puerto, en Ajustes."
+          }
+        }
+      }
+    },
+    "The server uses its own certificate. Trusting it once keeps Safari and Chrome on this Mac from warning when you open the web app. macOS asks for your login password.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor usa su propio certificado. Confiar en él una vez evita que Safari y Chrome en este Mac adviertan al abrir la app web. macOS pide su contraseña de inicio de sesión."
+          }
+        }
+      }
+    },
+    "The technician's email does not look right.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El correo del técnico no parece correcto."
+          }
+        }
+      }
+    },
+    "The technician's phone is not connected yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El teléfono del técnico aún no está conectado"
+          }
+        }
+      }
+    },
+    "The two passwords differ.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las dos contraseñas no coinciden."
+          }
+        }
+      }
+    },
+    "The web app and the phones have their own language setting.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La app web y los teléfonos tienen su propio ajuste de idioma."
+          }
+        }
+      }
+    },
+    "This app": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta app"
+          }
+        }
+      }
+    },
+    "This app is not connected as an admin. Enter an admin invite code once.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta app no está conectada como administrador. Introduzca una vez un código de invitación de administrador."
+          }
+        }
+      }
+    },
+    "This app is not signed in as an admin.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta app no ha iniciado sesión como administrador."
+          }
+        }
+      }
+    },
+    "This app's access was revoked. Enter a new admin invite.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se revocó el acceso de esta app. Introduzca una nueva invitación de administrador."
+          }
+        }
+      }
+    },
+    "This app's node": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nodo de esta app"
+          }
+        }
+      }
+    },
+    "This build of the app contains no server binary for this Mac. Build it with `bun run --filter @lkup/mac build`.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta compilación de la app no incluye un binario del servidor para este Mac. Compílelo con `bun run --filter @lkup/mac build`."
+          }
+        }
+      }
+    },
+    "This is a test task from the setup on the plant Mac. Press Start, then Done. That proves your phone is connected, signed in and syncing.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta es una tarea de prueba de la configuración en el Mac de la planta. Pulse Iniciar y luego Terminada. Así se comprueba que su teléfono está conectado, con sesión iniciada y sincronizando."
+          }
+        }
+      }
+    },
+    "Time zone": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zona horaria"
+          }
+        }
+      }
+    },
+    "To do": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendiente"
+          }
+        }
+      }
+    },
+    "Triages requests, assigns work, keeps the asset list. Works in the web app with the email and a password, or on a phone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clasifica las solicitudes, asigna el trabajo, mantiene la lista de activos. Trabaja en la app web con el correo y una contraseña, o en un teléfono."
+          }
+        }
+      }
+    },
+    "Trust certificate": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confiar en el certificado"
+          }
+        }
+      }
+    },
+    "Trust in this Mac's browsers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confiar en los navegadores de este Mac"
+          }
+        }
+      }
+    },
+    "Trust the certificate": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confíe en el certificado"
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar"
+          }
+        }
+      }
+    },
+    "Try it with a demo plant (Riverside Foods)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probar con una planta de demostración (Riverside Foods)"
+          }
+        }
+      }
+    },
+    "Two people to start: a manager who triages requests and assigns work, and a technician who does it on the phone. You can add more later under People & invites.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dos personas para empezar: un gerente que clasifica las solicitudes y asigna el trabajo, y un técnico que lo hace en el teléfono. Puede agregar más después en Personas e invitaciones."
+          }
+        }
+      }
+    },
+    "Typing instead: the address and the code above, on the Connect and Sign in screens.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para escribirlo a mano: la dirección y el código de arriba, en las pantallas Conectar e Iniciar sesión."
+          }
+        }
+      }
+    },
+    "Unexpected answer from the server: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respuesta inesperada del servidor: %@"
+          }
+        }
+      }
+    },
+    "Updates": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizaciones"
+          }
+        }
+      }
+    },
+    "Use this Mac's time zone (%@)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar la zona horaria de este Mac (%@)"
+          }
+        }
+      }
+    },
+    "Use this folder": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar esta carpeta"
+          }
+        }
+      }
+    },
+    "Valid until %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Válida hasta el %@"
+          }
+        }
+      }
+    },
+    "Waiting for the phone…": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando al teléfono…"
+          }
+        }
+      }
+    },
+    "Waiting: not opened on the phone yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando: aún no se abrió en el teléfono"
+          }
+        }
+      }
+    },
+    "Web app": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App web"
+          }
+        }
+      }
+    },
+    "What next": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué sigue"
+          }
+        }
+      }
+    },
+    "Where things are": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dónde está cada cosa"
+          }
+        }
+      }
+    },
+    "With an email and a password you can sign in to the web app from any computer on the plant network, without this Mac.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con un correo y una contraseña puede iniciar sesión en la app web desde cualquier equipo de la red de la planta, sin este Mac."
+          }
+        }
+      }
+    },
+    "Work orders and reports show times in the site's time zone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las órdenes de trabajo y los informes muestran las horas en la zona horaria de la planta."
+          }
+        }
+      }
+    },
+    "XXXX-XXXX": {
+      "shouldTranslate": false
+    },
+    "Your administrator account": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su cuenta de administrador"
+          }
+        }
+      }
+    },
+    "Your name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su nombre"
+          }
+        }
+      }
+    },
+    "Your plant is set up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su planta está configurada"
+          }
+        }
+      }
+    },
+    "launchd refused: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "launchd lo rechazó: %@"
+          }
+        }
+      }
+    },
+    "macOS asks for your password when it installs a certificate profile, and the app cannot do that for you. Save the profile, open it, and install it in System Settings → Privacy & Security → Profiles; this step turns green by itself. Firefox keeps its own list: import the certificate from the trust page of the web app. Other computers on the network use the same trust page.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS pide su contraseña al instalar un perfil de certificado y la app no puede hacerlo por usted. Guarde el perfil, ábralo e instálelo en Ajustes del Sistema → Privacidad y seguridad → Perfiles; este paso se pone en verde solo. Firefox tiene su propia lista: importe el certificado desde la página de confianza de la app web. Los demás equipos de la red usan la misma página de confianza."
+          }
+        }
+      }
+    },
+    "name@plant.example": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nombre@planta.ejemplo"
+          }
+        }
+      }
+    },
+    "no email": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sin correo"
+          }
+        }
+      }
+    },
+    "no role": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sin rol"
+          }
+        }
+      }
+    },
+    "revoked": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "revocado"
+          }
+        }
+      }
+    },
+    "seen %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "visto %@"
+          }
+        }
+      }
+    },
+    "this Mac": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "este Mac"
+          }
+        }
+      }
+    },
+    "you@plant.example": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "usted@planta.ejemplo"
+          }
+        }
+      }
+    },
+    "• Backups are copied every day to the folder chosen here; Settings → Backups changes it.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Las copias de seguridad se copian cada día a la carpeta elegida aquí; se cambia en Ajustes → Copias de seguridad."
+          }
+        }
+      }
+    },
+    "• Open web app signs you in as the administrator: assets, requests, work orders and people live there.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Abrir la app web inicia su sesión como administrador: los activos, las solicitudes, las órdenes de trabajo y las personas viven allí."
+          }
+        }
+      }
+    },
+    "• Show plant QR prints the poster for the shop floor; phones connect with it, people sign in with an invite.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "• Mostrar QR de la planta imprime el cartel para el taller; los teléfonos se conectan con él y las personas inician sesión con una invitación."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
