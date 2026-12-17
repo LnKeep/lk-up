@@ -21,9 +21,9 @@ required.
 | | |
 |---|---|
 | Product page | [lnkeep.tech/up](https://lnkeep.tech/up) |
-| User documentation | [LineKeeper docs: LK Up](https://github.com/zritel17/linekeeper-docs/blob/main/docs/lk-up.md) |
-| LK On, the device | [lnkeep.tech/on](https://lnkeep.tech/on), docs: [LineKeeper docs: LK On](https://github.com/zritel17/linekeeper-docs/blob/main/docs/lk-on.md) |
-| Sister project | [LK Go](https://github.com/zritel17/lk-go), a free phone app that turns a phone into a PLC dashboard and operator panel; shares no code with LK Up |
+| User documentation | [LineKeeper docs: LK Up](https://github.com/LnKeep/linekeeper-docs/blob/main/docs/lk-up.md) |
+| LK On, the device | [lnkeep.tech/on](https://lnkeep.tech/on), docs: [LineKeeper docs: LK On](https://github.com/LnKeep/linekeeper-docs/blob/main/docs/lk-on.md) |
+| Sister project | [LK Go](https://github.com/LnKeep/lk-go), a free phone app that turns a phone into a PLC dashboard and operator panel; shares no code with LK Up |
 
 User manual: [lnkeep.tech/up/manual](https://lnkeep.tech/up/manual).
 Installation guide for IT: [docs/INSTALL.md](docs/INSTALL.md).
