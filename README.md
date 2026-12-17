@@ -13,8 +13,20 @@ required.
 - **Yours to export.** Everything can be exported at any time.
 - **English and Spanish** user interface.
 
-LineKeeper Up is a separate product from the LineKeeper device. The device can
-send machine events to it, but it is not required.
+Part of [LineKeeper](https://lnkeep.tech). LineKeeper Up works on its own; a
+LineKeeper device (LK On) can send it machine events, the PLC program and the
+HMI export of a machine, but it is not required.
+
+| | |
+|---|---|
+| Product page | [lnkeep.tech/up](https://lnkeep.tech/up) |
+| User documentation | [LineKeeper docs: LK Up](https://github.com/zritel17/linekeeper-docs/blob/main/docs/lk-up.md) |
+| Sister project | [LK Go](https://github.com/zritel17/lk-go), a free phone app that turns a phone into a PLC dashboard and operator panel |
+
+LK Up and LK Go share no code. An operator screen made in LK Go travels as a
+machine profile (`.plcdash.json`, format in
+[LK Go's docs/PROFILE_FORMAT.md](https://github.com/zritel17/lk-go/blob/main/docs/PROFILE_FORMAT.md));
+LK Up keeps HMI files as documents of the machine and does not read them.
 
 User manual: [lnkeep.tech/up/manual](https://lnkeep.tech/up/manual).
 Installation guide for IT: [docs/INSTALL.md](docs/INSTALL.md).
