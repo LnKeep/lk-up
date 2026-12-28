@@ -179,8 +179,7 @@ sources happens in Xcode Cloud, so expect the first workflow run to need a fix-u
 2. App Store Connect → Apps → **+** → New App: iOS, name **LineKeeper Up**, primary language English
    (U.S.), bundle ID `net.linekeeper.up`, SKU e.g. `lkup-ios`, full access.
 3. The app → **Xcode Cloud** tab → Get Started → connect the GitHub account and grant Xcode Cloud
-   access to `zritel17/linekeeper-up` (repository is private: install the Xcode Cloud GitHub App on
-   it). When asked for the product, pick the `App` workspace under `apps/mobile/ios/App`.
+   access to this repository (install the Xcode Cloud GitHub App on it). When asked for the product, pick the `App` workspace under `apps/mobile/ios/App`.
 4. Workflow `Release`: start conditions **Tag Changes**, pattern `v*` (builds every `vX.Y.Z` tag;
    uncheck "Branch Changes" and "Pull Request Changes"); manual start is always available via
    "Start Build" in the Xcode Cloud tab or from Xcode. Environment: latest released Xcode and macOS.
