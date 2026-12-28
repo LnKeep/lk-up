@@ -1,11 +1,16 @@
 import { Trans } from "@lingui/react/macro";
+import { Button } from "@lkup/ui";
+import { invoke } from "@tauri-apps/api/core";
 import type { HealthState } from "./health.ts";
+import { ErrorText, useAction } from "./SetupSteps.tsx";
 
 // The Updates tab (contracts §129; the Mac's UpdatesView in SettingsView.swift): a placeholder that
-// shows the versions and says how a new one arrives. Signed automatic updates are a separate task.
+// shows the versions, says how a new one arrives and opens the download page on the site. Signed
+// automatic updates are a separate task.
 
 export function UpdatesTab({ health }: { health: HealthState }) {
   const version = __LKUP_VERSION__;
+  const releases = useAction();
   return (
     <div className="win-settings">
       <section className="win-session">
@@ -28,6 +33,16 @@ export function UpdatesTab({ health }: { health: HealthState }) {
             restarts the service by itself and keeps your data.
           </Trans>
         </p>
+        <div className="win-actions">
+          <Button
+            variant="secondary"
+            disabled={releases.busy}
+            onClick={() => void releases.run(() => invoke("open_releases"))}
+          >
+            <Trans>Open the download page</Trans>
+          </Button>
+        </div>
+        <ErrorText text={releases.error} />
       </section>
     </div>
   );

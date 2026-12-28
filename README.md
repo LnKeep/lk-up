@@ -7,7 +7,7 @@ later. No per-seat fees, no database to administer, no internet connection
 required.
 
 - **Runs on your own PC.** macOS app, Windows installer, Linux packages for Debian
-  and Ubuntu ([built from source](#linux-packages) until the next release).
+  and Ubuntu, all on the [download page](https://lnkeep.tech/up#download).
   Data stays in one SQLite file on your machine.
 - **Works offline on the floor.** iPhone and Android apps keep working without
   a connection and sync when they are back on the plant network.
@@ -72,8 +72,8 @@ environment variables start with `LKUP_`.
 
 ### Linux packages
 
-No release has the Linux packages yet. On a 64-bit Debian 12, Ubuntu 22.04 or newer
-(x86_64), after `bun install`:
+The packages are on the [download page](https://lnkeep.tech/up#download). To build them on a
+64-bit Debian 12, Ubuntu 22.04 or newer (x86_64), after `bun install`:
 
 ```sh
 bun run build:web

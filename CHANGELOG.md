@@ -5,7 +5,7 @@ The app shows the same list under Settings → About → What's new. Since 0.13.
 Mac server and the iPhone app; since 0.18.2 also the Windows server (an installer, code-signed by LineKeeper LLC since 0.22.0).
 The Linux server joins with the version after 0.23.1.
 
-## Unreleased
+## 0.24.0 — 2026-12-27
 
 - Android: a smaller app (its code is optimised); it can be installed on tablets and Chromebooks that
   have no portrait screen, and the header and tabs reach the screen's edges the same way on every Android version.
@@ -13,6 +13,7 @@ The Linux server joins with the version after 0.23.1.
   start it writes a new first administrator invite (shown by the installer and read by the Assistant).
 - Fixed: **Check for updates** opens the download page on lnkeep.tech, in the web app and in the Mac app; before, it opened
   a page that plants could not see.
+- The **Updates** tab of the LineKeeper Up Assistant on Windows has **Open the download page**.
 - Fixed: the server follows a change of network by itself: on another Wi-Fi or with a new address, the address list, the plant QR, the
   links in messages and the certificate are right within seconds. Before, they kept the old address until the server was restarted.
 - LineKeeper Up runs on Linux: the same server as on the Mac and Windows, on a 64-bit Intel or AMD PC or server with Debian 12, Ubuntu 22.04 or

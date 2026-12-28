@@ -1079,8 +1079,8 @@ server computer, then add that name here.
 
 ### Updates
 
-**Check for updates** under Settings → Server, in the Mac app's menu or in the Assistant says
-when a new version is on the LK Up page. Updating keeps the data, the certificate and every
+**Check for updates** under Settings → Server, the Mac app's menu and the Assistant's **Updates**
+tab open the LK Up page with the newest version. Compare it with the one you run. Updating keeps the data, the certificate and every
 phone's trust:
 
 - **Mac:** open the new disk image, replace the app in Applications, open it. It swaps the

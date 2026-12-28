@@ -156,8 +156,9 @@ server does not need AVX2 (checked in an emulator, not on such a PC yet). (Insta
 Ubuntu 22.04 and Ubuntu 24.04, x86_64; the arm64 packages are built but have not been run on an arm64
 computer yet.)
 
-No release has the Linux files yet. Until one does, build them from the source: the `README.md` of
-[LnKeep/lk-up](https://github.com/LnKeep/lk-up#linux-packages) has the commands.
+The files for x86_64, with their checksums, are on [lnkeep.tech/up](https://lnkeep.tech/up#download). To build
+them yourself, or the arm64 ones, the `README.md` of [LnKeep/lk-up](https://github.com/LnKeep/lk-up#linux-packages)
+has the commands.
 
 1. **Install.** In the folder with the files:
    ```sh

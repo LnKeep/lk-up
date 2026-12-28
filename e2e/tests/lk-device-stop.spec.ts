@@ -140,6 +140,9 @@ test("a stop the device recorded carries «From the device» and names the devic
   await page.getByTestId("history-close").click();
 
   // ----- History of the hand-made stop has no device -----
+  // History is read from the server once, so the stop has to be there first: on a busy Mac the sheet opened
+  // before the push and said "The server has no history for this record yet" (full gates of 22.11 and 27.12).
+  await expect(page.getByTestId("unsynced-badge")).toHaveCount(0, { timeout: 30_000 });
   await byHand.getByTestId("downtime-history").click();
   await expect(sheet.getByTestId("history-line")).toHaveCount(1, { timeout: 20_000 });
   await expect(sheet.getByTestId("history-device")).toHaveCount(0);

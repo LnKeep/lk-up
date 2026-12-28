@@ -5,6 +5,11 @@
   Runs on a disposable, elevated Windows machine (the windows-installer CI job); it installs a real
   Windows service, trusts a root certificate and edits the firewall, so never run it on a PC you use.
 
+  0. With -UpgradeFrom (the installer that customers have now): that version is installed and filled
+     with a plant (apps/server/scripts/upgrade-probe.ts: a paired session, people, a work order, an
+     extra certificate address), its Assistant runs, and the new installer goes over it: same
+     instance, same CA, the session and the data still there, the new program running. Then all of
+     it is removed, so that step 1 starts on a clean machine.
   1. Silent install: the service "lkup" is running, automatic (not delayed) and restarts on failure;
      https://127.0.0.1:8420/api/health answers with the expected version through the Windows trust
      store (PowerShell and curl.exe/Schannel without -k, Edge and Chrome headless load the web app
@@ -41,6 +46,8 @@
 .PARAMETER Assistant
   The installer was built with /DAssistantExe: assert the Assistant's exe and Start menu entry, and
   that the Finish page starts it instead of the browser.
+.PARAMETER UpgradeFrom
+  Path to the published lkup-setup exe; runs step 0. Needs bun on the PATH and `bun install` done.
 .PARAMETER Interactive
   Also drive the wizard on the runner's desktop (steps 5 and 6).
 #>
@@ -49,6 +56,7 @@ param(
   [Parameter(Mandatory = $true)][string]$ExpectedVersion,
   [string]$LogDir = (Join-Path (Get-Location) "install-logs"),
   [string]$ExpectedPublisher = "",
+  [string]$UpgradeFrom = "",
   [switch]$Assistant,
   [switch]$Interactive
 )
@@ -211,6 +219,54 @@ try {
   if ($ExpectedPublisher) {
     Step "0. Signature of the installer"
     Assert-Signed (Resolve-Path $Installer).Path
+  }
+
+  # ---------------------------------------------------------------- 0. over the published version
+  if ($UpgradeFrom) {
+    Step "the published version, then the new one over it"
+    $published = (Resolve-Path $UpgradeFrom).Path
+    $probe = Join-Path $PSScriptRoot "..\..\apps\server\scripts\upgrade-probe.ts"
+    $probeState = Join-Path $LogDir "upgrade-state"
+    $serverExe = Join-Path $appDir "lkup.exe"
+    Assert (-not (Test-Path (Join-Path $dataDir "lkup.db"))) "no data before the published version"
+    $code = Invoke-Silent $published (Join-Path $LogDir "0-published.log")
+    Assert ($code -eq 0) "the published setup exit code 0 (got $code)"
+    $health = Wait-Health 60
+    Assert ($null -ne $health) "the published version $($health.version) answers"
+    $oldVersion = $health.version
+    $oldHash = (Get-FileHash $serverExe).Hash
+    & bun $probe seed --data-dir $dataDir --state $probeState | Write-Host
+    Assert ($LASTEXITCODE -eq 0) "the published version was filled with a plant"
+    if ($Assistant -and (Test-Path $assistantExe)) {
+      Start-Process -FilePath $assistantExe -ArgumentList "--tray"
+      Start-Sleep -Seconds 5
+      Assert (@(Get-AssistantProcesses).Count -gt 0) "the published Assistant runs in the tray"
+    }
+
+    $code = Invoke-Silent $setup (Join-Path $LogDir "0-over-published.log")
+    Assert ($code -eq 0) "the new setup over $oldVersion exit code 0 (got $code)"
+    $health = Wait-Health 60
+    Assert ($null -ne $health -and $health.version -eq $ExpectedVersion) "$ExpectedVersion answers after $oldVersion"
+    Assert ((Get-FileHash $serverExe).Hash -ne $oldHash) "lkup.exe was replaced"
+    Assert ((Get-Service -Name lkup).Status -eq "Running") "service lkup is Running after the update"
+    Assert ((Get-Service -Name lkup).StartType -eq "Automatic") "service lkup still starts with Windows"
+    if ($Assistant) {
+      Assert (Test-Path $assistantExe) "the Assistant is installed"
+      Assert (@(Get-AssistantProcesses).Count -eq 0) "the published Assistant was ended before its exe was replaced"
+    }
+    Assert (@(Get-FirewallRules).Count -eq 1) "one firewall rule"
+    Assert (@(Get-TrustedCas).Count -eq 1) "one trusted LineKeeper Up CA"
+    $null = Get-Health -Strict
+    & bun $probe check --data-dir $dataDir --state $probeState | Write-Host
+    Assert ($LASTEXITCODE -eq 0) "the plant, the session and the certificate survived the update"
+
+    Step "a clean machine again"
+    $uninstaller = Join-Path $appDir "unins000.exe"
+    $null = Invoke-Silent $uninstaller (Join-Path $LogDir "0-uninstall.log")
+    Wait-Uninstall $uninstaller
+    Assert (-not (Get-Service -Name lkup -ErrorAction SilentlyContinue)) "service lkup removed"
+    Save-ServiceLogs "over-published"
+    Remove-Item -LiteralPath $dataDir -Recurse -Force
   }
 
   # ---------------------------------------------------------------- 1. install

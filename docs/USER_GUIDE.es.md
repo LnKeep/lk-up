@@ -1174,8 +1174,8 @@ ese nombre aquí.
 
 ### Actualizaciones
 
-**Buscar actualizaciones** en Configuración → Servidor, en el menú de la app del Mac o en el
-Asistente dice cuándo hay una versión nueva en la página de LK Up. Actualizar conserva los datos,
+**Buscar actualizaciones** en Configuración → Servidor, el menú de la app del Mac y la pestaña de
+actualizaciones del Asistente abren la página de LK Up con la versión más reciente. Compárela con la suya. Actualizar conserva los datos,
 el certificado y la confianza de todos los teléfonos:
 
 - **Mac:** abra la nueva imagen de disco, reemplace la app en Aplicaciones, ábrala. Cambia el

@@ -26,6 +26,11 @@ on:
         required: true
         type: string
   workflow_dispatch:
+    inputs:
+      unsigned:
+        description: Build without signing (a test of the installer; the result is not for customers).
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -86,7 +91,8 @@ jobs:
       contents: read
       id-token: write
     env:
-      SIGNING: ${{ vars.LKUP_AZURE_CLIENT_ID != '' }}
+      # `unsigned` is a manual run's only; a tag's call has no such input and signs.
+      SIGNING: ${{ vars.LKUP_AZURE_CLIENT_ID != '' && !inputs.unsigned }}
     defaults:
       run:
         shell: pwsh
@@ -218,9 +224,29 @@ jobs:
           timestamp-rfc3161: http://timestamp.acs.microsoft.com
           timestamp-digest: SHA256
 
-      - name: Install smoke (install, upgrade, uninstall, reinstall, the wizard)
+      # What a customer has now, from the link of the site's download page. A site that does not answer
+      # must not stop a release, so the update over it is then skipped with a warning.
+      - name: The published installer
+        id: published
+        run: |
+          $file = Join-Path $env:RUNNER_TEMP "lkup-setup-published.exe"
+          try {
+            Invoke-WebRequest -Uri https://lnkeep.tech/up/download/windows -OutFile $file -MaximumRetryCount 3 -RetryIntervalSec 10
+          } catch {
+            Write-Host "::warning::The published installer could not be downloaded, the update over it is not tested: $_"
+            exit 0
+          }
+          $sig = Get-AuthenticodeSignature -FilePath $file
+          if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch '(^|, )CN=LineKeeper LLC(,|$)') {
+            throw "the published installer is not validly signed by LineKeeper LLC: $($sig.Status), $($sig.SignerCertificate.Subject)"
+          }
+          Write-Host "published: $((Get-Item $file).VersionInfo.ProductVersion.Trim()), $((Get-Item $file).Length) bytes"
+          "file=$file" >> $env:GITHUB_OUTPUT
+
+      - name: Install smoke (over the published version, install, upgrade, uninstall, reinstall, the wizard)
         env:
           VERSION: ${{ steps.version.outputs.version }}
+          PUBLISHED: ${{ steps.published.outputs.file }}
         run: |
           $publisher = if ($env:SIGNING -eq 'true') { "LineKeeper LLC" } else { "" }
           ./installers/windows/install-smoke.ps1 `
@@ -228,6 +254,7 @@ jobs:
             -ExpectedVersion $env:VERSION `
             -LogDir installers/out/install-logs `
             -ExpectedPublisher $publisher `
+            -UpgradeFrom "$env:PUBLISHED" `
             -Assistant `
             -Interactive
 

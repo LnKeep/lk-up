@@ -185,8 +185,8 @@ track only.
   machine — no Xcode, no App Store Connect API key on file):
   1. Certificates, Identifiers & Profiles → register the App ID `net.linekeeper.up`.
   2. App Store Connect → New App "LineKeeper Up", bundle id `net.linekeeper.up`, SKU `lkup`.
-  3. Xcode Cloud → Get Started → connect the GitHub repository `zritel17/linekeeper-up`
-     (grant the Xcode Cloud GitHub app access to that private repo), product = the
+  3. Xcode Cloud → Get Started → connect this GitHub repository
+     (grant the Xcode Cloud GitHub app access to it), product = the
      `App` project under `apps/mobile/ios/App`, workflow: archive + TestFlight
      internal testing, start condition Tag Changes `v*` (plus a manual start for
      the first build).

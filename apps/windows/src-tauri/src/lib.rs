@@ -47,6 +47,10 @@ use tauri::{AppHandle, Emitter, Manager, State, WindowEvent, Wry};
 use tauri_plugin_opener::OpenerExt;
 use tokio::sync::Notify;
 
+/// Where new versions are published (the Updates tab): the site's download section, as in the web app, the
+/// Mac app and the Linux Assistant.
+const RELEASES_URL: &str = "https://lnkeep.tech/up#download";
+
 /// The webview's events: every change of the lamp, every change of the session, the service's
 /// state, and what the tray menu asked the window to do (`src/App.tsx`).
 const HEALTH_EVENT: &str = "health";
@@ -903,6 +907,14 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
     Ok(())
 }
 
+/// "Open the download page" on the Updates tab.
+#[tauri::command]
+fn open_releases(app: AppHandle) -> Result<(), String> {
+    app.opener()
+        .open_url(RELEASES_URL, None::<&str>)
+        .map_err(|error| error.to_string())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let launch = args::parse_args(std::env::args().skip(1));
@@ -975,6 +987,7 @@ pub fn run() {
             open_web_plain,
             os_trust_state,
             server_info,
+            open_releases,
             plant_qr,
             people::list_people,
             people::revoke_node,

@@ -1036,6 +1036,10 @@ msgstr "{done} of {total}"
 msgid "The server knows this node under another key. Enter a new invite to pair again with a fresh key."
 msgstr "The server knows this node under another key. Enter a new invite to pair again with a fresh key."
 
+#: src/UpdatesTab.tsx
+msgid "Open the download page"
+msgstr "Open the download page"
+
 #: src/os-trust.ts
 msgid "The port must be from {MIN_PORT} to {MAX_PORT}."
 msgstr "The port must be from {MIN_PORT} to {MAX_PORT}."

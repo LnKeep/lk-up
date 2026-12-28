@@ -6,6 +6,11 @@ name: CI
 
 on:
   workflow_dispatch:
+    inputs:
+      only_e2e:
+        description: Only the web and server build and the Playwright run (a release candidate whose checks ran elsewhere).
+        type: boolean
+        default: false
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -34,12 +39,15 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Lint
+        if: ${{ !inputs.only_e2e }}
         run: bun run lint
 
       - name: Typecheck
+        if: ${{ !inputs.only_e2e }}
         run: bun run typecheck
 
       - name: Unit tests
+        if: ${{ !inputs.only_e2e }}
         run: bun run test
 
       - name: Build web
@@ -48,7 +56,10 @@ jobs:
       - name: Build server (linux x64)
         run: bun run build:server -- --target bun-linux-x64
 
+      # In e2e/, so that it is the workspace's own Playwright: at the root bunx takes the newest one, whose
+      # browser is not the one the tests start.
       - name: Install Playwright browsers
+        working-directory: e2e
         run: bunx playwright install --with-deps chromium
 
       - name: E2E
@@ -64,6 +75,7 @@ jobs:
           retention-days: 7
 
   mac:
+    if: ${{ !inputs.only_e2e }}
     name: mac app (LKUpKit tests, xcodebuild, smoke)
     runs-on: macos-latest
     timeout-minutes: 40
@@ -104,6 +116,7 @@ jobs:
         run: python3 apps/mac/scripts/sync-strings.py && git diff --exit-code -- apps/mac/LineKeeperUp/Resources/Localizable.xcstrings
 
   docker:
+    if: ${{ !inputs.only_e2e }}
     name: docker image (build only)
     runs-on: ubuntu-latest
     timeout-minutes: 30

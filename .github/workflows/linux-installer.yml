@@ -169,6 +169,12 @@ jobs:
         with:
           name: lkup-assistant-deb
           path: installers/out/assistant
+      # The download page shows these: whoever uploads the files compares them with this log.
+      - name: Checksums and sizes of what is tested here
+        run: |
+          cd installers/out
+          sha256sum linux/*.deb linux/*.tar.gz assistant/*.deb
+          stat -c '%s %n' linux/*.deb linux/*.tar.gz assistant/*.deb
       - name: Install smoke
         run: |
           server="$(ls installers/out/linux/lkup-server_*_amd64.deb)"

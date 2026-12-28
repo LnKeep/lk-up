@@ -1,12 +1,13 @@
 {
   "versions": [
     {
-      "version": "Unreleased",
-      "date": null,
+      "version": "0.24.0",
+      "date": "2026-12-27",
       "items": [
         "Android: a smaller app (its code is optimised); it can be installed on tablets and Chromebooks that have no portrait screen, and the header and tabs reach the screen's edges the same way on every Android version.",
         "Fixed: a server that was installed but not set up within 30 days no longer keeps a dead first invite: at its next start it writes a new first administrator invite (shown by the installer and read by the Assistant).",
         "Fixed: **Check for updates** opens the download page on lnkeep.tech, in the web app and in the Mac app; before, it opened a page that plants could not see.",
+        "The **Updates** tab of the LineKeeper Up Assistant on Windows has **Open the download page**.",
         "Fixed: the server follows a change of network by itself: on another Wi-Fi or with a new address, the address list, the plant QR, the links in messages and the certificate are right within seconds. Before, they kept the old address until the server was restarted.",
         "LineKeeper Up runs on Linux: the same server as on the Mac and Windows, on a 64-bit Intel or AMD PC or server with Debian 12, Ubuntu 22.04 or newer. Two packages install with one `apt` command: the server, a service that starts with the PC, and the LineKeeper Up Assistant for a PC with a desktop. Other distributions with systemd get an archive with an install script. The install trusts the server's certificate on that PC, opens port 8420 when a firewall is active and shows the first administrator invite. An update keeps the data, and an uninstall never deletes it.",
         "The LineKeeper Up Assistant on Linux is the one Windows has: the lamp in the tray, the eight setup steps, people and their devices, the plant QR, backups and the folder for the automatic copies, in English and Spanish. **Read the first invite** signs it in after one system prompt. It can also stop the service and show the server's log. After a server is reinstalled on purpose with fresh data, **Forget this server…** lets the Assistant connect to the new one, and an Assistant started with an invite does it by itself. In the first minutes after the PC starts, a stopped service is explained as a server that is still starting.",
