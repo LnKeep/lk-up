@@ -9,6 +9,7 @@ import { resetSecondFactorCommand } from "./commands/resetSecondFactor.ts";
 import { restoreCommand } from "./commands/restore.ts";
 import { restoreKeysCommand } from "./commands/restoreKeys.ts";
 import { serveCommand } from "./commands/serve.ts";
+import { setupCommand } from "./commands/setup.ts";
 import { statusCommand } from "./commands/status.ts";
 import { trustCommand } from "./commands/trust.ts";
 import { versionCommand } from "./commands/versionCommand.ts";
@@ -16,6 +17,7 @@ import { versionCommand } from "./commands/versionCommand.ts";
 // Order here is display order in `lkup --help`.
 export const registry: Command[] = [
   serveCommand,
+  setupCommand,
   installServiceCommand,
   uninstallServiceCommand,
   backupCommand,

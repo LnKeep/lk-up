@@ -132,7 +132,10 @@ produce, as workflow artifacts (not yet a published release — see below):
   for `bun-linux-x64`, `bun-linux-arm64`, `bun-windows-x64` (`.exe`),
   `bun-darwin-arm64`, `bun-darwin-x64` (`CLAUDE.md`, plan 5.1, 5.3).
 - The installers built from those binaries: the Windows installer (Inno
-  Setup + WinSW), `install.sh` for Linux (systemd), and the launchd
+  Setup + WinSW), the Linux packages (`lkup-server_<v>_{amd64,arm64}.deb`,
+  `lkup-assistant_<v>_amd64.deb`, `lkup-linux-{x64,arm64}.tar.gz` with
+  `install.sh` and the unit; `.github/workflows/linux-installer.yml`,
+  install-tested on `ubuntu-latest`; contracts §197), and the launchd
   packaging for macOS (plan 5.1, 5.3).
 - The Docker image, built multi-arch (`linux/amd64`, `linux/arm64`) via
   `docker/build-push-action` with `file: installers/Dockerfile`,
@@ -159,9 +162,7 @@ manual step, done only on the owner's explicit instruction** ("делай
 релиз" / "do the release") — never automatically as a side effect of
 pushing a tag, and never inferred from context. The tag and the CI
 artifacts it produces are not, by themselves, permission to publish
-(`CLAUDE.md`, "Versioning and releases"). The repository is also private
-until the licence decision (plan 8.2), which is a separate reason not to
-publish anything publicly without being asked.
+(`CLAUDE.md`, "Versioning and releases").
 
 ## Mobile releases
 

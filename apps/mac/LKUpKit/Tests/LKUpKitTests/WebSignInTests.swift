@@ -26,4 +26,12 @@ import Testing
     @Test func trustCheckArguments() {
         #expect(TrustInstaller.verifyArguments(caCertificate: URL(fileURLWithPath: "/d/ca.crt")) == ["verify-cert", "-c", "/d/ca.crt", "-L"])
     }
+
+    @Test func openWebAppUsesTheLoopbackAddress() {
+        #expect(WebSignIn.localBase(port: 8420) == "https://127.0.0.1:8420")
+        #expect(
+            WebSignIn.url(base: WebSignIn.localBase(port: 8434), code: "ABCD-EFGH")?.absoluteString
+                == "https://127.0.0.1:8434/sign-in?code=ABCD-EFGH")
+        #expect(WebSignIn.appUrl(base: WebSignIn.localBase(port: 8434))?.host == "127.0.0.1")
+    }
 }

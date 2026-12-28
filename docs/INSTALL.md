@@ -21,13 +21,15 @@ the same LAN. Minimum OS versions and hardware are not decided yet.
 **The same server on every OS.** The server inside each installer is one program built from the same code
 for each OS, and it does the same everywhere: the same web app, the same phone protocol, the same backups
 and restore, so you may run it on whichever system suits the plant. What differs is what wraps it:
-Windows runs it as a service set up by the installer, macOS as the menu-bar app, Linux (later) as a systemd
-unit. What you notice: where the data folder is (below, per OS); how the plant's certificate authority
-gets trusted (the Windows installer and the Mac app do it for you, Firefox on any OS needs its own
-setting, see "Browsers and the `/trust` page"); and where a backup copy may go. A Windows service runs as
-Local System, which has no mapped network drive letters: use a local drive or a `\\server\share` path
-(a second drive and a network share have not been tried yet). The server is tested on Bun, the runtime it
-ships with, on Windows, and the Mac gate gets the same check; Linux has not been run yet.
+Windows runs it as a service set up by the installer, macOS as the menu-bar app, Linux as the systemd
+service of the `lkup-server` package. What you notice: where the data folder is (below, per OS); how the
+plant's certificate authority gets trusted (the Windows installer, the Mac app and the Linux package do it
+for you, Firefox on Windows and macOS needs its own setting, see "Browsers and the `/trust` page"); and
+where a backup copy may go. A Windows service runs as Local System, which has no mapped network drive
+letters: use a local drive or a `\\server\share` path (a second drive and a network share have not been
+tried yet); on Linux the service user `lkup` must be able to write the folder. The server is tested on
+Bun, the runtime it ships with, on Windows, and the Mac gate gets the same check; on Linux the packages
+are install-tested in containers (Ubuntu 22.04 and 24.04) and checked on a Debian 12 PC (contracts §197).
 
 ## Windows
 
@@ -139,10 +141,110 @@ service keeps restarting and `lkup-service.out.log` says why.
 
 ## Linux
 
-(to be written in phase 2a)
+Two packages for Debian and Ubuntu, and a tarball for every other distribution (contracts §197):
 
-Will cover: running `install.sh`, the systemd unit it installs and enables,
-and the data directory `/var/lib/lkup`. See plan 5.1, 5.3.
+| File | What it is |
+|---|---|
+| `lkup-server_<version>_amd64.deb` (`_arm64.deb`) | the server as the systemd service **lkup**; the same program as on Windows and macOS |
+| `lkup-assistant_<version>_amd64.deb` | the **LineKeeper Up Assistant**, the tray application with the eight-step setup (optional; it needs a desktop) |
+| `lkup-linux-x64.tar.gz` (`-arm64`) | the server binary, `install.sh` and the unit, for a distribution without `apt` |
+
+**You need:** a 64-bit PC or server (x86_64 or arm64) with systemd — Ubuntu 22.04 or newer, Debian 12
+or newer are what the packages are built for; an account that can `sudo`; the PC stays on while
+people use LineKeeper Up. The server needs no desktop. Any 64-bit x86 processor will do: the
+server does not need AVX2 (checked in an emulator, not on such a PC yet). (Install, update, uninstall and reinstall have been run on Debian 12,
+Ubuntu 22.04 and Ubuntu 24.04, x86_64; the arm64 packages are built but have not been run on an arm64
+computer yet.)
+
+No release has the Linux files yet. Until one does, build them from the source: the `README.md` of
+[LnKeep/lk-up](https://github.com/LnKeep/lk-up#linux-packages) has the commands.
+
+1. **Install.** In the folder with the files:
+   ```sh
+   sudo apt install ./lkup-server_<version>_amd64.deb ./lkup-assistant_<version>_amd64.deb
+   ```
+   (the server alone: only the first file; a tarball: `tar xzf lkup-linux-x64.tar.gz && cd lkup-linux-x64
+   && sudo ./install.sh --from ./lkup`). The install:
+   - puts the program in `/opt/lkup/lkup` and creates the system user `lkup` and the data folder
+     `/var/lib/lkup`, readable by that user and by root only (it holds the database and the
+     server's keys);
+   - registers and starts the systemd service **lkup**, which starts with the PC and is restarted
+     by systemd 5 seconds after a failure; its log is the journal;
+   - waits for the server, then adds its local certificate authority to this PC's **system trust
+     store** (`/usr/local/share/ca-certificates`, `update-ca-certificates`), to **Firefox's policy**
+     (`/etc/firefox/policies/policies.json`) and, when `libnss3-tools` is installed, to the NSS
+     database of the person who ran `sudo` (what Chrome, Chromium, Brave and Edge read);
+   - opens **TCP port 8420** in `ufw` when it is active (`firewalld` likewise), so phones and other
+     computers on the plant network can connect; with no active firewall nothing is opened;
+   - prints the **first administrator invite code** (`XXXX-XXXX`) once at the end. It is also in
+     `/var/lib/lkup/first-invite.txt` (root only) until it is used.
+2. **Set up the plant**, one of:
+   - **LineKeeper Up Assistant** from the application menu: its lamp sits in the tray (GNOME needs
+     the AppIndicator extension, which Ubuntu ships); press **Read the first invite** (the system
+     asks for your password once), then follow the **Setup** tab — your email and password, the
+     plant's name, a manager and a technician, the technician's phone, a first task and a backup
+     (see [First run](#first-run)).
+   - `sudo lkup setup` in a terminal: the same eight steps as prompts, with the technician's QR
+     drawn in the terminal; for a server without a desktop. `sudo lkup setup --check` only reports
+     the eight states.
+   - the web app: `https://127.0.0.1:8420/sign-in`, choose **Invite code** and type the invite.
+3. **Later**, the Assistant starts at sign-in after its first run (Settings → *Start the
+   assistant when I sign in*); its lamp is green while the server answers. The web app is
+   `https://127.0.0.1:8420/` on this PC and `https://<this PC>.local:8420/` or the LAN address from
+   other computers and phones.
+
+**Browsers on the server PC.** `curl`, Python and the Assistant trust the server at once (the system
+store); Firefox reads the policy file at its next start; Chrome and Chromium read their own database:
+the install filled it for the person who ran `sudo` when `libnss3-tools` was installed, anyone else
+runs `lkup trust install --user` once (or imports the certificate from the server's `/trust` page).
+Use `127.0.0.1`, the PC's name or its LAN address in the address bar, not `localhost` (not in the
+certificate, decision 2026-09-26). `<hostname>.local` is in the certificate; whether phones resolve
+it depends on `avahi-daemon` running on this PC (installed on desktops, `apt install avahi-daemon`
+on a server) — the LAN address always works.
+
+**Where things are**
+
+| What | Where |
+|---|---|
+| Program | `/opt/lkup/lkup` (the server and the `lkup` command line), `/opt/lkup/install-lib.sh`; the command `lkup` is `/usr/bin/lkup` (the package) or `/usr/local/bin/lkup` (`install.sh`), a link to it |
+| Service | `/usr/lib/systemd/system/lkup.service` (the package) or `/etc/systemd/system/lkup.service` (`install.sh`); settings in a drop-in: `sudo systemctl edit lkup` |
+| Data | `/var/lib/lkup`: `lkup.db`, keys and certificates, attachments, `backups/`, `first-invite.txt` |
+| Server log | the journal: `sudo journalctl -u lkup -f` |
+| The Assistant's own files | `~/.config/linekeeper-up` of each person who runs it: the pinned certificate (`trust.json`), the pairing of this PC (`station-node.json`, mode 0600), `settings.json`; `~/.config/autostart/` holds its start-at-sign-in entry |
+| `lkup setup`'s files | `~/.config/linekeeper-up/station-node.json` of the account that ran it (root's under `/root` with `sudo`) |
+
+To stop, start or restart the server: `sudo systemctl stop lkup`, `start`, `restart`; `systemctl status
+lkup` says whether it runs. Another port, an extra name for the certificate (a tailnet or DNS name)
+or a copy folder go in a drop-in:
+```
+sudo systemctl edit lkup
+    [Service]
+    Environment=LKUP_PORT=8443
+    Environment=LKUP_EXTRA_SANS=plant.example.com
+sudo systemctl restart lkup
+```
+(open the new port in the firewall; a port under 1024 also needs `AmbientCapabilities=CAP_NET_BIND_SERVICE`
+there). The unit keeps `/usr`, `/boot` and `/etc` read-only for the server (`ProtectSystem=full`): a
+backup copy folder (Settings → Server → Backup copies) goes under `/mnt`, `/media`, `/srv` or
+`/home`, on a disk or share the user `lkup` can write.
+
+**Updating.** `sudo apt install ./lkup-server_<newer>_amd64.deb` (and the Assistant's deb), or
+`sudo ./install.sh --from ./lkup` from the newer tarball: the service is stopped (the database closes
+cleanly), the program replaced and the service started; the data folder, the certificate authority
+and the trust in it stay, and phones keep working.
+
+**Uninstalling.** `sudo apt remove lkup-server lkup-assistant` (or `sudo ./install.sh --uninstall`):
+the service, the program, the trust anchor, the Firefox policy entry and the firewall rule go; the
+data folder `/var/lib/lkup` and the user `lkup` are **kept** — installing again uses them, so it is
+the same server with the same data and phones reconnect. `apt purge` keeps the data too; to remove
+everything, after the uninstall: `sudo rm -rf /var/lib/lkup && sudo userdel lkup` (back it up first
+if you might need the data). Each person's own files (`~/.config/linekeeper-up`, Chrome's database
+entry: `lkup trust uninstall --user` while the program is still installed) stay as well.
+
+**For IT: silent install.** `sudo DEBIAN_FRONTEND=noninteractive apt install -y ./lkup-server_<version>_amd64.deb`
+runs without questions; the invite is in `first-invite.txt` and `sudo lkup setup --check` reports the
+eight states (exit 0 when every step is done). `install.sh` exits `0` when the server answered within
+60 seconds and `10` when it was installed but did not answer (see the journal).
 
 ## macOS
 
@@ -191,12 +293,28 @@ binary and restarts the service. Backups: **Backup now** writes a snapshot to
 
 ## Docker
 
-(to be written in phase 2a)
+The tag pipeline builds the image `lkup:<tag>` for `linux/amd64` and `linux/arm64` from
+`installers/Dockerfile` and keeps it as a workflow artifact; it is not pushed to a registry (see
+`docs/RELEASE.md`). On a host with Docker, load it and run the server with its data on a volume:
 
-Will cover: pulling or loading the CI-built image (built by the release
-workflow, not built locally — see `docs/RELEASE.md`), the `/data` volume
-that holds the data directory, and the exposed port `8420`. See plan 5.1,
-5.3, and `CLAUDE.md`'s "Installers (track F) and CI (track A)" contract.
+```sh
+docker run -d --name lkup --restart unless-stopped \
+  -p 8420:8420 \
+  -v lkup-data:/data \
+  -e LKUP_EXTRA_SANS=192.168.1.20 \
+  lkup:v<version>
+docker logs lkup | grep "first admin invite"
+```
+
+`/data` is the data directory (`LKUP_DATA_DIR`); the container runs as the user `lkup` inside. The
+certificate the server issues names the container's own addresses, so `LKUP_EXTRA_SANS` must carry
+the **host's** LAN address or name (comma-separated when several; contracts §51), or phones and
+browsers see a name mismatch. The first invite is in the log and in `first-invite.txt` on the volume
+(`docker exec lkup cat /data/first-invite.txt`). Trust on the host's browsers: the `/trust` page
+of the running server, or `docker cp lkup:/data/ca.crt .` and the OS's own steps. Backups: the
+nightly snapshots live on the volume under `/data/backups`; a copy folder (Settings → Server) must be
+a second mounted volume. Updating: stop and remove the container, run the newer image with the same
+volume. Not checked yet on a real Docker host (the image is only built in CI).
 
 ## Portable mode
 
@@ -413,7 +531,8 @@ bundle for plants with no internet access on the server. See plan 5.3.
 
 ## Uninstall
 
-Windows: see **Uninstalling** under [Windows](#windows) (the data folder is kept). The other
+Windows: see **Uninstalling** under [Windows](#windows); Linux: **Uninstalling** under
+[Linux](#linux) — on both the data folder is kept and never deleted by an uninstall. The other
 platforms: (to be written in phase 2a)
 
 Will cover: removing the installed service, what is and is not deleted

@@ -43,6 +43,11 @@ export interface CliIo {
    */
   readSecret?: (prompt: string) => Promise<string | null>;
   /**
+   * Reads one line from the terminal, echoed (`lkup setup`, contracts §197); null when the person
+   * cancelled (Ctrl-C, Ctrl-D). Absent when there is no terminal: the wizard then only reports.
+   */
+  readLine?: (prompt: string) => Promise<string | null>;
+  /**
    * The process's standard input as chunks of bytes, for the commands that speak on it (`lkup mcp`,
    * contracts §123.9). Absent when the host has none; `bin.ts` and the server binary pass `process.stdin`.
    */

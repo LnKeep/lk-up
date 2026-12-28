@@ -1,0 +1,52 @@
+[package]
+name = "lkup-assistant"
+version = "0.1.0"
+description = "LineKeeper Up Assistant for Linux: the tray app with the setup assistant (contracts §197)"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+# Tauri's layout: the application is a library (`lkup_assistant_lib`) with a thin `main.rs`.
+[lib]
+name = "lkup_assistant_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# The app trusts the plant CA it pinned on the first run and nothing else (contracts §129, decision 3):
+# rustls with that one root, no system roots (`rustls-tls-manual-roots`). Step 2 asks the other
+# question, "does this PC's system store trust the server?", through a second client on the native
+# roots (`rustls-tls-native-roots`: /etc/ssl/certs, what update-ca-certificates writes).
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-manual-roots", "rustls-tls-native-roots"] }
+tokio = { version = "1", features = ["time", "sync"] }
+# The CA's SPKI fingerprint (`sha256:<base64>`, what `/api/health` reports and the phones pin).
+x509-parser = "0.17"
+sha2 = "0.10"
+base64 = "0.22"
+# The station node (contracts §129, "Pairing and session"): an Ed25519 key and a ULID node id, the
+# bearer token beside them, in a 0600 file of this account (`store.rs`).
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+ulid = "1"
+# "Open web app (signed in)" opens the browser (decision: the app hands out links, never embeds the web).
+tauri-plugin-opener = "2"
+# Start at sign-in (the XDG autostart entry); driven from Rust commands only, no JS package (`autostart.rs`).
+tauri-plugin-autostart = "2"
+# One assistant per person: a second launch (the app menu) shows the window of the one that runs
+# and hands it the invite instead of adding a second tray icon.
+tauri-plugin-single-instance = "2"
+# The folder chooser of Setup step 8 and the Overview ("Choose folder…"): the official dialog plugin,
+# opened from the window (`@tauri-apps/plugin-dialog`, permission `dialog:default`).
+tauri-plugin-dialog = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

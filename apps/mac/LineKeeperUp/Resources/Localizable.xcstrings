@@ -1767,6 +1767,16 @@
         }
       }
     },
+    "Open the download page": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir la página de descarga"
+          }
+        }
+      }
+    },
     "Open the saved file, then install it in System Settings → Privacy & Security → Profiles.": {
       "localizations": {
         "es": {
@@ -2023,16 +2033,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actualizar"
-          }
-        }
-      }
-    },
-    "Releases on GitHub": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versiones en GitHub"
           }
         }
       }
@@ -2773,6 +2773,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "El servidor aún no ha arrancado"
+          }
+        }
+      }
+    },
+    "The server is not answering yet. Try again in a moment.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor aún no responde. Inténtelo de nuevo en un momento."
           }
         }
       }

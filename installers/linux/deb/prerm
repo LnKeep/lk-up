@@ -1,0 +1,22 @@
+#!/bin/bash
+# lkup-server prerm (contracts §197): stop the service before the binary is replaced (upgrade) or
+# removed. A stop is SIGTERM: the server closes its database cleanly (contracts §128.4). On a remove
+# the trust anchor and the firewall rule go too, while the binary is still there to do it.
+set -e
+export LKUP_INSTALL_QUIET=1
+# shellcheck source=installers/linux/install-lib.sh
+source /opt/lkup/install-lib.sh
+
+if lkup_has_systemd; then
+    systemctl stop "$LKUP_SERVICE" >/dev/null 2>&1 || true
+fi
+case "${1:-}" in
+    remove)
+        if lkup_has_systemd; then
+            systemctl disable "$LKUP_SERVICE" >/dev/null 2>&1 || true
+        fi
+        [[ -x "$LKUP_BIN" ]] && lkup_untrust
+        lkup_firewall_delete
+        ;;
+esac
+exit 0

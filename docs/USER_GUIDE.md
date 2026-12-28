@@ -1,7 +1,7 @@
 # LK Up — User Manual
 
 This is the manual for [LineKeeper Up](/up) (LK Up), a free maintenance management system
-(CMMS) that runs on one Mac or Windows PC in your plant. Technicians use it on their phones,
+(CMMS) that runs on one Mac, Windows or Linux PC in your plant. Technicians use it on their phones,
 managers in a browser; the phones keep working when the network drops and sync later. It covers
 getting the server installed and the phones connected, then every part of the system: problem
 reports, work orders, machines and labels, preventive maintenance, parts and purchasing,
@@ -56,24 +56,28 @@ screen, in English or Spanish, offline too. This manual is the long form of thos
 ## 1. Get LK Up — download, install, first run
 
 LK Up is one program per plant. Pick the computer that will stay on in the plant: a Mac
-(macOS 14 or later, Apple silicon or Intel) or a Windows PC (Windows 10 or 11, 64-bit, or
-Windows Server 2016 or later, with an administrator account for the installation). Everything
-else — phones, tablets, other computers — connects to it over the plant network.
+(macOS 14 or later, Apple silicon or Intel), a Windows PC (Windows 10 or 11, 64-bit, or
+Windows Server 2016 or later, with an administrator account for the installation) or a Linux PC
+or server (64-bit Intel or AMD processor, Debian 12 or Ubuntu 22.04 or later, with an account that can use `sudo`).
+Everything else — phones, tablets, other computers — connects to it over the plant network.
 
 ### Download
 
-Both downloads are free and on the [LK Up page](/up#download), with the version, the date and a
+The downloads are free and on the [LK Up page](/up#download), with the version, the date and a
 checksum next to each button.
 
 - **Mac:** a disk image. It is signed with an Apple Developer ID and notarized by Apple, so it
   opens with a double-click. It is not in the Mac App Store.
 - **Windows:** an installer, code-signed by LineKeeper LLC. Windows SmartScreen may still warn
   the first time (see below).
+- **Linux:** two packages for Debian and Ubuntu, the server and the LineKeeper Up Assistant (the
+  tray program, for a PC with a desktop), and an archive with an install script for other
+  distributions with systemd.
 - **Phones and tablets:** the free LineKeeper Up app, on the [App Store](https://apps.apple.com/us/app/linekeeper-up/id6815968506) for iPhone and
   iPad and on [Google Play](https://play.google.com/store/apps/details?id=net.linekeeper.up) for Android phones and tablets.
   You scan the plant QR once and the app keeps a copy of the plant, so it works offline. The web
   app still works in the browser of any phone or tablet on the plant network, with nothing to
-  install. A Linux server is in preparation.
+  install.
 
 ### Install on a Mac
 
@@ -109,15 +113,42 @@ the background; **Stop server and quit** stops it too.
    (**Start the assistant when I sign in to Windows** in its **Settings** tab turns that off). The
    web app is also in the Start menu as **LineKeeper Up**.
 
+### Install on Linux
+
+1. Download the server package and, for a PC with a desktop, the Assistant package. Open a
+   terminal in the folder with the files and install them (put the version you downloaded in place
+   of `<version>`):
+
+   `sudo apt install ./lkup-server_<version>_amd64.deb ./lkup-assistant_<version>_amd64.deb`
+
+   For a server without a desktop, install only the first file.
+2. The server is installed as the systemd service **lkup**, which starts with the PC. The install
+   adds the server's certificate to this PC's system store and to Firefox, and to Chrome when
+   `libnss3-tools` is installed; opens port 8420 when the ufw or firewalld firewall is active; and
+   prints your **first administrator invite code** at the end.
+3. Open the **LineKeeper Up Assistant** from the application menu and press **Read the first
+   invite**. The system asks for your password once, and the Assistant signs in by itself. Its
+   **Setup** tab is the next section. On GNOME the lamp in the tray needs the AppIndicator
+   extension, which Ubuntu has.
+4. With no desktop, run `sudo lkup setup` in a terminal: the same eight steps as questions, with the
+   technician's QR code drawn in the terminal. `sudo lkup setup --check` only shows which steps are
+   done.
+
+On another distribution with systemd, unpack the archive and run `sudo ./install.sh --from ./lkup` in
+its folder: it installs the same server, and `sudo lkup setup` sets it up.
+
+After its first run the Assistant starts when you sign in (**Start the assistant when I sign in** in
+its **Settings** tab turns that off). Its lamp is green while the server answers.
+
 ### First run — the eight steps
 
-The Mac app's **Setup** tab and the Windows Assistant's **Setup** tab are the same eight steps.
+The **Setup** tab of the Mac app and of the Assistant on Windows and Linux has the same eight steps.
 Each one turns green once the server confirms it; you can close the window and come back.
 
 1. **Server** — the server on this computer is running.
 2. **Certificate** — **Trust in this computer's browsers**, so the web app opens without a
-   warning here. The Mac asks for your login password once; on Windows the installer already did
-   this.
+   warning here. The Mac asks for your login password once; on Windows and Linux the installation
+   already did this.
 3. **Administrator** — your name, your email and a **password**. From here on you sign in with
    them from any computer on the plant network.
 4. **Plant** — the organization's name and its first site.
@@ -126,8 +157,8 @@ Each one turns green once the server confirms it; you can close the window and c
    connected and signed in (chapter 2 has the details and the browser way).
 7. **First task** — a work order for the technician. When they start it and mark it done on the
    phone, the line turns green: the whole path works.
-8. **Backup & finish** — a first backup. On Windows the Assistant also picks a folder for the
-   automatic backup copies (another disk or a network path).
+8. **Backup & finish** — a first backup. On Windows and Linux the Assistant also picks a folder for
+   the automatic backup copies (another disk or a network folder).
 
 **Open web app** opens the browser already signed in, on the dashboard. Until you press
 **Finish**, the dashboard's **First steps** card points back to the steps still open. After it,
@@ -139,7 +170,7 @@ spreadsheet (chapters 7 and 9), and print the labels.
 ## 2. Connect phones and browsers
 
 Everything that is not the server reaches it over the plant network, by the server's address.
-The addresses are in the Mac app's menu, under **Addresses** in the Windows Assistant's
+The addresses are in the Mac app's menu, under **Addresses** in the Assistant's
 **Overview** tab, and in **Settings → Server** in the web app.
 
 ### A phone or tablet: the app or the web app
@@ -1020,8 +1051,8 @@ Managers and administrators keep these lists under **Settings**; the forms offer
 ## 17. The server — backups, updates, addresses
 
 **Settings → Server** in the web app is where the plant's data lives; only administrators open
-it. The Mac app's menu and window and the Windows Assistant show the same things on the server
-computer itself.
+it. The Mac app's menu and window and the Assistant on Windows and Linux show the same things on
+the server computer itself.
 
 ### Addresses and trust
 
@@ -1035,9 +1066,11 @@ server computer, then add that name here.
 ### Backups
 
 - The server takes a snapshot every night at 02:00 and keeps the newest 14; **Backup now** takes
-  one at any time (the Mac app's menu and the Windows Assistant have the same button).
-- **Backup copies** go to a folder on another disk or a network path: set it here on Windows, or
-  in the Mac app's own settings.
+  one at any time (the Mac app's menu and the Assistant have the same button).
+- **Backup copies** go to a folder on another disk or a network path: set it here on Windows and
+  Linux, or in the Mac app's own settings. On Linux the server runs under its own account, `lkup`,
+  and that account must be able to write to the folder; `sudo install -d -o lkup -g lkup
+  /srv/lkup-backups` makes one that works. A network folder must be mounted first.
 - **Save recovery keys…** writes the server's keys to a file locked with a passphrase. Keep that
   file away from the server computer: with it, a restored server stays trusted by every phone,
   and people's two-step sign-in keeps working.
@@ -1054,6 +1087,8 @@ phone's trust:
   server and restarts it.
 - **Windows:** run the newer installer. It stops the service, replaces the program and starts it
   again.
+- **Linux:** install the newer packages the same way as the first time. The service is stopped,
+  replaced and started again.
 - **Phones:** the web app follows the server; after an update, reload it once.
 
 After an update, the app shows an **Updated to** banner with a link to **What's new**. **Feature
@@ -1063,8 +1098,8 @@ release each item is planned for.
 ### If the port is taken
 
 On a Mac, the menu says what holds the port — another program, or another LineKeeper Up server —
-and offers **Change port…**. On Windows the service keeps restarting until the port is free, so
-close the program that holds it. **Server port** in the Assistant's **Settings** tab only tells the
+and offers **Change port…**. On Windows and Linux the service keeps restarting until the port is
+free, so close the program that holds it. **Server port** in the Assistant's **Settings** tab only tells the
 Assistant where to ask: change it only when the service listens on a port other than 8420.
 
 ### Uninstalling
@@ -1075,6 +1110,8 @@ Assistant where to ask: change it only when the service listens on a port other 
   service, the firewall rule, the certificate trust and the program; the data folder is **kept**,
   so installing again gives the same server with the same data and the phones reconnect. Delete
   the data folder yourself to remove everything (back it up first).
+- **Linux:** `sudo apt remove lkup-server lkup-assistant` (or `sudo ./install.sh --uninstall` for the
+  archive). It removes the same things and **keeps** the data folder, `/var/lib/lkup`.
 
 ---
 

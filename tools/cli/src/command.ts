@@ -1,4 +1,6 @@
 import type { CliIo } from "./io.ts";
+import type { SetupClient } from "./setup/client.ts";
+import type { SetupStep } from "./setup/progress.ts";
 
 /**
  * What the host of the CLI provides (docs/PHASE1_CONTRACTS.md §14). The server binary embeds
@@ -24,6 +26,27 @@ export interface CliOptions {
   demo?: (request: DemoRequest, io: CliIo) => Promise<number>;
   /** `lkup reset-second-factor` (contracts §121.9): only the server binary carries it. */
   resetSecondFactor?: (request: ResetSecondFactorRequest, io: CliIo) => Promise<number>;
+  /**
+   * `lkup setup` (contracts §197): the client the wizard talks to the server through, built by the
+   * server binary (`apps/server/src/setup-cli.ts`: HTTPS with the data directory's CA, the station
+   * node's key and token, the QR). A number is an exit code: the client could not be built (no CA,
+   * no data directory) and the reason was printed.
+   */
+  setupClient?: (request: SetupRequest, io: CliIo) => Promise<SetupClient | number>;
+}
+
+/** What `lkup setup` hands the server binary. */
+export interface SetupRequest {
+  /** `--url`; default `https://127.0.0.1:8420`. */
+  url?: string;
+  /** `--data-dir`; else `LKUP_DATA_DIR`, else the installed server's. */
+  dataDir?: string;
+  /** `--invite XXXX-XXXX`, when the first invite is not readable here. */
+  invite?: string;
+  /** `--check`: print the eight states and exit (0 when all done). */
+  check: boolean;
+  /** `--step <name>`: start at this step instead of the first open one. */
+  step?: SetupStep;
 }
 
 /** What `lkup reset-second-factor` hands the server binary. */

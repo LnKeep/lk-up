@@ -93,6 +93,7 @@ import {
   getInvite,
   getNodeRow,
   getSessionByHash,
+  type InviteRow,
   insertInvite,
   insertNodeRow,
   insertSession,
@@ -492,7 +493,7 @@ export class SyncRuntime {
   /** Contracts §35, decision 3: the one storeroom of every site, created by the server. */
   private readonly storeroomTask: StoreroomKeeper;
   /** Contracts §32: where links point when the org has no `settings.link_url`. */
-  readonly automaticLinkUrl: string | null;
+  automaticLinkUrl: string | null;
   /** True while `restore` swaps the database; requests get 503. */
   restoring = false;
 
@@ -1540,6 +1541,8 @@ export class SyncRuntime {
         const code = normalizeInviteCode(readFileSync(firstInvitePath, "utf8"));
         const invite = code ? getInvite(this.database, await inviteCodeHash(code)) : undefined;
         if (!invite || invite.used_at !== null) rmSync(firstInvitePath, { force: true });
+        else if (invite.expires_at <= this.now())
+          await this.renewFirstInvite(invite, firstInvitePath);
       }
       return;
     }
@@ -2132,6 +2135,31 @@ export class SyncRuntime {
   /** Contracts §108.7: the audit events of a period (null = open), oldest first. */
   auditBetween(from: number | null, to: number | null): AuditEvent[] {
     return auditBetween(this.auditDb, from, to);
+  }
+
+  /**
+   * Contracts §198: the first invite ran out (30 days) before anyone used it, and nobody has ever
+   * paired or signed in as its person: without a new one the plant is locked out of its own
+   * server. At a start the server replaces it — a new code for the same person, the expired row
+   * deleted, the file rewritten (0600) and the code logged as at the first run. A person with a
+   * device keeps the file's old code untouched: an administrator makes invites in the app.
+   */
+  private async renewFirstInvite(expired: InviteRow, path: string): Promise<void> {
+    const paired = this.database.get<{ n: number }>(
+      "SELECT count(*) AS n FROM node WHERE person_id = $p",
+      { p: expired.person_id },
+    );
+    if ((paired?.n ?? 0) > 0) return;
+    const invite = await this.createInvite(expired.person_id, FIRST_INVITE_TTL_MS);
+    this.database.run("DELETE FROM invite WHERE code_hash = $h", { h: expired.code_hash });
+    writeFileSync(path, `${invite.code}\n`, { mode: 0o600 });
+    try {
+      chmodSync(path, 0o600);
+    } catch {
+      // Windows has no POSIX modes.
+    }
+    this.logFn("the first admin invite expired unused: a new one replaces it");
+    this.logFn(`first admin invite: ${invite.code}`);
   }
 
   private forgetFirstInvite(usedCode: string): void {

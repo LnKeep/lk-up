@@ -88,7 +88,7 @@ struct OverviewView: View {
                     Label("Open web app", systemImage: "safari")
                 }
                 .buttonStyle(.borderedProminent)
-                .disabled(model.primaryAddress == nil || !model.state.isRunning)
+                .disabled(!model.state.isRunning)
                 .help(Text("Opens the web app in your browser and signs you in as the administrator."))
             }
         } header: {

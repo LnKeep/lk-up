@@ -26,7 +26,9 @@ import {
 } from "./shared.tsx";
 
 const HEALTH_POLL_MS = 5_000;
-const RELEASES_URL = "https://github.com/zritel17/linekeeper-up/releases";
+// Where new versions are published: the site's download section. The source repository is private, so its
+// releases page answers 404 to a plant.
+const DOWNLOAD_URL = "https://lnkeep.tech/up#download";
 
 export function ServerPage() {
   return (
@@ -415,7 +417,7 @@ function ServerScreen() {
         <div className="settings__form-actions">
           <a
             className="ui-btn ui-btn--secondary"
-            href={RELEASES_URL}
+            href={DOWNLOAD_URL}
             target="_blank"
             rel="noreferrer"
           >

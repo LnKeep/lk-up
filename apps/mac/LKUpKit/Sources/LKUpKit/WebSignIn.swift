@@ -19,6 +19,13 @@ public enum WebSignIn {
         return components.url
     }
 
+    /// The base "Open web app" uses: this Mac's loopback address. It is always in the server's
+    /// certificate and is there whatever the network is, while the first LAN address may belong to a
+    /// VPN tunnel or be one the Mac no longer has.
+    public static func localBase(port: Int) -> String {
+        "https://127.0.0.1:\(port)"
+    }
+
     /// The plain web app address, for a browser that is already signed in.
     public static func appUrl(base: String) -> URL? {
         guard let components = URLComponents(string: base.trimmingCharacters(in: .whitespacesAndNewlines)),

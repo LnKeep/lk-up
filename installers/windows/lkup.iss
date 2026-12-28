@@ -51,7 +51,7 @@
 #define AssistantName "LineKeeper Up Assistant"
 #define AssistantFileName "LineKeeper Up Assistant.exe"
 #define AppPublisher "LineKeeper"
-#define AppUrl "https://github.com/zritel17/linekeeper-up"
+#define AppUrl "https://lnkeep.tech/up"
 #define ServiceId "lkup"
 #define ServiceExeName "lkup-service.exe"
 #define ServiceXmlName "lkup-service.xml"

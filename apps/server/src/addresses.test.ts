@@ -191,4 +191,72 @@ describe("createAddressBook (contracts §51)", () => {
       value: "cmms.plant.lan",
     });
   });
+
+  it("follows the computer's new address: the old one leaves, the extra names and the CA stay (contracts §200)", async () => {
+    const dir = tempDir();
+    const { boot } = await open(dir, ["host.docker.internal"]);
+    const caBefore = readFileSync(join(dir, FILES.caCert), "utf8");
+    const applied: TlsMaterial[] = [];
+    const book = createAddressBook({
+      dataDir: dir,
+      instanceId: boot.instanceId,
+      hostname: HOST,
+      lanIps: LAN,
+      initial: boot,
+      applyTls: async (tls) => {
+        applied.push(tls);
+      },
+    });
+    await book.setExtraSans(["cmms.plant.lan"]);
+
+    const moved = await book.setLanIps(["10.0.0.7"]);
+    expect(moved.certificate_pending).toBe(false);
+    const values = moved.san.map((e) => e.value);
+    expect(values).toEqual(
+      expect.arrayContaining(["10.0.0.7", "127.0.0.1", HOST, "cmms.plant.lan"]),
+    );
+    expect(values).toContain("host.docker.internal");
+    expect(values).not.toContain("192.168.1.20");
+    expect(moved.extra_sans).toEqual(["cmms.plant.lan"]);
+    expect(applied).toHaveLength(2);
+    expect(readSan(readFileSync(join(dir, FILES.serverCert), "utf8"))).toEqual(moved.san);
+    expect(readFileSync(join(dir, FILES.caCert), "utf8")).toBe(caBefore);
+
+    // The same addresses again: nothing reissued. A later setting keeps the new address.
+    await book.setLanIps(["10.0.0.7"]);
+    expect(applied).toHaveLength(2);
+    await book.setExtraSans([]);
+    await book.setLanIps(["10.0.0.7"]);
+    expect(book.readout().san.map((e) => e.value)).toContain("10.0.0.7");
+    expect(book.readout().san.map((e) => e.value)).not.toContain("cmms.plant.lan");
+  });
+
+  it("never swaps the listener twice at once", async () => {
+    const dir = tempDir();
+    const { boot } = await open(dir);
+    let running = 0;
+    let most = 0;
+    const book = createAddressBook({
+      dataDir: dir,
+      instanceId: boot.instanceId,
+      hostname: HOST,
+      lanIps: LAN,
+      initial: boot,
+      applyTls: async () => {
+        running += 1;
+        most = Math.max(most, running);
+        await new Promise((resolve) => setTimeout(resolve, 20));
+        running -= 1;
+      },
+    });
+    await Promise.all([
+      book.setExtraSans(["cmms.plant.lan"]),
+      book.setLanIps(["10.0.0.7"]),
+      book.setLanIps(["10.0.0.8"]),
+    ]);
+    expect(most).toBe(1);
+    expect(book.readout().san.map((e) => e.value)).toEqual(
+      expect.arrayContaining(["10.0.0.8", "cmms.plant.lan"]),
+    );
+  });
 });

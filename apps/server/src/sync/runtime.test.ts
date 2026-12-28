@@ -106,6 +106,31 @@ describe("first run", () => {
     expect(existsSync(join(first.dir, "first-invite.txt"))).toBe(false);
   });
 
+  it("replaces an expired first invite at a start while nobody has paired (contracts §198)", async () => {
+    const s = await server();
+    const file = join(s.dir, "first-invite.txt");
+    // 29 days: still the same code after a restart
+    s.clock.advance(29 * 24 * 60 * 60 * 1000);
+    const early = await s.reopen();
+    servers.push(early);
+    expect(readFileSync(file, "utf8").trim()).toBe(FIRST_INVITE);
+    // 31 days: the old code is refused, a restart writes a new one that pairs
+    early.clock.advance(2 * 24 * 60 * 60 * 1000);
+    const late = await early.reopen();
+    servers.push(late);
+    const renewed = readFileSync(file, "utf8").trim();
+    expect(renewed).not.toBe(FIRST_INVITE);
+    expect(late.logs).toContain(`first admin invite: ${renewed}`);
+    if (process.platform !== "win32") {
+      expect((statSync(file).mode & 0o777).toString(8)).toBe("600");
+    }
+    expect(late.runtime.db.get<{ n: number }>("SELECT count(*) AS n FROM invite")?.n).toBe(1);
+    expect(late.runtime.authority.seq_high).toBe(5);
+    await expect(pairClient(late, FIRST_INVITE)).rejects.toThrow();
+    await pairClient(late, renewed);
+    expect(existsSync(file)).toBe(false);
+  });
+
   it("imports the epoch of a phase-0 config.json once", async () => {
     const legacy = "01ARZ3NDEKTSV4RRFFQ69G5FAW";
     const s = await server({ legacyEpoch: legacy });

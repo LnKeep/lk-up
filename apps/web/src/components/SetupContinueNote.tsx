@@ -16,9 +16,8 @@ type Platform = string | null;
 
 let cached: Platform = null;
 
-/** Where the installation guide lives; the repository is private until plan 8.2. */
-export const INSTALL_GUIDE_URL =
-  "https://github.com/zritel17/linekeeper-up/blob/main/docs/INSTALL.md";
+/** Where the installation guide lives: the public repository (this one is private, a 404 for a plant). */
+export const INSTALL_GUIDE_URL = "https://github.com/LnKeep/lk-up/blob/main/docs/INSTALL.md";
 
 /** The server's platform from `GET /api/admin/server`, remembered for the app's lifetime. */
 export function useServerPlatform(): Platform {

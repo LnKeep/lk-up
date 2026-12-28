@@ -144,6 +144,15 @@ jobs:
     with:
       version: ${{ needs.check-version.outputs.version }}
 
+  # lkup-server_<version>_{amd64,arm64}.deb, the tarballs and the Assistant's deb around the Linux binaries
+  # of `build`, install-tested on ubuntu-latest (contracts §197).
+  linux-installer:
+    name: linux packages
+    needs: [check-version, build]
+    uses: ./.github/workflows/linux-installer.yml
+    with:
+      version: ${{ needs.check-version.outputs.version }}
+
   mac-app:
     name: mac app (.dmg)
     needs: build

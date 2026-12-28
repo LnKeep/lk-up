@@ -1,0 +1,18 @@
+#!/bin/bash
+# lkup-server postrm (contracts §197). An uninstall never deletes plant data: `remove` and `purge`
+# alike keep /var/lib/lkup and the user lkup, and say how to delete them by hand. The library is gone
+# with the package by now, so this script stands alone.
+set -e
+DATA_DIR=/var/lib/lkup
+case "${1:-}" in
+    remove|purge)
+        if [ -d /run/systemd/system ]; then
+            systemctl daemon-reload >/dev/null 2>&1 || true
+        fi
+        echo "LineKeeper Up: the service and the program are removed."
+        echo "  Data directory kept: ${DATA_DIR} (the plant's database, attachments, keys and backups)"
+        echo "  System user kept: lkup"
+        echo "  To remove them too (irreversible): sudo rm -rf ${DATA_DIR} && sudo userdel lkup"
+        ;;
+esac
+exit 0

@@ -436,6 +436,7 @@ describe("trust (contracts §51)", () => {
     const code = await runCli(["trust"], io);
     expect(code).toBe(2);
     expect(stderr()).toContain("sub-action");
+    expect(stderr()).toContain("'uninstall'");
   });
 
   it("rejects an unknown sub-action", async () => {
@@ -565,32 +566,44 @@ describe("trust (contracts §51)", () => {
   it("install on Linux: update-ca-certificates, else update-ca-trust, else trust anchor, else the manual steps", async () => {
     const dir = dataDir();
     const ca = join(dir, "ca.crt");
+    // The Firefox policy (contracts §197) is written under the temporary directory, never /etc.
+    const policy = join(dir, "policies.json");
+    const env = { LKUP_FIREFOX_POLICY: policy };
     const debian = fakeRunner(tools(["update-ca-certificates"]));
-    const deb = makeIo({ platform: "linux", run: debian.run, uid: 1000 });
+    const deb = makeIo({ platform: "linux", run: debian.run, uid: 1000, env });
     expect(await runCli(["trust", "install", "--data-dir", dir], deb.io)).toBe(0);
-    expect(debian.calls.filter((c) => c[0] !== "sh")).toEqual([
-      ["sudo", "cp", ca, "/usr/local/share/ca-certificates/lkup-ca.crt"],
+    const debCalls = debian.calls.filter((c) => c[0] !== "sh");
+    expect(debCalls.slice(0, 2)).toEqual([
+      ["sudo", "install", "-m", "0644", ca, "/usr/local/share/ca-certificates/lkup-ca.crt"],
       ["sudo", "update-ca-certificates"],
     ]);
+    // Not root: the policy goes through `sudo mkdir -p` and `sudo cp <temporary copy> <policy>`.
+    expect(debCalls[2]).toEqual(["sudo", "mkdir", "-p", dir]);
+    expect(debCalls[3]?.slice(0, 2)).toEqual(["sudo", "cp"]);
+    expect(debCalls[3]?.[3]).toBe(policy);
     expect(deb.stdout()).toContain("update-ca-certificates");
 
     const rhel = fakeRunner(tools(["update-ca-trust"]));
-    const fedora = makeIo({ platform: "linux", run: rhel.run, uid: 0 });
+    const fedora = makeIo({ platform: "linux", run: rhel.run, uid: 0, env });
     expect(await runCli(["trust", "install", "--data-dir", dir], fedora.io)).toBe(0);
     expect(rhel.calls.filter((c) => c[0] !== "sh")).toEqual([
-      ["cp", ca, "/etc/pki/ca-trust/source/anchors/lkup-ca.crt"],
+      ["install", "-m", "0644", ca, "/etc/pki/ca-trust/source/anchors/lkup-ca.crt"],
       ["update-ca-trust"],
+    ]);
+    // Root writes the policy itself.
+    expect(JSON.parse(readFileSync(policy, "utf8")).policies.Certificates.Install).toEqual([
+      "/etc/pki/ca-trust/source/anchors/lkup-ca.crt",
     ]);
 
     const p11 = fakeRunner(tools(["trust"]));
-    const arch = makeIo({ platform: "linux", run: p11.run, uid: 1000 });
+    const arch = makeIo({ platform: "linux", run: p11.run, uid: 1000, env });
     expect(await runCli(["trust", "install", "--data-dir", dir], arch.io)).toBe(0);
     expect(p11.calls.filter((c) => c[0] !== "sh")).toEqual([
       ["sudo", "trust", "anchor", "--store", ca],
     ]);
 
     const bare = fakeRunner(tools([]));
-    const none = makeIo({ platform: "linux", run: bare.run, uid: 1000 });
+    const none = makeIo({ platform: "linux", run: bare.run, uid: 1000, env });
     expect(await runCli(["trust", "install", "--data-dir", dir], none.io)).toBe(1);
     expect(none.stderr()).toContain("no known trust tool found");
     expect(none.stderr()).toContain(ca);
@@ -601,7 +614,7 @@ describe("trust (contracts §51)", () => {
         ? { code: 2, stderr: "rehash: failed" }
         : tools(["update-ca-certificates"])(command, args),
     );
-    const fail = makeIo({ platform: "linux", run: broken.run, uid: 1000 });
+    const fail = makeIo({ platform: "linux", run: broken.run, uid: 1000, env });
     expect(await runCli(["trust", "install", "--data-dir", dir], fail.io)).toBe(1);
     expect(fail.stderr()).toContain("update-ca-certificates failed (rehash: failed)");
   });
@@ -624,6 +637,7 @@ describe("trust (contracts §51)", () => {
     expect(stdout()).toContain("security add-trusted-cert");
     expect(stdout()).toContain("update-ca-certificates");
     expect(stdout()).toContain("trust anchor --store");
+    expect(stdout()).toContain("--user (Linux)");
     expect(runner.calls).toEqual([]);
   });
 });

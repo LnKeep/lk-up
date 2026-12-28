@@ -22,7 +22,7 @@ export interface WaitForLanAddressOptions {
  * 169.254.0.0/16: what an adapter that has not got an address from DHCP yet shows. It is not an
  * address a phone can use, so it does not end the wait.
  */
-function isLinkLocal(address: string): boolean {
+export function isLinkLocal(address: string): boolean {
   return address.startsWith("169.254.");
 }
 

@@ -23,12 +23,12 @@ export function outfileFor(target: Target): string {
   return join(DIST_DIR, `lkup-server-${target}${ext}`);
 }
 
-// What `bun build --compile` is asked for. The Windows server is the baseline build: Bun's default
-// x64 runtime needs AVX2 and exits with an illegal instruction on older processors (plant PCs and
-// laptops that stayed on Windows 10), so the service would never start there. The file and artifact
-// names keep the plain target name.
+// What `bun build --compile` is asked for. The Windows and Linux x64 servers are baseline builds: Bun's
+// default x64 runtime needs AVX2 and exits with an illegal instruction on older processors (plant PCs and
+// laptops that stayed on Windows 10, or got Linux instead), so the service would never start there. The
+// file and artifact names keep the plain target name.
 export function compileTargetFor(target: Target): string {
-  return target === "bun-windows-x64" ? "bun-windows-x64-baseline" : target;
+  return target === "bun-windows-x64" || target === "bun-linux-x64" ? `${target}-baseline` : target;
 }
 
 function parseTargets(argv: readonly string[]): Target[] {

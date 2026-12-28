@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "LineKeeper Up Assistant",
+  "version": "0.1.0",
+  "identifier": "net.linekeeper.up.assistant",
+  "mainBinaryName": "lkup-assistant",
+  "build": {
+    "beforeDevCommand": "bun run dev",
+    "devUrl": "http://localhost:5175",
+    "beforeBuildCommand": "bun run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "LineKeeper Up Assistant",
+        "width": 880,
+        "height": 660,
+        "minWidth": 720,
+        "minHeight": 520,
+        "resizable": true,
+        "center": true,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb"],
+    "category": "Utility",
+    "shortDescription": "The tray lamp and the first setup of the LineKeeper Up server on this PC",
+    "longDescription": "LineKeeper Up Assistant shows whether the plant's LineKeeper Up server answers, walks through the first setup in eight steps (the service, the certificate, the administrator, the plant, people, the technician's phone, a first task, a backup), prints the plant QR and keeps the server trusted in this PC's browsers. The server itself is the systemd service of the lkup-server package.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.png"],
+    "linux": {
+      "deb": {
+        "depends": ["lkup-server"],
+        "section": "utils"
+      }
+    }
+  }
+}

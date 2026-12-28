@@ -18,9 +18,9 @@ BIN_PATH="${INSTALL_DIR}/lkup"
 DATA_DIR="/Library/Application Support/LineKeeper Up"
 LABEL="net.linekeeper.up"
 PLIST_DEST="/Library/LaunchDaemons/${LABEL}.plist"
-# Placeholder: no public release channel yet (repo is private — CLAUDE.md).
-# Override with LKUP_DOWNLOAD_URL once one exists.
-DEFAULT_DOWNLOAD_BASE="https://github.com/zritel17/linekeeper-up-dist/releases/latest/download"
+# Where a release would put the binaries. No release carries them yet: use --from with a local
+# binary, or set LKUP_DOWNLOAD_URL.
+DEFAULT_DOWNLOAD_BASE="https://github.com/LnKeep/lk-up/releases/latest/download"
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 

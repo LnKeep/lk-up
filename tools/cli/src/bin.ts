@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 // Thin bin: wires runCli() to the real process. Keep this file free of logic
 // so the server binary can call runCli() directly instead of shelling out here.
-import { runCli, terminalSecretReader } from "./index.ts";
+import { runCli, terminalLineReader, terminalSecretReader } from "./index.ts";
 
 async function main(): Promise<void> {
   const io = {
@@ -11,6 +11,7 @@ async function main(): Promise<void> {
     cwd: process.cwd(),
     platform: process.platform,
     readSecret: terminalSecretReader(),
+    readLine: terminalLineReader(),
     stdin: process.stdin,
   };
   const code = await runCli(process.argv.slice(2), io);

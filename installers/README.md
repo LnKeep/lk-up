@@ -97,27 +97,56 @@ do not trigger it): build the Assistant, compile, then `install-smoke.ps1 -Assis
 Artifacts: `lkup-setup-<version>` (the installer) and `lkup-setup-install-logs` (setup logs, the
 server's logs, screenshots, the headless browsers' DOM).
 
-## Linux — `installers/linux/`
+## Linux — `installers/linux/` (contracts §197)
 
-- `install.sh` — systemd installer, same shape as
-  `lk-on/install.sh` (the LineKeeper device installer): detects
-  architecture (`x86_64` → `linux-x64`, `aarch64` → `linux-arm64`), takes the
-  binary from `--from <file|dir>` or downloads it (`--from` wins; without it,
-  a placeholder release URL — see "What's unverified"), installs it to
-  `/opt/lkup/lkup`, creates the system user/group `lkup`, creates
-  `/var/lib/lkup` (`0750`, owned by `lkup:lkup`), installs
-  `lkup.service`, and runs `systemctl enable --now lkup`. `--uninstall`
-  reverses the service/binary install and explicitly leaves the data
-  directory and the `lkup` user in place. Passes `bash -n`; shellcheck is
-  not installed on this machine and was not installed to check it (per
-  instructions) — reviewed by hand for common issues (quoting, `local`,
-  `set -euo pipefail`) instead.
-- `lkup.service` — the unit template `install.sh` copies in as-is:
-  `ExecStart=/opt/lkup/lkup serve`, `Environment=LKUP_DATA_DIR=/var/lib/lkup`,
-  `Restart=always`, `AmbientCapabilities=` empty (port 8420 needs no
-  privilege), plus a few standard hardening lines
-  (`NoNewPrivileges`, `ProtectSystem=strict`, `ReadWritePaths=/var/lib/lkup`).
+- `install-lib.sh` — the install steps shared by `install.sh` and the deb's maintainer scripts
+  (sourced, never run): the user `lkup`, the data directory, the wait for `/api/health` and
+  `ca.crt` (through `lkup status`), the trust (`lkup trust install`: the system anchor and the
+  Firefox policy; then `lkup trust install --user --from <anchor>` as the person who ran `sudo`,
+  for Chrome's database, when `certutil` is there), the firewall (`ufw allow 8420/tcp` when ufw is
+  active, `firewall-cmd --add-port` when firewalld runs), the avahi hint, the first invite printed
+  once, the summary. The deb installs it as `/opt/lkup/install-lib.sh`.
+- `install.sh` — the tarball's installer: architecture, the binary from `--from <file|dir>` (or
+  the placeholder download), `/opt/lkup/lkup` and the link `/usr/local/bin/lkup` to it (the deb
+  ships `/usr/bin/lkup` instead), the unit into `/etc/systemd/system`, `systemctl
+  enable --now`, then the shared steps. Run again with a newer binary it updates in place (the
+  service is stopped first). `--no-trust`, `--no-firewall`; `--uninstall` stops and removes the
+  service, the binary, its link (only a link to our binary), the trust anchor and the firewall rule
+  and leaves the data directory and the user. Exit 10 = installed, but the server did not answer
+  within 60 s. shellcheck-clean.
+- `test-install.sh` — the checks that need neither root nor systemd: the deb holds the symlink
+  `/usr/bin/lkup`, and `install.sh`'s link is made, replaced and removed without touching a file or
+  another link at that path. `linux-installer.yml` runs it before the packages are built.
+- `lkup.service` — the unit, installed unmodified: `ExecStart=/opt/lkup/lkup serve`,
+  `LKUP_DATA_DIR=/var/lib/lkup`, `LKUP_HOST`/`LKUP_PORT`, `Restart=always` 5 s, `KillMode=mixed`
+  with 30 s to close the database, `AmbientCapabilities=` empty, `NoNewPrivileges`, `PrivateTmp`,
+  `ProtectSystem=full` (not `strict`: a backup copy may go under `/mnt`, `/media`, `/srv`,
+  `/home`), `UMask=0027`. Settings go in a drop-in (`systemctl edit lkup`), never in the file.
+- `deb/` — `control.in` (`lkup-server`; Depends `adduser, ca-certificates`; Recommends
+  `avahi-daemon, libnss3-tools, ufw`), `postinst` (the shared steps), `prerm` (stop; on a remove
+  also the untrust and the firewall rule), `postrm` (remove and purge alike keep the data and say
+  how to delete it). The unit goes to `/usr/lib/systemd/system`.
+- `build-packages.sh` — `lkup-server_<v>_{amd64,arm64}.deb` (with the link `/usr/bin/lkup` ->
+  `/opt/lkup/lkup`) with `dpkg-deb --root-owner-group` (no Rust, no fakeroot) and `lkup-linux-{x64,arm64}.tar.gz` (binary, `install.sh`, the library,
+  the unit, `README.txt`), plus `SHA256SUMS`, from `apps/server/dist`. The Assistant's deb is
+  Tauri's own: `apps/linux/scripts/build-deb.sh`.
+- `install-smoke.sh` — the CI install test on `ubuntu-latest` (it has systemd): install → the
+  service active and enabled, health with the expected version, `curl` without `-k` through the
+  trusted CA, the anchor, the Firefox policy, the data directory 0750 `lkup:lkup`, the invite in the
+  install output and in `first-invite.txt`, `lkup setup --check`, a kill and the restart by systemd
+  → reinstall over the data (same instance, same CA, the marker kept) → remove (binary and anchor
+  gone, data kept) → reinstall (same instance) → the Assistant's deb (binary, desktop entry, icon,
+  the dependency) → purge (data kept). Disposable machines only.
 - **Data dir:** `/var/lib/lkup`.
+
+### Verified in CI (`linux-installer.yml`, `ubuntu-latest`)
+
+Every tag (called from `release.yml` after `build`, with its Linux binaries) and every manual run
+(`gh workflow run "Linux installer" --ref <branch>`, building the binaries itself): the shell
+syntax and shellcheck, the packages and a lintian report (informational), `cargo test`, clippy and
+the vitest of `apps/linux`, the Assistant's deb, then `install-smoke.sh` with both debs. Artifacts:
+`lkup-linux-packages`, `lkup-assistant-deb`, `lkup-linux-install-logs`. **Not run yet**: the workflow
+itself has not been triggered.
 
 ## macOS — `installers/macos/`
 
@@ -181,15 +210,13 @@ Linux/macOS binaries with their installer scripts.
   workflow on every push and by the tag workflow; the build stage runs on the build platform and
   Bun cross-compiles for the target, with `bun install --ignore-scripts` so better-sqlite3's native
   addon is not compiled inside the image.
-- **`install.sh` / `install-macos.sh`**: `bash -n` passes and the `--help`/
-  argument-parsing paths were exercised directly; the parts that need root
-  (`useradd`, `systemctl`, `launchctl bootstrap`, the actual download) have
-  not been run.
-- **The release download URLs** (`DEFAULT_DOWNLOAD_BASE` in both shell
-  installers) are placeholders — there is no public "dist" release channel
-  for LineKeeper Up yet, unlike `lk-on/release_update.py`'s
-  `linekeeper-dist`. Both scripts also accept `LKUP_DOWNLOAD_URL` and
-  `--from` so they are usable before that channel exists.
+- **The Linux packages**: `install-smoke.sh` with both debs is green in containers with systemd on Ubuntu 22.04 and
+  24.04, and `install.sh` installed, updated and uninstalled there (2026-12-27, x86_64); the packages also run on a
+  Debian 12 PC. Not run: the arm64 packages on an arm64 computer, `firewalld`. `install-macos.sh`: `bash -n` passes;
+  the parts that need root (`launchctl bootstrap`, the download) have not been run.
+- **The release download URLs** (`DEFAULT_DOWNLOAD_BASE` in both shell installers) point at the releases of the
+  public repository `LnKeep/lk-up`, which has none yet, so a run without `--from` stops with a download error.
+  Both scripts also accept `LKUP_DOWNLOAD_URL`.
 
 ## Follow-ups
 

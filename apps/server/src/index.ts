@@ -3,12 +3,13 @@
 // all work; no subcommand means `serve`. The server itself lives in serve.ts, the testable
 // application in app.ts.
 
-import { runCli, terminalSecretReader } from "@lkup/cli";
+import { runCli, terminalLineReader, terminalSecretReader } from "@lkup/cli";
 import { installFileLogging, isServeInvocation } from "./app-group-log.ts";
 import { runBackup, runRestoreKeys } from "./backup/cli.ts";
 import { runDemo } from "./demo/cli.ts";
 import { runResetSecondFactor } from "./second-factor-cli.ts";
 import { startServer } from "./serve.ts";
+import { createSetupClient } from "./setup-cli.ts";
 import { resolveVersion } from "./version.ts";
 
 async function main(): Promise<number> {
@@ -23,11 +24,13 @@ async function main(): Promise<number> {
     cwd: process.cwd(),
     platform: process.platform,
     readSecret: terminalSecretReader(),
+    readLine: terminalLineReader(),
     stdin: process.stdin,
   };
   // `version` is the embedded VERSION (a `--define` of the build), so the binary reports it even
   // where no VERSION file is reachable. `backup` and `restore-keys` run here (contracts §31),
-  // and `demo` (contracts §33), and `reset-second-factor` (contracts §121.9).
+  // and `demo` (contracts §33), `reset-second-factor` (contracts §121.9) and the client of
+  // `setup` (contracts §197).
   return runCli(argv, io, {
     serve: startServer,
     version: resolveVersion(),
@@ -35,6 +38,7 @@ async function main(): Promise<number> {
     restoreKeys: runRestoreKeys,
     demo: runDemo,
     resetSecondFactor: runResetSecondFactor,
+    setupClient: createSetupClient,
   });
 }
 

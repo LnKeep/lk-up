@@ -704,7 +704,14 @@ final class AppModel {
     /// Builds the link (issuing the invite) and opens it in the default browser when `open`.
     @discardableResult
     func openWebApp(open: Bool = true) async -> URL? {
-        guard let address = primaryAddress else { return nil }
+        // The loopback address, not the first LAN one (WebSignIn.localBase), and only once the port answers:
+        // the lamp is up to three seconds old, and a browser sent to a server that is still starting shows
+        // a page that does not load.
+        let address = WebSignIn.localBase(port: config.port)
+        guard await serverAnswers() else {
+            notice = Notice(kind: .failure, text: String(localized: "The server is not answering yet. Try again in a moment."))
+            return nil
+        }
         var url = WebSignIn.appUrl(base: address)
         if let adminClient, case .paired(let personId) = pairing {
             do {
@@ -718,6 +725,18 @@ final class AppModel {
         lastWebSignInURL = url
         if open { NSWorkspace.shared.open(url) }
         return url
+    }
+
+    /// A health answer from the server on the loopback address, asked now; up to `seconds` of retries.
+    private func serverAnswers(within seconds: TimeInterval = 10) async -> Bool {
+        guard let ca = caDER ?? DataDirectory(config.dataDir).caCertificateDER() else { return false }
+        let probeClient = ServerClient(baseURL: ServerClient.localURL(port: config.port), anchorsDER: [ca], timeout: 3)
+        let deadline = Date().addingTimeInterval(seconds)
+        while true {
+            if case .health = await probeClient.probe() { return true }
+            if Date() >= deadline { return false }
+            try? await Task.sleep(for: .milliseconds(500))
+        }
     }
 
     func openLogs() {
@@ -831,7 +850,8 @@ final class AppModel {
 /// Where the app sends people on the web.
 enum Links {
     static let help = URL(string: "https://lnkeep.tech/support.html")!
-    static let releases = URL(string: "https://github.com/zritel17/linekeeper-up/releases")!
+    /// Where new versions are published. The source repository is private: its releases page is a 404 for a plant.
+    static let downloads = URL(string: "https://lnkeep.tech/up#download")!
 }
 
 enum OnboardingStep: Int, CaseIterable {

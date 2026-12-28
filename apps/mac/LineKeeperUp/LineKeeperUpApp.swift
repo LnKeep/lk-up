@@ -66,7 +66,7 @@ private struct ServerMenuItems: View {
     var body: some View {
         Button("Open web app") { model.openWebApp() }
             .keyboardShortcut("o")
-            .disabled(model.primaryAddress == nil || !model.state.isRunning)
+            .disabled(!model.state.isRunning)
         Button("Backup now") { Task { await model.backupNow() } }
             .disabled(!model.isAdminConnected || model.busy)
         Divider()

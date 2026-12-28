@@ -1,6 +1,29 @@
 // Reading a secret from the terminal without echoing it (contracts §31: the passphrase of the
-// keys file). Only `bin.ts` and the server binary's `main()` call this, to build their `CliIo`;
-// commands receive the reader as `io.readSecret` and never touch `process` themselves.
+// keys file), and a plain line with echo (contracts §197: the answers of `lkup setup`). Only
+// `bin.ts` and the server binary's `main()` call these, to build their `CliIo`; commands receive
+// the readers as `io.readSecret` / `io.readLine` and never touch `process` themselves.
+
+import { createInterface } from "node:readline";
+
+/** A line reader over the process's terminal, or undefined when stdin is not a terminal. */
+export function terminalLineReader(): ((prompt: string) => Promise<string | null>) | undefined {
+  if (!process.stdin.isTTY) return undefined;
+  return (prompt) =>
+    new Promise((resolve) => {
+      // One interface per question: the secret reader needs the raw stdin between questions.
+      const rl = createInterface({ input: process.stdin, output: process.stderr, terminal: true });
+      let done = false;
+      const finish = (value: string | null): void => {
+        if (done) return;
+        done = true;
+        rl.close();
+        resolve(value);
+      };
+      // Ctrl-C and Ctrl-D close the interface without an answer: that is the cancel.
+      (rl as unknown as NodeJS.EventEmitter).on("close", () => finish(null));
+      rl.question(prompt, (answer) => finish(answer));
+    });
+}
 
 /** A reader over the process's terminal, or undefined when stdin is not a terminal. */
 export function terminalSecretReader(): ((prompt: string) => Promise<string | null>) | undefined {

@@ -12,11 +12,13 @@ import { createBunWebSocket, getConnInfo } from "hono/bun";
 import { createAddressBook, type TlsMaterial } from "./addresses.ts";
 import { createApp } from "./app.ts";
 import { bootstrap } from "./bootstrap.ts";
+import type { SanEntry } from "./certs.ts";
 import { loadConfig, type ServerConfig } from "./config.ts";
 import { seedDemoAtStart } from "./demo/seed.ts";
 import { embeddedWebSource } from "./embedded-web.ts";
 import { automaticLinkUrl } from "./link-url.ts";
 import { lanIPv4Addresses, localHostname } from "./net.ts";
+import { watchNetwork } from "./network-watch.ts";
 import { refuseIfServerRuns, removePidFile, writePidFile } from "./pidfile.ts";
 import { SCHEMA_VERSION } from "./schema-version.ts";
 import { dirWebSource, type WebSource } from "./static.ts";
@@ -77,7 +79,8 @@ export async function startServer(io: CliIo): Promise<number> {
   });
   // Contracts §32: links in messages go to a plant-network address of the certificate, unless
   // the org sets `settings.link_url`.
-  const autoLinkUrl = automaticLinkUrl(serverAddresses(boot.san, config.port), networkInterfaces());
+  const autoLinkUrl = (san: readonly SanEntry[]): string | null =>
+    automaticLinkUrl(serverAddresses(san, config.port), networkInterfaces());
   const runtime = await SyncRuntime.open({
     dataDir: config.dataDir,
     instanceId: boot.instanceId,
@@ -88,7 +91,7 @@ export async function startServer(io: CliIo): Promise<number> {
     newOrgModules: config.newOrgModules,
     retentionDays: config.retentionDays,
     log,
-    notify: { publicUrl: autoLinkUrl },
+    notify: { publicUrl: autoLinkUrl(boot.san) },
     serverVersion: version,
   });
   // Contracts §31: `lkup restore-keys` refuses to run while this file names a live server.
@@ -205,6 +208,19 @@ export async function startServer(io: CliIo): Promise<number> {
     log(`  https://${entry.value}:${config.port}/`);
   }
 
+  // Contracts §200: another network, another address: the certificate, the address list, the plant
+  // QR and the links in messages follow without a restart.
+  const stopWatching = watchNetwork({
+    initial: lanIps,
+    log,
+    onChange: async (lan) => {
+      log(`network addresses are now ${lan.join(", ")}`);
+      const { san } = await addresses.setLanIps(lan);
+      runtime.automaticLinkUrl = autoLinkUrl(san);
+      log(`links in messages: ${runtime.linkUrl() ?? "none"}`);
+    },
+  });
+
   return new Promise<number>((resolve) => {
     let stopping = false;
     const shutdown = (signal: string): void => {
@@ -213,6 +229,7 @@ export async function startServer(io: CliIo): Promise<number> {
       }
       stopping = true;
       log(`${signal}: shutting down`);
+      stopWatching();
       const listener = server;
       server = undefined;
       listener?.stop(true);

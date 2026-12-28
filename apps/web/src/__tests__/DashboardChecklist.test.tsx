@@ -76,7 +76,7 @@ describe("Dashboard first-steps checklist (plan 5.5)", () => {
       "/settings/organization",
       "/settings/people",
       "/settings/devices",
-      "https://github.com/zritel17/linekeeper-up/blob/main/docs/INSTALL.md",
+      "https://github.com/LnKeep/lk-up/blob/main/docs/INSTALL.md",
     ]);
     expect(rig.calls.filter((c) => c.path === "/api/admin/server")).toHaveLength(1);
   });

@@ -18,10 +18,30 @@ export type {
   DemoRequest,
   ResetSecondFactorRequest,
   RestoreKeysRequest,
+  SetupRequest,
 } from "./command.ts";
 export type { CliIo, CliStream, CommandRunner, RunResult } from "./io.ts";
 export { registry } from "./registry.ts";
-export { terminalSecretReader } from "./tty.ts";
+export { defaultRunner } from "./run.ts";
+export {
+  type HealthFacts,
+  type NewPerson,
+  type NewWorkOrder,
+  type PairOutcome,
+  type PlantPatch,
+  SetupApiError,
+  type SetupClient,
+} from "./setup/client.ts";
+export type {
+  AdminPerson,
+  PlantInfo,
+  ServerReadout,
+  SessionFacts,
+  SetupStep,
+  WorkOrderSummary,
+} from "./setup/progress.ts";
+export { connectQrText, normalizeInviteCode } from "./setup/progress.ts";
+export { terminalLineReader, terminalSecretReader } from "./tty.ts";
 
 const PROGRAM = "lkup";
 

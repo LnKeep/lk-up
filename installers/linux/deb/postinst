@@ -1,0 +1,34 @@
+#!/bin/bash
+# lkup-server postinst (contracts §197): the same steps as install.sh, from the shared library the
+# package installs beside the binary. `configure` runs on a first install and on an upgrade (prerm
+# stopped the service, the data directory is kept).
+set -e
+case "${1:-}" in
+    configure) ;;
+    *) exit 0 ;;
+esac
+export LKUP_INSTALL_QUIET=1
+# shellcheck source=installers/linux/install-lib.sh
+source /opt/lkup/install-lib.sh
+
+lkup_create_user
+lkup_prepare_data_dir
+if lkup_has_systemd; then
+    systemctl daemon-reload
+    systemctl enable "$LKUP_SERVICE" >/dev/null 2>&1 || true
+    if systemctl is-active --quiet "$LKUP_SERVICE"; then
+        systemctl restart "$LKUP_SERVICE"
+    else
+        systemctl start "$LKUP_SERVICE"
+    fi
+    if lkup_wait_server 60; then
+        lkup_trust
+    fi
+    lkup_firewall_allow
+    lkup_mdns_hint
+    lkup_print_summary
+else
+    lkup_warn "systemd is not running (a chroot or an image build): the service is enabled on the next boot"
+    echo "  Then: sudo lkup trust install && sudo lkup setup"
+fi
+exit 0

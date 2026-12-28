@@ -1,7 +1,7 @@
 # LK Up — Manual del usuario
 
 Este es el manual de [LineKeeper Up](/up) (LK Up), un sistema gratuito de gestión de mantenimiento
-(CMMS) que funciona en una sola Mac o PC con Windows de su planta. Los técnicos lo usan en sus
+(CMMS) que funciona en una sola Mac o PC con Windows o Linux de su planta. Los técnicos lo usan en sus
 teléfonos, los gerentes en un navegador; los teléfonos siguen funcionando cuando se cae la red y
 sincronizan después. Cubre desde instalar el servidor y conectar los teléfonos hasta cada parte del
 sistema: reportes de problemas, órdenes de trabajo, máquinas y etiquetas, mantenimiento
@@ -61,24 +61,28 @@ páginas.
 ## 1. Obtener LK Up — descargar, instalar, primer uso
 
 LK Up es un programa por planta. Elija la computadora que se quedará encendida en la planta: una
-Mac (macOS 14 o posterior, Apple silicon o Intel) o una PC con Windows (Windows 10 u 11, de 64
-bits, o Windows Server 2016 o posterior, con una cuenta de administrador para la instalación). Todo
-lo demás — teléfonos, tabletas, otras computadoras — se conecta a ella por la red de la planta.
+Mac (macOS 14 o posterior, Apple silicon o Intel), una PC con Windows (Windows 10 u 11, de 64
+bits, o Windows Server 2016 o posterior, con una cuenta de administrador para la instalación) o una
+PC o un servidor con Linux (procesador Intel o AMD de 64 bits, Debian 12 o Ubuntu 22.04 o posterior,
+con una cuenta que pueda usar `sudo`). Todo lo demás — teléfonos, tabletas, otras computadoras — se conecta a ella por la red de la planta.
 
 ### Descargar
 
-Las dos descargas son gratuitas y están en la [página de LK Up](/up#download), con la versión, la
+Las descargas son gratuitas y están en la [página de LK Up](/up#download), con la versión, la
 fecha y una suma de verificación junto a cada botón.
 
 - **Mac:** una imagen de disco. Está firmada con un Apple Developer ID y notarizada por Apple, así
   que se abre con doble clic. No está en la Mac App Store.
 - **Windows:** un instalador, firmado por LineKeeper LLC. Windows SmartScreen aún puede avisar la
   primera vez (vea abajo).
+- **Linux:** dos paquetes para Debian y Ubuntu, el servidor y el Asistente de LineKeeper Up (el
+  programa de la bandeja, para una PC con escritorio), y un archivo con un script de instalación
+  para otras distribuciones con systemd.
 - **Teléfonos y tabletas:** la app gratuita LineKeeper Up, en la [App Store](https://apps.apple.com/us/app/linekeeper-up/id6815968506) para iPhone
   y iPad y en [Google Play](https://play.google.com/store/apps/details?id=net.linekeeper.up) para teléfonos y tabletas Android.
   Escanea el QR de la planta una vez y la app guarda una copia de la planta, así que funciona sin
   conexión. La app web sigue funcionando en el navegador de cualquier teléfono o tableta de la red
-  de la planta, sin instalar nada. Un servidor para Linux está en preparación.
+  de la planta, sin instalar nada.
 
 ### Instalar en una Mac
 
@@ -116,16 +120,45 @@ deja funcionando en segundo plano; **Detener servidor y salir** también lo deti
    inicia sesión en Windows (**Iniciar el asistente cuando inicie sesión en Windows**, en su pestaña
    **Configuración**, lo apaga). La app web también está en el menú Inicio como **LineKeeper Up**.
 
+### Instalar en Linux
+
+1. Descargue el paquete del servidor y, para una PC con escritorio, el del Asistente. Abra una
+   terminal en la carpeta con los archivos e instálelos (ponga la versión que descargó en lugar de
+   `<version>`):
+
+   `sudo apt install ./lkup-server_<version>_amd64.deb ./lkup-assistant_<version>_amd64.deb`
+
+   En un servidor sin escritorio, instale solo el primer archivo.
+2. El servidor se instala como el servicio systemd **lkup**, que arranca con la PC. La instalación
+   agrega el certificado del servidor al almacén del sistema de esta PC y a Firefox, y a Chrome si
+   `libnss3-tools` está instalado; abre el puerto 8420 si el firewall ufw o firewalld está activo; y
+   al final muestra su primer código de invitación de administrador (**First administrator
+   invite**).
+3. Abra el **Asistente de LineKeeper Up** desde el menú de aplicaciones y pulse **Leer la primera
+   invitación**. El sistema pide su contraseña una vez y el Asistente inicia sesión solo. Su pestaña
+   **Puesta en marcha** es la siguiente sección. En GNOME, la luz de la bandeja necesita la extensión
+   AppIndicator, que Ubuntu ya trae.
+4. Sin escritorio, ejecute `sudo lkup setup` en una terminal: los mismos ocho pasos como preguntas,
+   en inglés, con el código QR del técnico dibujado en la terminal. `sudo lkup setup --check` solo
+   muestra qué pasos están hechos.
+
+En otra distribución con systemd, descomprima el archivo y ejecute `sudo ./install.sh --from ./lkup`
+en su carpeta: instala el mismo servidor, y `sudo lkup setup` lo configura.
+
+Después de su primer uso, el Asistente arranca cuando usted inicia sesión (**Iniciar el asistente
+cuando inicie sesión**, en su pestaña **Configuración**, lo apaga). Su luz está verde mientras el
+servidor responde.
+
 ### Primer uso — los ocho pasos
 
-La pestaña **Configuración** de la app de Mac y la pestaña **Puesta en marcha** del Asistente de
-Windows son los mismos ocho pasos. Cada uno se pone verde cuando el servidor lo confirma; puede
+La pestaña **Configuración** de la app de Mac y la pestaña **Puesta en marcha** del Asistente en
+Windows y Linux son los mismos ocho pasos. Cada uno se pone verde cuando el servidor lo confirma; puede
 cerrar la ventana y volver.
 
 1. **Servidor** — el servidor de esta computadora está en marcha.
 2. **Certificado** — **Confiar en los navegadores de este equipo**, para que la app web abra sin
-   advertencia aquí. La Mac pide su contraseña de inicio de sesión una vez; en Windows el
-   instalador ya lo hizo.
+   advertencia aquí. La Mac pide su contraseña de inicio de sesión una vez; en Windows y Linux la
+   instalación ya lo hizo.
 3. **Administrador** — su nombre, su correo y una **contraseña**. A partir de aquí inicia sesión
    con ellos desde cualquier computadora de la red de la planta.
 4. **Planta** — el nombre de la organización y su primer sitio.
@@ -135,8 +168,8 @@ cerrar la ventana y volver.
    navegador).
 7. **Primera tarea** — una orden de trabajo para el técnico. Cuando la inicia y la marca como
    terminada en el teléfono, la línea se pone verde: todo el camino funciona.
-8. **Copia y finalizar** — una primera copia de seguridad. En Windows el Asistente también elige una
-   carpeta para las copias automáticas (otro disco o una ruta de red).
+8. **Copia y finalizar** — una primera copia de seguridad. En Windows y Linux el Asistente también
+   elige una carpeta para las copias automáticas (otro disco o una carpeta de red).
 
 **Abrir la app web** abre el navegador con la sesión ya iniciada, en el tablero. Hasta que pulse
 **Finalizar**, la tarjeta **Primeros pasos** del tablero señala los pasos que siguen abiertos.
@@ -149,7 +182,7 @@ repuestos desde una hoja de cálculo (capítulos 7 y 9) e imprima las etiquetas.
 
 Todo lo que no es el servidor llega a él por la red de la planta, con la dirección del servidor. Las
 direcciones están en el menú de la app de Mac, en **Direcciones** de la pestaña **Resumen** del
-Asistente de Windows y en **Configuración → Servidor** en la app web.
+Asistente y en **Configuración → Servidor** en la app web.
 
 ### Un teléfono o una tableta: la app o la app web
 
@@ -1109,8 +1142,8 @@ ofrecen.
 ## 17. El servidor — copias de seguridad, actualizaciones, direcciones
 
 **Configuración → Servidor** en la app web es donde viven los datos de la planta; solo los
-administradores lo abren. El menú y la ventana de la app del Mac y el Asistente de Windows muestran
-lo mismo en la propia computadora del servidor.
+administradores lo abren. El menú y la ventana de la app del Mac y el Asistente en Windows y Linux
+muestran lo mismo en la propia computadora del servidor.
 
 ### Direcciones y confianza
 
@@ -1126,9 +1159,11 @@ ese nombre aquí.
 
 - El servidor hace una copia instantánea cada noche a las 02:00 y guarda las 14 más recientes;
   **Copia de seguridad ahora** hace una en cualquier momento (el menú de la app del Mac y el
-  Asistente de Windows tienen el mismo botón).
+  Asistente tienen el mismo botón).
 - Las **Copias en otra ubicación** van a una carpeta en otro disco o en una ruta de red: defínala
-  aquí en Windows, o en los propios ajustes de la app del Mac.
+  aquí en Windows y Linux, o en los propios ajustes de la app del Mac. En Linux el servidor funciona
+  con su propia cuenta, `lkup`, y esa cuenta debe poder escribir en la carpeta; `sudo install -d -o
+  lkup -g lkup /srv/lkup-backups` crea una que sirve. Una carpeta de red debe montarse antes.
 - **Guardar claves de recuperación…** escribe las claves del servidor en un archivo protegido con
   una frase de contraseña. Guarde ese archivo lejos de la computadora del servidor: con él, un
   servidor restaurado sigue siendo de confianza para todos los teléfonos, y el inicio de sesión en
@@ -1147,6 +1182,8 @@ el certificado y la confianza de todos los teléfonos:
   servidor y lo reinicia.
 - **Windows:** ejecute el instalador más reciente. Detiene el servicio, reemplaza el programa y lo
   inicia de nuevo.
+- **Linux:** instale los paquetes más recientes igual que la primera vez. El servicio se detiene, se
+  reemplaza y arranca de nuevo.
 - **Teléfonos:** la app web sigue al servidor; después de una actualización, recárguela una vez.
 
 Después de una actualización, la app muestra un aviso **Actualizado a** con un enlace a
@@ -1156,8 +1193,8 @@ hace la app hoy y qué está planificado, con la versión para la que se planifi
 ### Si el puerto está ocupado
 
 En un Mac, el menú dice qué ocupa el puerto — otro programa u otro servidor LineKeeper Up — y
-ofrece **Cambiar puerto…**. En Windows, el servicio se sigue reiniciando hasta que el puerto esté
-libre, así que cierre el programa que lo ocupa. **Puerto del servidor**, en la pestaña
+ofrece **Cambiar puerto…**. En Windows y Linux, el servicio se sigue reiniciando hasta que el puerto
+esté libre, así que cierre el programa que lo ocupa. **Puerto del servidor**, en la pestaña
 **Configuración** del Asistente, solo le dice al Asistente dónde preguntar: cámbielo solo cuando el
 servicio escuche en un puerto distinto de 8420.
 
@@ -1170,6 +1207,8 @@ servicio escuche en un puerto distinto de 8420.
   firewall, la confianza del certificado y el programa; la carpeta de datos se **conserva**, así que
   al instalar de nuevo queda el mismo servidor con los mismos datos y los teléfonos se reconectan.
   Elimine usted mismo la carpeta de datos para quitar todo (haga antes una copia de seguridad).
+- **Linux:** `sudo apt remove lkup-server lkup-assistant` (o `sudo ./install.sh --uninstall` para el
+  archivo). Quita lo mismo y **conserva** la carpeta de datos, `/var/lib/lkup`.
 
 ---
 

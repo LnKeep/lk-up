@@ -76,14 +76,14 @@ OG_TITLE = {
 PAGE_TITLE = f"{OG_TITLE} | LineKeeper"
 DESCRIPTION = {
     "en": (
-        "LineKeeper Up (LK Up) user manual: download, install and first run on a Mac or a Windows "
-        "PC, connecting phones, problem reports, work orders, assets and labels, preventive "
+        "LineKeeper Up (LK Up) user manual: download, install and first run on a Mac, a Windows "
+        "or a Linux PC, connecting phones, problem reports, work orders, assets and labels, preventive "
         "maintenance, parts and purchasing, documents, reports, administration, backups and "
         "troubleshooting — with screenshots from a demo plant."
     ),
     "es": (
         "Manual de usuario de LineKeeper Up (LK Up), el sistema de mantenimiento gratuito: descargar, "
-        "instalar y primer uso en una Mac o una PC con Windows, conectar teléfonos, solicitudes, órdenes "
+        "instalar y primer uso en una Mac o una PC con Windows o Linux, conectar teléfonos, solicitudes, órdenes "
         "de trabajo, activos y etiquetas, mantenimiento preventivo, repuestos y compras, documentos, "
         "informes, administración, respaldos y solución de problemas, con capturas de una planta de demostración."
     ),

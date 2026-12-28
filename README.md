@@ -6,7 +6,8 @@ the plant's own PC as a single program, works offline on phones and syncs
 later. No per-seat fees, no database to administer, no internet connection
 required.
 
-- **Runs on your own PC.** macOS app, Windows installer, Linux (in progress).
+- **Runs on your own PC.** macOS app, Windows installer, Linux packages for Debian
+  and Ubuntu ([built from source](#linux-packages) until the next release).
   Data stays in one SQLite file on your machine.
 - **Works offline on the floor.** iPhone and Android apps keep working without
   a connection and sync when they are back on the plant network.
@@ -37,6 +38,7 @@ apps/web            React 19 + Vite web app (the same bundle runs in the phone a
 apps/mobile         Capacitor 7 shells for iOS and Android
 apps/mac            macOS menu-bar app that runs the server (Swift/SwiftUI)
 apps/windows        Windows first-run assistant (Tauri)
+apps/linux          the same assistant for Linux: tray, setup, people, backups (Tauri)
 apps/cloud          push relay: forwards a plant server's notification to APNs/FCM
 packages/schema     Drizzle tables, Zod schemas, migrations, permission matrix
 packages/sync       operation log, hybrid logical clock, merge, outbox/inbox
@@ -46,7 +48,7 @@ packages/lk-contract  JSON Schema and types for LineKeeper device events
 packages/ai         AI providers, embeddings, retrieval
 packages/i18n       EN/ES dictionaries
 tools/cli           `lkup` CLI: install-service, backup, restore, migrate, trust, pair
-installers/         Windows (Inno Setup + WinSW), Linux (systemd), macOS (launchd), Docker
+installers/         Windows (Inno Setup + WinSW), Linux (.deb, systemd), macOS (launchd), Docker
 docs/               installation guide, user guide, architecture decisions
 e2e/                Playwright end-to-end tests
 ```
@@ -67,6 +69,27 @@ bun run e2e           # Playwright end-to-end tests
 
 Packages are scoped `@lkup/*`, the server binary and CLI are `lkup`, and
 environment variables start with `LKUP_`.
+
+### Linux packages
+
+No release has the Linux packages yet. On a 64-bit Debian 12, Ubuntu 22.04 or newer
+(x86_64), after `bun install`:
+
+```sh
+bun run build:web
+bun run build:server -- --target bun-linux-x64
+installers/linux/build-packages.sh --arch x64    # the server: a .deb and a .tar.gz
+apps/linux/scripts/build-deb.sh                  # optional: the tray assistant for a PC with a desktop
+sudo apt install ./installers/out/linux/lkup-*_amd64.deb
+```
+
+The assistant also needs Rust and a few development packages, listed in
+[apps/linux/README.md](apps/linux/README.md#build-and-check). A server without a
+desktop is set up in the terminal with `sudo lkup setup`. What the install does, updates
+and removal: [docs/INSTALL.md](docs/INSTALL.md#linux).
+
+The packages were installed and updated on Ubuntu 22.04 and 24.04 and run on a
+Debian 12 PC. The arm64 packages have not been tried on an arm64 computer.
 
 ## Documentation
 

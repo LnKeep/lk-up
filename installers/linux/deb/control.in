@@ -1,0 +1,20 @@
+Package: lkup-server
+Version: @VERSION@
+Section: net
+Priority: optional
+Architecture: @ARCH@
+Maintainer: LineKeeper Up <hello@linekeeper.net>
+Installed-Size: @SIZE@
+Depends: adduser, ca-certificates
+Recommends: avahi-daemon, libnss3-tools, ufw
+Suggests: lkup-assistant
+Homepage: https://lnkeep.tech/up
+Description: LineKeeper Up — the plant maintenance server (CMMS)
+ A free CMMS (assets, documents, parts, requests, work orders, preventive
+ maintenance, repair history) that runs on the plant's own PC, works offline
+ on phones and syncs later. This package installs the server as the systemd
+ service "lkup" with its data in /var/lib/lkup, trusts its certificate
+ authority on this PC and opens TCP 8420 in ufw or firewalld when one of them
+ is active. The first administrator invite is printed once at the end of the
+ install; "sudo lkup setup" walks through the first setup in the terminal, the
+ lkup-assistant package adds the tray application with the same steps.

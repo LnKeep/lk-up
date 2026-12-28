@@ -15,6 +15,7 @@ export default defineConfig({
       "apps/web",
       "apps/mobile",
       "apps/windows",
+      "apps/linux",
       "tools/cli",
     ],
     passWithNoTests: true,

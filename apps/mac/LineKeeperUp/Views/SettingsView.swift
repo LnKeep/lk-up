@@ -175,8 +175,8 @@ struct UpdatesView: View {
                     .fixedSize(horizontal: false, vertical: true)
                 HStack {
                     Spacer()
-                    Button("Releases on GitHub") {
-                        NSWorkspace.shared.open(Links.releases)
+                    Button("Open the download page") {
+                        NSWorkspace.shared.open(Links.downloads)
                     }
                 }
             }

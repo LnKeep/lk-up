@@ -77,3 +77,7 @@ installers/out/
 # Windows assistant (Tauri): cargo output and the generated capability schemas
 apps/windows/src-tauri/target/
 apps/windows/src-tauri/gen/
+
+# Linux assistant (Tauri): cargo output and the generated capability schemas
+apps/linux/src-tauri/target/
+apps/linux/src-tauri/gen/

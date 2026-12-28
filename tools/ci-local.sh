@@ -89,6 +89,8 @@ BUN_SET=(
   apps/server/src/sync/export.test.ts
   apps/server/src/sync/email.test.ts
   apps/server/src/sync/sso-oidc.test.ts
+  # contracts §197: `lkup setup` against the real app (the pairing, the eight steps, a revoked station)
+  apps/server/src/setup-cli.test.ts
   # the push relay (contracts §179, 7b) runs on Bun: node:http2 to APNs, WebCrypto JWTs, Hono
   apps/cloud/src/apns.test.ts
   apps/cloud/src/fcm.test.ts
@@ -106,7 +108,15 @@ lkup_tmp_enter
 trap lkup_tmp_leave EXIT
 ARCH="$(uname -m)"
 [[ "$ARCH" == "x86_64" ]] && ARCH=x64
-HOST_BINARY="apps/server/dist/lkup-server-bun-darwin-$ARCH"
+[[ "$ARCH" == "aarch64" ]] && ARCH=arm64
+# The binary of this machine (contracts §197: the gate runs on the Mac and on the Linux PC; `smoke` runs it).
+case "$(uname -s)" in
+  Darwin) HOST_OS=darwin ;;
+  Linux) HOST_OS=linux ;;
+  *) HOST_OS=darwin ;;
+esac
+HOST_TARGET="bun-$HOST_OS-$ARCH"
+HOST_BINARY="apps/server/dist/lkup-server-$HOST_TARGET"
 SERVER_BUILT=0
 START=$SECONDS
 
@@ -132,10 +142,18 @@ step() {
   fi
 }
 
-# free_port <preferred>: the first port from <preferred> up that nothing listens on.
+# free_port <preferred>: the first port from <preferred> up that nothing listens on (`lsof` on the Mac,
+# `ss` on a Linux PC without it).
+listening() {
+  if command -v lsof >/dev/null 2>&1; then
+    lsof -nP -iTCP:"$1" -sTCP:LISTEN >/dev/null 2>&1
+  else
+    ss -ltn 2>/dev/null | awk '{print $4}' | grep -Eq ":$1\$"
+  fi
+}
 free_port() {
   local p="$1"
-  while lsof -nP -iTCP:"$p" -sTCP:LISTEN >/dev/null 2>&1; do p=$((p + 1)); done
+  while listening "$p"; do p=$((p + 1)); done
   echo "$p"
 }
 
@@ -183,12 +201,9 @@ stage_check() {
   step "feature status --check" bun tools/feature-status.ts --check
   step "excel templates --check" bun tools/excel-templates.ts --check
   step "build web" bun run build:web
-  if [[ "${LKUP_ALL_TARGETS:-0}" == 1 ]]; then
-    step "build server (5 targets)" bun run build:server
-  else
-    step "build server (darwin + windows-x64)" bun run build:server -- \
-      --target bun-darwin-arm64 --target bun-darwin-x64 --target bun-windows-x64
-  fi
+  # All five targets since the Linux stage opened (contracts §197): on the Mac the Windows and Linux ones
+  # are cross-builds that are never run there; each PC runs its own (docs/agents/MACHINES.md).
+  step "build server (5 targets)" bun run build:server
   SERVER_BUILT=1
 }
 
@@ -210,11 +225,16 @@ stage_e2e() {
     LKUP_E2E_FRESH_PORT="$fresh_port" bun run e2e
 }
 
-# The darwin binaries of this tree: from the check stage of this run, or built now.
+# The binaries of this machine's OS from this tree: from the check stage of this run, or built now
+# (both darwin targets on the Mac, since the app bundles both; the one Linux target on a Linux PC).
 ensure_darwin_server() {
   [[ $SERVER_BUILT -eq 1 ]] && return
   ensure_web
-  step "build server (darwin)" bun run build:server -- --target bun-darwin-arm64 --target bun-darwin-x64
+  if [[ "$HOST_OS" == darwin ]]; then
+    step "build server (darwin)" bun run build:server -- --target bun-darwin-arm64 --target bun-darwin-x64
+  else
+    step "build server ($HOST_TARGET)" bun run build:server -- --target "$HOST_TARGET"
+  fi
   SERVER_BUILT=1
 }
 
@@ -228,6 +248,7 @@ stage_smoke() {
 
 stage_mac() {
   echo "mac"
+  [[ "$HOST_OS" == darwin ]] || { echo "the mac stage needs macOS (Xcode); on Linux run: check e2e smoke" >&2; exit 2; }
   step "LKUpKit tests" bun run --filter @lkup/mac test
   step "LKUpPushKit tests" bun run --filter @lkup/mobile ios:test
   ensure_darwin_server
@@ -247,7 +268,6 @@ done
 if [[ "${STAGES[*]}" == quick ]]; then
   echo "local CI quick green in $((SECONDS - START))s (owed to the full gate: full unit run, load tests, builds, e2e, smoke, mac)"
 else
-  covered="Docker image, Linux/Windows smoke, Windows installer"
-  [[ "${LKUP_ALL_TARGETS:-0}" == 1 ]] || covered="$covered, Linux server builds"
+  covered="Docker image, the other OSes' binary smokes, the Windows and Linux installers, cargo (apps/windows, apps/linux)"
   echo "local CI green in $((SECONDS - START))s (not covered: $covered)"
 fi

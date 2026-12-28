@@ -121,7 +121,9 @@ describe("ServerPage (plan 5.3, 5.5)", () => {
     expect(screen.getByRole("link", { name: "Download CA certificate" }).getAttribute("href")).toBe(
       "/api/trust/ca.crt",
     );
-    expect(screen.getByRole("link", { name: "Check for updates" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Check for updates" }).getAttribute("href")).toBe(
+      "https://lnkeep.tech/up#download",
+    );
 
     const table = screen.getByRole("table", { name: "Snapshots" });
     await waitFor(() => expect(within(table).getAllByRole("row").slice(1)).toHaveLength(1));
