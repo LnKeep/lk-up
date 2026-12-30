@@ -67,7 +67,8 @@ The downloads are free and on the [LK Up page](/up#download), with the version, 
 checksum next to each button.
 
 - **Mac:** a disk image. It is signed with an Apple Developer ID and notarized by Apple, so it
-  opens with a double-click. It is not in the Mac App Store.
+  opens with a double-click. For a Mac with Apple silicon it is also
+  on the Mac App Store, as LineKeeper Up Server.
 - **Windows:** an installer, code-signed by LineKeeper LLC. Windows SmartScreen may still warn
   the first time (see below).
 - **Linux:** two packages for Debian and Ubuntu, the server and the LineKeeper Up Assistant (the

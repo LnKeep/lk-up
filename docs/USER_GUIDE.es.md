@@ -72,7 +72,8 @@ Las descargas son gratuitas y están en la [página de LK Up](/up#download), con
 fecha y una suma de verificación junto a cada botón.
 
 - **Mac:** una imagen de disco. Está firmada con un Apple Developer ID y notarizada por Apple, así
-  que se abre con doble clic. No está en la Mac App Store.
+  que se abre con doble clic. Para un Mac con Apple silicon también
+  está en la Mac App Store, como LineKeeper Up Server.
 - **Windows:** un instalador, firmado por LineKeeper LLC. Windows SmartScreen aún puede avisar la
   primera vez (vea abajo).
 - **Linux:** dos paquetes para Debian y Ubuntu, el servidor y el Asistente de LineKeeper Up (el
